@@ -190,7 +190,7 @@
 
 - 交付包: D:\work\rocky-ai-deliverable-v2.1.2.zip
 - 大小: 3036700 字节 (2.9 MiB)
-- SHA256: 8A2BB7AE03A5337BDA851B3DEC614E6A37AC4120253A028738B82A8A9B6B999B
+- SHA256: 瑙佸寘澶栨枃浠?D:\work\rocky-ai-deliverable-v2.1.2.sha256 (閬垮厤鑷寚, 鍝堝笇鍦ㄦ墦鍖呭畬鎴愬悗璁＄畻)
 - 历史包保留: rocky_ai-deliverable.zip / rocky_ai-deliverable-v2.1.zip / rocky_ai-deliverable-v2.1.1.zip
 - 备份目录: D:\work\rocky-backups\20270101-v212-190347 (8 个修改前文件, git blob 逐字节校验)
 - 明曦原始数据: 4 个文件哈希未变(只读)
