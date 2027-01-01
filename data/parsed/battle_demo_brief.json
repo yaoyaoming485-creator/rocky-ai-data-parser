@@ -1,0 +1,539 @@
+{
+  "state_summary": {
+    "battle_id": {
+      "value": "demo-battle-001",
+      "provenance": "observation:SYNTHETIC_DEMO",
+      "note": null
+    },
+    "phase": {
+      "value": "combat",
+      "provenance": "observation:SYNTHETIC_DEMO",
+      "note": null
+    },
+    "round_index": {
+      "value": 3,
+      "provenance": "observation:SYNTHETIC_DEMO",
+      "note": null
+    },
+    "weather": {
+      "rule_id": {
+        "value": "1",
+        "provenance": "CombatConfig.Weather[id=1]",
+        "note": null
+      },
+      "description": {
+        "value": "暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降",
+        "provenance": "CombatConfig.Weather[id=1]",
+        "note": null
+      },
+      "effect_on_this_skill": {
+        "value": "UNKNOWN",
+        "provenance": null,
+        "note": "缺精灵/技能的系别映射, 天气规则无法落到具体技能"
+      }
+    },
+    "sides": {
+      "self": {
+        "spirit_count": 1,
+        "active_index": {
+          "value": "UNKNOWN",
+          "provenance": null,
+          "note": null
+        },
+        "spirits": [
+          {
+            "spirit_id": {
+              "value": "3262",
+              "provenance": "spirit_conf.SpiritDes[id=3262]",
+              "note": null
+            },
+            "name": {
+              "value": "弥迹辛西娅",
+              "provenance": "spirit_conf.SpiritDes[id=3262]",
+              "note": null
+            },
+            "level": {
+              "value": 30,
+              "provenance": "observation:SYNTHETIC_DEMO",
+              "note": null
+            },
+            "hp": {
+              "value": 100,
+              "provenance": "observation:SYNTHETIC_DEMO",
+              "note": null
+            },
+            "max_hp": {
+              "value": 120,
+              "provenance": "observation:SYNTHETIC_DEMO",
+              "note": null
+            },
+            "pp": {
+              "value": 25,
+              "provenance": "observation:SYNTHETIC_DEMO",
+              "note": null
+            },
+            "max_pp": {
+              "value": 30,
+              "provenance": "observation:SYNTHETIC_DEMO",
+              "note": null
+            },
+            "element": {
+              "value": "UNKNOWN",
+              "provenance": null,
+              "note": "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段"
+            },
+            "status": {
+              "value": "UNKNOWN",
+              "provenance": null,
+              "note": null
+            },
+            "raw_stats": {
+              "mg": {
+                "value": "150",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "mk": {
+                "value": "140",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "mspeed": {
+                "value": "1",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "fy": {
+                "value": "141",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "wg": {
+                "value": "115",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "sd": {
+                "value": "135",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              },
+              "sm": {
+                "value": "165",
+                "provenance": "spirit_conf.SpiritDes[id=3262]",
+                "note": null
+              }
+            },
+            "skills": [
+              {
+                "skill_id": {
+                  "value": "1198",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": null
+                },
+                "name": {
+                  "value": "F088重炮",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": null
+                },
+                "description": {
+                  "value": "难以闪避或防御的重炮，会造成恐怖的伤害。使用后会让自己暂时瘫痪。",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": null
+                },
+                "power": {
+                  "value": "255",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": null
+                },
+                "pp_max": {
+                  "value": "10",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": "源字段名 ppMax, 具体语义未标注"
+                },
+                "speed": {
+                  "value": "8",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": null
+                },
+                "attack_type": {
+                  "value": "1",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": "数值编码, 无对照表"
+                },
+                "damage_type": {
+                  "value": "1",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "note": "数值编码, 无对照表"
+                },
+                "status_effect": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": null
+                },
+                "current_pp": {
+                  "value": 2,
+                  "provenance": "observation:SYNTHETIC_DEMO",
+                  "note": null
+                },
+                "usable": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": "观测未提供"
+                }
+              },
+              {
+                "skill_id": {
+                  "value": "3151",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": null
+                },
+                "name": {
+                  "value": "物理毁灭",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": null
+                },
+                "description": {
+                  "value": "巨额物理伤害。",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": null
+                },
+                "power": {
+                  "value": "255",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": null
+                },
+                "pp_max": {
+                  "value": "20",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": "源字段名 ppMax, 具体语义未标注"
+                },
+                "speed": {
+                  "value": "10",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": null
+                },
+                "attack_type": {
+                  "value": "2",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": "数值编码, 无对照表"
+                },
+                "damage_type": {
+                  "value": "1",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "note": "数值编码, 无对照表"
+                },
+                "status_effect": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": null
+                },
+                "current_pp": {
+                  "value": 8,
+                  "provenance": "observation:SYNTHETIC_DEMO",
+                  "note": null
+                },
+                "usable": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": "观测未提供"
+                }
+              },
+              {
+                "skill_id": {
+                  "value": "10001",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": null
+                },
+                "name": {
+                  "value": "睡眠",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": null
+                },
+                "description": {
+                  "value": "睡眠：至多4回合内无法行动，受到非光属性宠物威力攻击时立即解除。",
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": null
+                },
+                "power": {
+                  "value": null,
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": null
+                },
+                "pp_max": {
+                  "value": null,
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": "源字段名 ppMax, 具体语义未标注"
+                },
+                "speed": {
+                  "value": null,
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": null
+                },
+                "attack_type": {
+                  "value": null,
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": "数值编码, 无对照表"
+                },
+                "damage_type": {
+                  "value": null,
+                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "note": "数值编码, 无对照表"
+                },
+                "status_effect": {
+                  "value": "睡眠",
+                  "provenance": "spiritSkill_conf.PropertyDes[id=1]",
+                  "note": null
+                },
+                "current_pp": {
+                  "value": 3,
+                  "provenance": "observation:SYNTHETIC_DEMO",
+                  "note": null
+                },
+                "usable": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": "观测未提供"
+                }
+              }
+            ],
+            "equipment": [
+              {
+                "equipment_id": {
+                  "value": "1",
+                  "provenance": "spiritEquipment_conf.EquipmentDes[id=1]",
+                  "note": null
+                },
+                "name": {
+                  "value": "大葱",
+                  "provenance": "spiritEquipment_conf.EquipmentDes[id=1]",
+                  "note": null
+                },
+                "level": {
+                  "value": "1",
+                  "provenance": "spiritEquipment_conf.EquipmentDes[id=1]",
+                  "note": null
+                },
+                "type": {
+                  "value": "0",
+                  "provenance": "spiritEquipment_conf.EquipmentDes[id=1]",
+                  "note": null
+                },
+                "stat_bonuses": {
+                  "value": "UNKNOWN",
+                  "provenance": null,
+                  "note": "装备目录只有名称/等级/价格, 没有属性加成数值"
+                }
+              }
+            ],
+            "buffs": {
+              "value": "UNKNOWN",
+              "provenance": null,
+              "note": null
+            }
+          }
+        ]
+      },
+      "enemy": {
+        "spirit_count": 0,
+        "active_index": {
+          "value": "UNKNOWN",
+          "provenance": null,
+          "note": null
+        },
+        "spirits": []
+      }
+    },
+    "known_ratio": 0.7917,
+    "source_snapshot": null
+  },
+  "unknowns": [
+    {
+      "field": "self.active_index",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    },
+    {
+      "field": "self.spirits[0].element",
+      "value": "UNKNOWN",
+      "reason": "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段"
+    },
+    {
+      "field": "self.spirits[0].status",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    },
+    {
+      "field": "self.spirits[0].buffs",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    },
+    {
+      "field": "self.spirits[0].skills[0].status_effect",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    },
+    {
+      "field": "self.spirits[0].skills[0].usable",
+      "value": "UNKNOWN",
+      "reason": "观测未提供"
+    },
+    {
+      "field": "self.spirits[0].skills[1].status_effect",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    },
+    {
+      "field": "self.spirits[0].skills[1].usable",
+      "value": "UNKNOWN",
+      "reason": "观测未提供"
+    },
+    {
+      "field": "self.spirits[0].skills[2].usable",
+      "value": "UNKNOWN",
+      "reason": "观测未提供"
+    },
+    {
+      "field": "enemy.active_index",
+      "value": "UNKNOWN",
+      "reason": "来源未提供该数据"
+    }
+  ],
+  "unknown_count": 10,
+  "global_caveats": [
+    "本地数据不含对局实时状态; HP/PP/buff/行动顺序只能由观测源提供",
+    "本地数据不含伤害公式, 建议只反映可观测字段的相对大小, 不代表实际伤害",
+    "系别表存在但精灵/技能记录没有指向它的字段, 天气规则无法落到具体技能",
+    "SpiritDes 的 mg/mk/mspeed/fy/wg/sd/sm 语义未标注, 只按原名保留",
+    "技能归属(精灵 -> 技能列表)不在本地数据中, 技能来自观测源"
+  ],
+  "options": [
+    {
+      "skill_id": "3151",
+      "name": "物理毁灭",
+      "score": 256.8,
+      "reasons": [
+        "威力字段 power = 255.0",
+        "先手字段 speed = 10.0(权重 0.1, 权重系数为本项目设定)",
+        "PP 余量 8.0/20.0(比例 0.40, 权重 2.0)",
+        "当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降"
+      ],
+      "caveats": [
+        "缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响",
+        "未做系别匹配(本地数据缺精灵/技能 -> 系别映射)",
+        "技能是否可用未知"
+      ],
+      "evidence": [
+        "spiritSkill_conf.SpiritSkillDes[id=3151]",
+        "spiritSkill_conf.SpiritSkillDes[id=3151]",
+        "CombatConfig.Weather[id=1]"
+      ],
+      "confidence": 0.6,
+      "confidence_basis": [
+        "power 可观测",
+        "speed 可观测",
+        "状态效果不可观测",
+        "PP 余量可观测",
+        "上限 0.60: 伤害公式不在本地数据中, 无法换算实际伤害"
+      ]
+    },
+    {
+      "skill_id": "1198",
+      "name": "F088重炮",
+      "score": 256.2,
+      "reasons": [
+        "威力字段 power = 255.0",
+        "先手字段 speed = 8.0(权重 0.1, 权重系数为本项目设定)",
+        "PP 余量 2.0/10.0(比例 0.20, 权重 2.0)",
+        "当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降"
+      ],
+      "caveats": [
+        "缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响",
+        "未做系别匹配(本地数据缺精灵/技能 -> 系别映射)",
+        "技能是否可用未知"
+      ],
+      "evidence": [
+        "spiritSkill_conf.SpiritSkillDes[id=1198]",
+        "spiritSkill_conf.SpiritSkillDes[id=1198]",
+        "CombatConfig.Weather[id=1]"
+      ],
+      "confidence": 0.6,
+      "confidence_basis": [
+        "power 可观测",
+        "speed 可观测",
+        "状态效果不可观测",
+        "PP 余量可观测",
+        "上限 0.60: 伤害公式不在本地数据中, 无法换算实际伤害"
+      ]
+    },
+    {
+      "skill_id": "10001",
+      "name": "睡眠",
+      "score": 5.0,
+      "reasons": [
+        "附带异常状态: 睡眠",
+        "当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降"
+      ],
+      "caveats": [
+        "power 未知, 未能参与排序",
+        "PP 余量未知, 未纳入排序",
+        "缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响",
+        "未做系别匹配(本地数据缺精灵/技能 -> 系别映射)",
+        "技能是否可用未知"
+      ],
+      "evidence": [
+        "spiritSkill_conf.PropertyDes[id=1]",
+        "CombatConfig.Weather[id=1]"
+      ],
+      "confidence": 0.6,
+      "confidence_basis": [
+        "power 不可观测",
+        "状态效果可观测",
+        "PP 余量不可观测",
+        "上限 0.60: 伤害公式不在本地数据中, 无法换算实际伤害"
+      ]
+    }
+  ],
+  "catalog_stats": {
+    "spirits": 6433,
+    "skills": 4071,
+    "equipment": 136,
+    "items": 7628,
+    "elements": 21,
+    "skill_status_effects": 13,
+    "equipment_properties": 10,
+    "weather_rules": 26
+  },
+  "top_option": {
+    "skill_id": "3151",
+    "name": "物理毁灭",
+    "score": 256.8,
+    "reasons": [
+      "威力字段 power = 255.0",
+      "先手字段 speed = 10.0(权重 0.1, 权重系数为本项目设定)",
+      "PP 余量 8.0/20.0(比例 0.40, 权重 2.0)",
+      "当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降"
+    ],
+    "caveats": [
+      "缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响",
+      "未做系别匹配(本地数据缺精灵/技能 -> 系别映射)",
+      "技能是否可用未知"
+    ],
+    "evidence": [
+      "spiritSkill_conf.SpiritSkillDes[id=3151]",
+      "spiritSkill_conf.SpiritSkillDes[id=3151]",
+      "CombatConfig.Weather[id=1]"
+    ],
+    "confidence": 0.6,
+    "confidence_basis": [
+      "power 可观测",
+      "speed 可观测",
+      "状态效果不可观测",
+      "PP 余量可观测",
+      "上限 0.60: 伤害公式不在本地数据中, 无法换算实际伤害"
+    ]
+  },
+  "confidence": 0.6,
+  "observation_source": "SYNTHETIC_DEMO(本机无进行中的对局, 仅打通链路)",
+  "snapshot_dir": "D:\\work\\rocky_ai\\data\\snapshots\\20270101-183019"
+}

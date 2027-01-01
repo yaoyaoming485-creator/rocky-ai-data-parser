@@ -11,5 +11,8 @@ venv/
 .DS_Store
 Thumbs.db
 
+# 运行期快照目录(每次 snapshot() 生成一份, 内容重复, 不入库)
+data/snapshots/
+
 # 说明: data/raw/ 明曦原始数据副本已纳入版本库(与客户端文件逐字节相同),
 # 便于他人复现解析结果; 流水线每次运行会重新复制并校验 SHA256。

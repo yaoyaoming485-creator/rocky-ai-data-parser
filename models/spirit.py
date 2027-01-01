@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from xmlvalue import child_values
+from xmlvalue import child_values, element_attributes
 
 
 SPIRIT_FIELDS = (
@@ -70,11 +70,11 @@ class Spirit:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "Spirit":
-        attrs = dict(elem.attrib)
+    def from_element(cls, elem, transform=None) -> "Spirit":
+        attrs = element_attributes(elem, transform)
         known = {k: attrs.pop(k) for k in SPIRIT_FIELDS if k in attrs}
         extra = dict(attrs)
-        extra.update(child_values(elem))
+        extra.update(child_values(elem, transform))
         return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:
@@ -92,11 +92,11 @@ class NamedId:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "NamedId":
-        attrs = dict(elem.attrib)
+    def from_element(cls, elem, transform=None) -> "NamedId":
+        attrs = element_attributes(elem, transform)
         known = {k: attrs.pop(k) for k in ("id", "name") if k in attrs}
         extra = dict(attrs)
-        extra.update(child_values(elem))
+        extra.update(child_values(elem, transform))
         return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:
@@ -117,11 +117,11 @@ class SpiritSkin:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "SpiritSkin":
-        attrs = dict(elem.attrib)
+    def from_element(cls, elem, transform=None) -> "SpiritSkin":
+        attrs = element_attributes(elem, transform)
         known = {k: attrs.pop(k) for k in ("id", "name", "description", "getForm", "quality") if k in attrs}
         extra = dict(attrs)
-        extra.update(child_values(elem))
+        extra.update(child_values(elem, transform))
         return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:

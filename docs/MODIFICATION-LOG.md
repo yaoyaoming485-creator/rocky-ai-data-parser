@@ -1,0 +1,131 @@
+# ROCKY AI — 修改与备份记录
+
+本文件记录 V2.1.1 自主开发阶段对项目文件的所有修改。
+规则: 每次修改前先备份(文件级, 带时间戳目录), 修改后记录路径/时间/原因/哈希。
+备份根目录: `D:\work\rocky-backups\<时间戳>\`
+
+---
+
+## 2026-01-01 阶段A 基线
+
+- V2.1 提交: 40341d7 (main), tag v2.0 -> bb2f59e
+- 受控文件数: 84
+- 测试基线: 74 个全绿
+- 明曦源目录数据自 V2.0 后未变化(AngelConfig 16:54:53 / CombatConfig 16:54:53 / LadderMatchConfig 16:54:53 / MxMicroClient.config 17:36:40)
+- 客户端进程已退出, %TEMP%\MingXi\4.6.7 目录为空(日志退出即删, 已记录于 V2.0 报告)
+
+---
+## 
+20270101-182107
+ V2.1.1 类型化模型脱敏修复
+
+- 路径: models/item.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\models__item.py
+- 修改前 SHA256: 57B651F1FACB149F8F60FE6C00D7B048A3C905EB56B5FC54DD10FF9B285C692D
+- 当前 SHA256: 33664F3D4D78240259E926B29C1F4D4684F43FB1456046D897A828E3F8FC4CD6
+
+- 路径: models/spirit.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\models__spirit.py
+- 修改前 SHA256: 3DD50DBDAB075B84654F7A7858A2E78D4BB0160F08BAAD1610E727C95B15C898
+- 当前 SHA256: 0C12B14DD66A088E17FA275039F04F5E969FC2906B0E6283A5D8390714D530F1
+
+- 路径: models/skill.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\models__skill.py
+- 修改前 SHA256: B75DB098AA10AD8FD560D73870CC34A527FC140F86E993253B8607D6443BE30E
+- 当前 SHA256: 6F50B8539EA7F4BA29B18EBEA3F715A40A99D77E9C8DE93FE4FB6B42340143A2
+
+- 路径: models/combat_rule.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\models__combat_rule.py
+- 修改前 SHA256: FD8E478A7291C60FD9A8A51F0FE5CC3FD4AF081486F5A9DB1B9FBD374C8E621F
+- 当前 SHA256: 5D34C02CD9A8045EC8B252A19831E2B6C333DC2A4AB27425632EA8FBC5DAA84F
+
+- 路径: parser/angel_parser.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\parser__angel_parser.py
+- 修改前 SHA256: 255DA57C8C864E2F2FD6C977F2B1FE4126A5F53F565F17092006F2DD34671C34
+- 当前 SHA256: A32BA668EE06C208B39FC892CF380546F4138C2D40D2BBF821729BBF35CE2744
+
+- 路径: xmlvalue.py
+- 修改时间: 2027-01-01 18:21:07
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本来自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182107\xmlvalue.py
+- 修改前 SHA256: 74443CA546551FFE258B64E52D2142FF99E170FBAB1F572B50F546E572A6D65D
+- 当前 SHA256: D0D801DABA5AE3EE948B65794E47BF9E54BF56EE6BB2B172082CE268CA472278
+
+---
+
+## 
+20270101-182117
+ V2.1.1 类型化模型脱敏修复
+
+- 路径: models/item.py
+- 修改时间: 2027-01-01 18:21:17
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\models__item.py
+- 修改前 SHA256: E88EA0AD99313415030FEDDB90563DC0697AE48435E24801A7C20771007047DA
+- 当前 SHA256: 33664F3D4D78240259E926B29C1F4D4684F43FB1456046D897A828E3F8FC4CD6
+- git blob 校验: 一致(逐字节)
+
+- 路径: models/spirit.py
+- 修改时间: 2027-01-01 18:21:17
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\models__spirit.py
+- 修改前 SHA256: F2D72B8CC134702F04F25A45AC207F864E60F2CDDB7403E29A4602DED94702EA
+- 当前 SHA256: 0C12B14DD66A088E17FA275039F04F5E969FC2906B0E6283A5D8390714D530F1
+- git blob 校验: 一致(逐字节)
+
+- 路径: models/skill.py
+- 修改时间: 2027-01-01 18:21:17
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\models__skill.py
+- 修改前 SHA256: 981BEF7492F4A4014457E0118EA64D72A71783E5E9D661423624F67F0B90E6E8
+- 当前 SHA256: 6F50B8539EA7F4BA29B18EBEA3F715A40A99D77E9C8DE93FE4FB6B42340143A2
+- git blob 校验: 一致(逐字节)
+
+- 路径: models/combat_rule.py
+- 修改时间: 2027-01-01 18:21:17
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\models__combat_rule.py
+- 修改前 SHA256: 8C235B2C9CD52E29F8197BDA907F04F45BB9DAB2E830DAC979531154C34D4306
+- 当前 SHA256: 5D34C02CD9A8045EC8B252A19831E2B6C333DC2A4AB27425632EA8FBC5DAA84F
+- git blob 校验: 一致(逐字节)
+
+- 路径: parser/angel_parser.py
+- 修改时间: 2027-01-01 18:21:18
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\parser__angel_parser.py
+- 修改前 SHA256: B6EEA6CF676D11EB2CBCDDB31D68CE1880AE63DA3149D94D2803E93BF9683BD4
+- 当前 SHA256: A32BA668EE06C208B39FC892CF380546F4138C2D40D2BBF821729BBF35CE2744
+- git blob 校验: 一致(逐字节)
+
+- 路径: xmlvalue.py
+- 修改时间: 2027-01-01 18:21:18
+- 原因: V2.1.1 类型化模型脱敏缺口修复(修改前版本取自 git HEAD 40341d7)
+- 备份: D:\work\rocky-backups\20270101-182117\xmlvalue.py
+- 修改前 SHA256: EA66E9AB4987B5A069D86A5C74DE98468C3DAC7B231E03D21F23AE8661A94BF1
+- 当前 SHA256: D0D801DABA5AE3EE948B65794E47BF9E54BF56EE6BB2B172082CE268CA472278
+- git blob 校验: 一致(逐字节)
+
+---
+
+## 2027-01-01 19:00 V2.1.1 阶段总结
+
+- 阶段: A(工作区/备份机制) B(V2.1.1 修复) C(数据结构分析) D(数据接入) E(Battle State) F(识别与推荐) G(战术分析) H(验证与打包)
+- 测试: 74 -> 125 全绿
+- 修复的真实缺陷 4 个: 类型化模型绕过脱敏 / 多词敏感词匹配不上 / 目录索引对通用行失效 / 逐值完整性验证缺失
+- 新增模块 9 个: log_parser, datasource, battle_state, catalog, recognizer, recommender, analyst, mingxi_data_dictionary, battle_demo
+- 新增文档 7 份: V2.1.1-修复报告, 数据接入方案, BattleState数据模型, 战术分析模块进展报告, 明曦数据结构分析, 未完成任务清单, 本记录
+- 交付包: rocky_ai-deliverable-v2.1.1.zip (V2.0/V2.1 包保留未动)
+- Git: 本地已提交, 按要求未推送 GitHub
+- 备份目录: D:\work\rocky-backups\<时间戳>\ (逐字节, git blob 校验)
+- 明曦源目录全程只读; 独立副本在 D:\work\rocky-original-data\
+---

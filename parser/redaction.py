@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from typing import Any, Dict, Iterable, List
 
 REDACTED = "[REDACTED]"
@@ -48,14 +49,32 @@ def split_key(key: str) -> List[str]:
     return parts
 
 
+@lru_cache(maxsize=4096)
 def is_sensitive_key(key: str) -> bool:
-    """判断键名是否命中敏感词表。"""
+    """判断键名是否命中敏感词表。
+
+    带 LRU 缓存: 实测一次解析要判定 41 万次, 而实际键名只有几十种,
+    缓存命中后正则拆分只发生几十次(V2.1.1 性能修复)。
+
+    三层匹配:
+        1. 词元命中: split_key 拆出的任一词元在敏感词表里
+           (例如 token / uin / password)
+        2. 整词命中: 拆词后用下划线拼回再匹配, 以覆盖多词敏感词
+           (例如 angel_key / open_id / id_card / real_name ——
+            这些词若只靠词元匹配会漏掉, 因为 angel/open/card/real/name 都不在表里)
+        3. 复数形: 词元去掉结尾 s 后再匹配
+    """
     parts = split_key(key)
     for part in parts:
         if part in SENSITIVE_TOKENS:
             return True
         if part.endswith("s") and part[:-1] in SENSITIVE_TOKENS:
             return True
+    whole = "_".join(parts)
+    if whole in SENSITIVE_TOKENS:
+        return True
+    if whole.endswith("s") and whole[:-1] in SENSITIVE_TOKENS:
+        return True
     return False
 
 

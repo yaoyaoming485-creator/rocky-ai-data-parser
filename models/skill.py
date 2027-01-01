@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from xmlvalue import child_values
+from xmlvalue import child_values, element_attributes
 
 
 SKILL_FIELDS = (
@@ -38,11 +38,11 @@ class Skill:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "Skill":
-        attrs = dict(elem.attrib)
+    def from_element(cls, elem, transform=None) -> "Skill":
+        attrs = element_attributes(elem, transform)
         known = {k: attrs.pop(k) for k in SKILL_FIELDS if k in attrs}
         extra = dict(attrs)
-        extra.update(child_values(elem))
+        extra.update(child_values(elem, transform))
         return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:
@@ -61,11 +61,11 @@ class Talent:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "Talent":
-        attrs = dict(elem.attrib)
+    def from_element(cls, elem, transform=None) -> "Talent":
+        attrs = element_attributes(elem, transform)
         known = {k: attrs.pop(k) for k in ("id", "name", "des") if k in attrs}
         extra = dict(attrs)
-        extra.update(child_values(elem))
+        extra.update(child_values(elem, transform))
         return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:

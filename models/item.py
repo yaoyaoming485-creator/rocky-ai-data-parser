@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from xmlvalue import child_values
+from xmlvalue import child_values, element_attributes
 
 
 ITEM_FIELDS = ("ID", "Name", "Price", "Desc", "Unique", "ExpireTime")
@@ -32,11 +32,12 @@ class Item:
     extra: dict = field(default_factory=dict)
 
     @classmethod
-    def from_element(cls, elem) -> "Item":
+    def from_element(cls, elem, transform=None) -> "Item":
         # 源文件中 Item 的字段是子元素(<ID>/<Name>/...), 属性形式作为兼容回退;
         # 子节点走递归转换, 嵌套结构不会被拍平成空字符串。
-        merged = dict(elem.attrib)
-        merged.update(child_values(elem))
+        # transform 传入时逐值脱敏(与通用行走同一套规则)。
+        merged = element_attributes(elem, transform)
+        merged.update(child_values(elem, transform))
         known = {k: merged.pop(k) for k in ITEM_FIELDS if k in merged}
         return cls(**known, extra=merged)
 

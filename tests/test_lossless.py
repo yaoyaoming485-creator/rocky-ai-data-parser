@@ -18,6 +18,7 @@ from tempfile import TemporaryDirectory
 
 import main as rocky_main
 from parser.angel_parser import parse_angel_config
+from parser.redaction import is_sensitive_key, redact_leaf
 from parser.xmlio import iter_top_level
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -63,6 +64,117 @@ def expected_paths(elem, prefix=""):
         if list(child):
             paths |= expected_paths(child, path + "/")
     return paths
+
+
+def independent_value(elem):
+    """独立实现的递归 XML->值转换(与 xmlvalue 分开写)。
+
+    目的: 用两套独立实现互相校验, 而不是自己证明自己。
+    约定与导出一致: 叶子无属性 -> 文本字符串; 有属性 -> {#text, @attrs};
+    同名子节点 -> 列表; 混合内容 -> {#content: [...]}。
+    每个叶子值按脱敏策略处理。
+    """
+    children = list(elem)
+    text = (elem.text or "").strip()
+    has_tail = any((c.tail or "").strip() for c in children)
+    if not children:
+        if not elem.attrib:
+            return redact_leaf(elem.tag, text)
+        out = {}
+        if text:
+            out["#text"] = redact_leaf(elem.tag, text)
+        out["@attrs"] = {k: redact_leaf(k, v) for k, v in elem.attrib.items()}
+        return out
+    if text or has_tail:
+        frags = []
+        if text:
+            frags.append(redact_leaf(elem.tag, text))
+        for child in children:
+            frags.append(independent_value(child))
+            tail = (child.tail or "").strip()
+            if tail:
+                frags.append(redact_leaf(elem.tag, tail))
+        out = {"#content": frags}
+        if elem.attrib:
+            out["@attrs"] = {k: redact_leaf(k, v) for k, v in elem.attrib.items()}
+        return out
+    out = {}
+    if elem.attrib:
+        out["@attrs"] = {k: redact_leaf(k, v) for k, v in elem.attrib.items()}
+    groups = {}
+    for child in children:
+        groups.setdefault(child.tag, []).append(child)
+    for tag, group in groups.items():
+        vals = [independent_value(c) for c in group]
+        out[tag] = vals[0] if len(vals) == 1 else vals
+    return out
+
+
+def independent_row_map(elem):
+    """行级: 属性平铺 + 子节点递归(同名合并为列表)。"""
+    out = {k: redact_leaf(k, v) for k, v in elem.attrib.items()}
+    groups = {}
+    for child in elem:
+        groups.setdefault(child.tag, []).append(child)
+    for tag, group in groups.items():
+        vals = [independent_value(c) for c in group]
+        out[tag] = vals[0] if len(vals) == 1 else vals
+    return out
+
+
+def source_leaf_values(elem, prefix=""):
+    """从源 XML 独立推导叶子值(路径 -> 原始值)。
+
+    路径约定与导出一致:
+        行级属性 -> 前缀 + 属性名
+        嵌套级属性 -> 前缀 + @attrs/ + 属性名
+        叶子子元素文本 -> 前缀 + 子标签(有属性时为 前缀 + 子标签 + /#text)
+    """
+    values = {}
+    for name, value in elem.attrib.items():
+        path = prefix + name if prefix == "" else prefix + "@attrs/" + name
+        values[path] = value
+    for child in elem:
+        path = prefix + child.tag
+        children = list(child)
+        if not children:
+            if child.attrib:
+                # 与导出约定一致: 只有存在非空白文本时才出现 #text 键
+                if (child.text or "").strip():
+                    values[path + "/#text"] = (child.text or "").strip()
+                for name, value in child.attrib.items():
+                    values[path + "/@attrs/" + name] = value
+            else:
+                values[path] = (child.text or "").strip()
+        else:
+            for name, value in child.attrib.items():
+                values[path + "/@attrs/" + name] = value
+            values.update(source_leaf_values(child, path + "/"))
+    return values
+
+
+def json_leaf_values(value, prefix=""):
+    """列出导出 JSON 的叶子值(路径 -> 值)。"""
+    out = {}
+    if isinstance(value, dict):
+        for key, item in value.items():
+            path = prefix + key
+            if isinstance(item, (dict, list)):
+                out.update(json_leaf_values(item, path + "/"))
+            else:
+                out[path] = item
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            out.update(json_leaf_values(item, prefix))
+    return out
+
+
+def key_of_path(path):
+    """从值路径反推脱敏时使用的键名(属性名或元素标签名)。"""
+    head, _, tail = path.rpartition("/")
+    if tail == "#text":
+        return head.rpartition("/")[2]
+    return tail
 
 
 def json_paths(value, prefix=""):
@@ -186,6 +298,26 @@ class LosslessSyntheticTest(unittest.TestCase):
         self.assertIn("text", values["mixed"]["#content"])
         self.assertIn("tail", values["mixed"]["#content"])
 
+    def test_every_source_value_present_and_equal(self):
+        """逐值校验(合成样本): 用独立实现与导出结果做整体精确比对。"""
+        result = parse_angel_config(self.raw / "AngelConfig.xml")
+        records = result["typed_records"]
+        counters = {}
+        for table, row in iter_source_rows(self.raw / "AngelConfig.xml"):
+            key = f"{table}.{row.tag}"
+            index = counters.get(key, 0)
+            counters[key] = index + 1
+            record = records[key][index]
+            expected = independent_row_map(row)
+            if "values" in record:      # 通用行: 整体精确相等
+                self.assertEqual(record["values"], expected,
+                                 f"{key}[{index}] 与独立实现不一致")
+            else:                        # 类型化行: 源字段必须都在且值一致
+                for name, value in expected.items():
+                    self.assertIn(name, record, f"{key}[{index}] 缺少字段 {name}")
+                    self.assertEqual(record[name], value,
+                                     f"{key}[{index}] 字段 {name} 值不一致")
+
     def test_jsonl_roundtrip_matches_parser(self):
         result = parse_angel_config(self.raw / "AngelConfig.xml")
         path = self.out / "tables" / "TaskList.Task.jsonl"
@@ -229,6 +361,30 @@ class RealDataLosslessTest(unittest.TestCase):
                 missing_total += len(missing)
                 self.fail(f"{key}[{index}] 丢失字段: {sorted(missing)[:10]}")
         self.assertEqual(missing_total, 0)
+
+    def test_every_source_value_present_and_equal_in_real_data(self):
+        """真实数据上的逐值校验(全部 38273 行, 独立实现 vs 导出结果)。"""
+        records = self.result["typed_records"]
+        counters = {}
+        checked = 0
+        for table, row in iter_source_rows(REAL_RAW):
+            key = f"{table}.{row.tag}"
+            index = counters.get(key, 0)
+            counters[key] = index + 1
+            record = records[key][index]
+            expected = independent_row_map(row)
+            if "values" in record:
+                if record["values"] != expected:
+                    self.fail(f"{key}[{index}] 与独立实现不一致")
+            else:
+                for name, value in expected.items():
+                    if name not in record:
+                        self.fail(f"{key}[{index}] 缺少字段 {name}")
+                    if record[name] != value:
+                        self.fail(f"{key}[{index}] 字段 {name} 值不一致: "
+                                  f"record={record[name]!r} expected={value!r}")
+            checked += 1
+        self.assertGreater(checked, 38000)
 
     def test_focus_tables_keep_deep_structure(self):
         records = self.result["typed_records"]

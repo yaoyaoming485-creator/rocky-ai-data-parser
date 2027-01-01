@@ -45,6 +45,11 @@ def _apply(transform: Transform, key: str, value: Any) -> Any:
     return transform(key, value) if transform else value
 
 
+def element_attributes(elem: ET.Element, transform: Transform = None) -> Dict[str, Any]:
+    """取元素属性, 并逐个应用 transform(供各模型统一走脱敏)。"""
+    return {k: _apply(transform, k, v) for k, v in elem.attrib.items()}
+
+
 def element_to_value(elem: ET.Element, transform: Transform = None) -> Any:
     """把一个元素递归转换成可 JSON 化的值(不丢任何节点)。"""
     children = list(elem)
@@ -153,5 +158,5 @@ def describe_node(elem: ET.Element) -> Dict[str, Any]:
 
 __all__ = [
     "TEXT_KEY", "ATTRS_KEY", "CONTENT_KEY", "Transform",
-    "element_to_value", "child_values", "row_values", "describe_node",
+    "element_attributes", "element_to_value", "child_values", "row_values", "describe_node",
 ]

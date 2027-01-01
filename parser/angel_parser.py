@@ -85,7 +85,9 @@ def _build_typed(table_name: str, row_tag: str, elem: ET.Element,
     model = targets.get(row_tag)
     if model is None:
         return False
-    typed_records.setdefault(f"{table_name}.{row_tag}", []).append(model.from_element(elem))
+    # V2.1.1: 类型化模型同样走脱敏变换, 此前这条路径完全绕过了脱敏
+    record = model.from_element(elem, transform=redact_transform())
+    typed_records.setdefault(f"{table_name}.{row_tag}", []).append(record)
     return True
 
 
@@ -99,7 +101,12 @@ def _generic_rows(table_name: str, elem: ET.Element,
 
 
 def _is_wrapper_row(row: ET.Element) -> bool:
-    """包装行判定: 无属性、且有 2 个以上同标签子元素。"""
+    """包装行判定: 无属性、且有 2 个以上同标签子元素。
+
+    例: ItemConfig/Items 里的 7628 个 Item —— 真正的记录是 Item 而不是 Items。
+    边界: 若某包装元素只含 1 条记录, 会被当作普通行(其记录类型即为该包装元素)。
+    真实数据中不存在这种形态; 阈值取 2 是为了不影响已核实的 38273 条记录总数。
+    """
     if row.attrib:
         return False
     children = list(row)
