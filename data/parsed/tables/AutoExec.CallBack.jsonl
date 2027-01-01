@@ -1,0 +1,4 @@
+{"element": "CallBack", "values": {"args": "['TaskV5',null]", "call": "ANGEL_TOP_LEFT_SUB_ICON_GROUP_ON_CLOSE", "condition": "args[1]['sceneID']==357", "on": "ANGEL_WORLD_ON_NEW_SCENE_ENTERED"}}
+{"element": "CallBack", "values": {"args": "['ExbnScript','activityRoot://SuperHand/script/SuperHand.exbn']", "call": "ANGEL_SYSTEM_APPLY_CALL_A_PLUGIN_ASYNC", "condition": "args[2]=='ExbnScript'", "on": "ANGEL_SYSTEM_ON_A_PLUGIN_INSTALLED"}}
+{"element": "CallBack", "values": {"args": "['ExbnScript','activityRoot://LittleAngelofCivilization/script/LittleAngelofCivilization.exbn']", "call": "ANGEL_SYSTEM_APPLY_CALL_A_PLUGIN_ASYNC", "condition": "args[2]=='ExbnScript'", "on": "ANGEL_SYSTEM_ON_A_PLUGIN_INSTALLED"}}
+{"element": "CallBack", "values": {"args": "['ExbnScript','activityRoot://ROCOLegendBook/script/ROCOLegendBook.exbn']", "call": "ANGEL_SYSTEM_APPLY_CALL_A_PLUGIN_ASYNC", "condition": "args[2]=='ExbnScript'", "on": "ANGEL_SYSTEM_ON_A_PLUGIN_INSTALLED"}}

@@ -1,0 +1,103 @@
+# ROCKY AI — 本地数据解析引擎 (Data Parser)
+
+V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成**数据读取 / 结构识别 / 标准化**,
+为 ROCKY AI 提供稳定、合规的数据接口。
+
+本阶段**不实现任何自动游戏操作**。
+
+---
+
+## 1. 环境要求
+
+* Python 3.10 及以上(仅使用标准库, 无第三方依赖)
+* 实测环境: CPython 3.12.14 (Windows x64)
+
+测试用标准库 unittest, 无需 pytest; 但测试同样可以在装了 pytest 的环境里直接跑。
+
+---
+
+## 2. 目录结构
+
+    rocky_ai/
+      data/
+        raw/          明曦原始文件的只读副本(解析只针对副本进行)
+        parsed/       解析产物(数据字典 / 表结构报告 / 规则 / 配置 / 标准化 JSONL / 完整性报告)
+      parser/
+        angel_parser.py    AngelConfig.xml 解析(26 张表)
+        combat_parser.py   CombatConfig.xml 解析(26 条环境规则)
+        config_parser.py   MxMicroClient.config 解析(键名 + 类型 + 脱敏)
+        ladder_parser.py   LadderMatchConfig.xml 解析(排位赛配置)
+        xmlio.py           XML 读取层(兼容明曦的非良构容器格式)
+        redaction.py       脱敏工具(账号标识 / 令牌 / 个人信息)
+      models/
+        spirit.py      SpiritDes / spiritSkinDes / PropertyDes
+        skill.py       SpiritSkillDes / talentDes
+        item.py        Item
+        combat_rule.py CombatRule
+      tests/           35 个单元测试
+      integrity.py     只读复制 + SHA256 + 完整性报告
+      main.py          流水线入口
+
+> 说明: 需求给出的结构中, 第四个源文件 LadderMatchConfig.xml 没有对应的解析器位置,
+> 因此补充了 parser/ladder_parser.py; 另外补充了 parser/xmlio.py(读取层) 与
+> parser/redaction.py(脱敏) 两个被多个解析器共用的模块。
+
+---
+
+## 3. 运行
+
+    cd rocky_ai
+    python main.py
+
+可选参数:
+
+    python main.py --source <明曦 MxMicroClient 目录>   # 默认 %APPDATA%\Tencent\MingXi\MxMicroClient
+    python main.py --raw  <ROCKY 副本目录>               # 默认 data/raw
+    python main.py --out  <输出目录>                     # 默认 data/parsed
+    python main.py --no-copy                             # 跳过复制, 直接解析已有副本
+    python main.py --no-jsonl                            # 跳过逐表 JSONL 导出
+
+跑测试:
+
+    python -m unittest discover -s tests -t .
+
+---
+
+## 4. 输出说明
+
+| 文件 | 内容 |
+|---|---|
+| data_dictionary.json | 26 张表的字段字典(字段名沿用源文件, 标注是行属性还是子元素) |
+| xml_table_structure.md | XML 表结构报告(每张表的记录数、字段结构、脱敏样本) |
+| angel_config_structure.json | 机器可读的完整结构 + 样本(全量记录不在此文件) |
+| tables/*.jsonl | 标准化后的逐表记录, 每行一条 JSON |
+| combat_rules.json | 26 条环境规则的 id + 原始中文描述 + 机械切分的原文片段 |
+| client_config.json | 配置键名、数据类型、脱敏后的完整文档、rules 段结构 |
+| ladder_match_config.json | 排位赛配置的集合结构与样本 |
+| integrity_report.json / .md | 源文件与副本的 SHA256、字节数、修改时间、文件属性、容器格式体检 |
+| parse_summary.json | 流水线摘要 |
+
+---
+
+## 5. 安全边界(代码层面强制)
+
+1. **只读**: 源文件仅以二进制只读方式打开; 解析前先复制到 data/raw, 所有解析都针对副本。
+2. **不修改明曦原始文件**: 流水线前后对源文件做 SHA256 比对, 测试用例覆盖该约束。
+3. **不修改客户端运行配置**: MxMicroClient.config 只读并脱敏输出。
+4. **不读取游戏进程内存, 不注入 / Hook, 不解析任何私有二进制协议。**
+
+---
+
+## 6. 已验证的源文件格式细节
+
+* **AngelConfig.xml 不是良构 XML**, 而是
+  [0x0B + 2~4 字节二进制头][顶层 XML 元素] 重复 26 段。
+  首段二进制头实测为 0B 81 CA 35; 头部夹带 0x01/0x05/0x0F 等 XML 非法控制字符。
+  头部的语义(长度 / 校验 / 类型)本次未验证, 因此代码只做剥离与记录, 不做断言。
+  该容器形态由 tests/test_angel_parser.py::BinaryContainerTest 锁定。
+* **AngelConfig.xml 带 Windows Hidden 属性**, 普通目录遍历看不到它;
+  程序与脚本都需要用可见隐藏项的方式读取。
+* **CombatConfig.xml / LadderMatchConfig.xml 是常规单根文档**, 无二进制分隔头。
+* **MxMicroClient.config 会在客户端运行期间被回写**
+  (实测 isMediaMuted / isVipImitationEnabled 由 false 变为 true),
+  因此必须以"复制后再解析"的方式取数, 不能直接读源文件。

@@ -1,0 +1,2 @@
+{"element": "Event", "values": {"on": "ANGEL_WORLD_ON_NEW_SCENE_ENTERED_FIRST_TIME", "PluginNode": ""}}
+{"element": "Event", "values": {"condition": "args[1]['sceneID']<2000", "on": "ANGEL_WORLD_ON_NEW_SCENE_ENTERED", "PluginNode": ""}}

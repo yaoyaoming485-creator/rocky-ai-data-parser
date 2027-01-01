@@ -1,0 +1,47 @@
+"""道具(ItemConfig)数据模型。
+
+字段名与取值均照抄明曦 config/AngelConfig.xml 中的 ItemConfig/Items/Item。
+本文件不对字段含义做任何推断。
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Optional
+
+
+ITEM_FIELDS = ("ID", "Name", "Price", "Desc", "Unique", "ExpireTime")
+
+
+@dataclass
+class Item:
+    """一条道具记录。
+
+    声明字段: ID / Name / Price / Desc / Unique / ExpireTime
+    其余属性进入 extra, 避免数据丢失。
+    """
+
+    ID: Optional[str] = None
+    Name: Optional[str] = None
+    Price: Optional[str] = None
+    Desc: Optional[str] = None
+    Unique: Optional[str] = None
+    ExpireTime: Optional[str] = None
+    extra: dict = field(default_factory=dict)
+
+    @classmethod
+    def from_element(cls, elem) -> "Item":
+        # 源文件中 Item 的字段是子元素(<ID>/<Name>/...), 属性形式作为兼容回退
+        merged = dict(elem.attrib)
+        for child in elem:
+            merged[child.tag] = child.text if child.text is not None else ""
+        known = {k: merged.pop(k) for k in ITEM_FIELDS if k in merged}
+        return cls(**known, extra=merged)
+
+    def to_dict(self) -> dict:
+        data = {k: getattr(self, k) for k in ITEM_FIELDS}
+        data.update(self.extra)
+        return data
+
+
+__all__ = ["Item", "ITEM_FIELDS"]

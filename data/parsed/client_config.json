@@ -1,0 +1,668 @@
+{
+  "source_file": "MxMicroClient.config",
+  "version": "4.6.7",
+  "top_level_keys": [
+    "config",
+    "notice",
+    "rejectVipUins",
+    "rules",
+    "version"
+  ],
+  "key_count": 78,
+  "sensitive_key_count": 1,
+  "entries": [
+    {
+      "path": "config",
+      "key": "config",
+      "type": "object",
+      "sensitive_key": false,
+      "container": true
+    },
+    {
+      "path": "config.AttributeEquation",
+      "key": "AttributeEquation",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.ElementalEater",
+      "key": "ElementalEater",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.FlowerPicker",
+      "key": "FlowerPicker",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.GangQiRecorder",
+      "key": "GangQiRecorder",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.backgroundSceneCode",
+      "key": "backgroundSceneCode",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.combatModeData",
+      "key": "combatModeData",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.combatRecordFlags",
+      "key": "combatRecordFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.conciseState",
+      "key": "conciseState",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.defaultQuality",
+      "key": "defaultQuality",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.frameRateMode",
+      "key": "frameRateMode",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.idealWorkingSize",
+      "key": "idealWorkingSize",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isAutoContinuation",
+      "key": "isAutoContinuation",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isAutoManagement",
+      "key": "isAutoManagement",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isAutoRecovery",
+      "key": "isAutoRecovery",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isChangeBlocked",
+      "key": "isChangeBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isClickProtected",
+      "key": "isClickProtected",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isCombatMode",
+      "key": "isCombatMode",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isCombatRecordEnabled",
+      "key": "isCombatRecordEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isCriticalHitSlient",
+      "key": "isCriticalHitSlient",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDarkCompatible",
+      "key": "isDarkCompatible",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDeduplication",
+      "key": "isDeduplication",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDelayDetectEnabled",
+      "key": "isDelayDetectEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDetectEnabled",
+      "key": "isDetectEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDetectFloating",
+      "key": "isDetectFloating",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDoppelgangerEnabeld",
+      "key": "isDoppelgangerEnabeld",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isDoubleEstimation",
+      "key": "isDoubleEstimation",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isEmergencyEnabled",
+      "key": "isEmergencyEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isExperienceBlocked",
+      "key": "isExperienceBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isExtensionShown",
+      "key": "isExtensionShown",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isExtensionSplit",
+      "key": "isExtensionSplit",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isFreezeBlocked",
+      "key": "isFreezeBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isFriendBlocked",
+      "key": "isFriendBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isHideEnabled",
+      "key": "isHideEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isImprovementEnabled",
+      "key": "isImprovementEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isLadderAwardBlocked",
+      "key": "isLadderAwardBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isMachineLearning",
+      "key": "isMachineLearning",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isMarkEnabled",
+      "key": "isMarkEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isMaxShown",
+      "key": "isMaxShown",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isMediaMuted",
+      "key": "isMediaMuted",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isPreciseControl",
+      "key": "isPreciseControl",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isPreparednessEnabled",
+      "key": "isPreparednessEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isQueryRankEnabled",
+      "key": "isQueryRankEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isQuickTooltip",
+      "key": "isQuickTooltip",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isRaterDialogEnabled",
+      "key": "isRaterDialogEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isRaterEnabled",
+      "key": "isRaterEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isRemindEnabled",
+      "key": "isRemindEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isReplayOnly",
+      "key": "isReplayOnly",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isResistEnabled",
+      "key": "isResistEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isRoleBlocked",
+      "key": "isRoleBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isSpiritModified",
+      "key": "isSpiritModified",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isSymbolEnabled",
+      "key": "isSymbolEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isTalentBlocked",
+      "key": "isTalentBlocked",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isThreadPrior",
+      "key": "isThreadPrior",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isToolBarShown",
+      "key": "isToolBarShown",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isTrayIconEnabled",
+      "key": "isTrayIconEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isVipImitationEnabled",
+      "key": "isVipImitationEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isVirtualMovement",
+      "key": "isVirtualMovement",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isVividMode",
+      "key": "isVividMode",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isWatcherEnabled",
+      "key": "isWatcherEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isWebBrowserSilent",
+      "key": "isWebBrowserSilent",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isWeltEnabled",
+      "key": "isWeltEnabled",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.isZoomCompatible",
+      "key": "isZoomCompatible",
+      "type": "boolean",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.optimizationCycle",
+      "key": "optimizationCycle",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.permanentWidgetFlags",
+      "key": "permanentWidgetFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.scale",
+      "key": "scale",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.skinModifiedFlags",
+      "key": "skinModifiedFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.speedFactor",
+      "key": "speedFactor",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.spiritHighlightFlags",
+      "key": "spiritHighlightFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.spiritModifiedFlags",
+      "key": "spiritModifiedFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "config.watcherModeFlags",
+      "key": "watcherModeFlags",
+      "type": "integer",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "notice",
+      "key": "notice",
+      "type": "string",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "rejectVipUins",
+      "key": "rejectVipUins",
+      "type": "array",
+      "sensitive_key": true,
+      "container": true
+    },
+    {
+      "path": "rules",
+      "key": "rules",
+      "type": "object",
+      "sensitive_key": false,
+      "container": true
+    },
+    {
+      "path": "rules.description",
+      "key": "description",
+      "type": "string",
+      "sensitive_key": false,
+      "container": false
+    },
+    {
+      "path": "rules.skinRules",
+      "key": "skinRules",
+      "type": "array",
+      "sensitive_key": false,
+      "container": true
+    },
+    {
+      "path": "rules.spiritRules",
+      "key": "spiritRules",
+      "type": "array",
+      "sensitive_key": false,
+      "container": true
+    },
+    {
+      "path": "version",
+      "key": "version",
+      "type": "string",
+      "sensitive_key": false,
+      "container": false
+    }
+  ],
+  "redacted_document": {
+    "config": {
+      "AttributeEquation": false,
+      "ElementalEater": false,
+      "FlowerPicker": false,
+      "GangQiRecorder": false,
+      "backgroundSceneCode": 10682369,
+      "combatModeData": 1,
+      "combatRecordFlags": 10617352,
+      "conciseState": 0,
+      "defaultQuality": 2,
+      "frameRateMode": 1,
+      "idealWorkingSize": 400,
+      "isAutoContinuation": true,
+      "isAutoManagement": true,
+      "isAutoRecovery": true,
+      "isChangeBlocked": false,
+      "isClickProtected": false,
+      "isCombatMode": true,
+      "isCombatRecordEnabled": false,
+      "isCriticalHitSlient": false,
+      "isDarkCompatible": true,
+      "isDeduplication": false,
+      "isDelayDetectEnabled": true,
+      "isDetectEnabled": false,
+      "isDetectFloating": false,
+      "isDoppelgangerEnabeld": false,
+      "isDoubleEstimation": false,
+      "isEmergencyEnabled": false,
+      "isExperienceBlocked": false,
+      "isExtensionShown": true,
+      "isExtensionSplit": false,
+      "isFreezeBlocked": false,
+      "isFriendBlocked": false,
+      "isHideEnabled": false,
+      "isImprovementEnabled": true,
+      "isLadderAwardBlocked": false,
+      "isMachineLearning": true,
+      "isMarkEnabled": false,
+      "isMaxShown": false,
+      "isMediaMuted": true,
+      "isPreciseControl": false,
+      "isPreparednessEnabled": true,
+      "isQueryRankEnabled": true,
+      "isQuickTooltip": true,
+      "isRaterDialogEnabled": true,
+      "isRaterEnabled": false,
+      "isRemindEnabled": false,
+      "isReplayOnly": false,
+      "isResistEnabled": true,
+      "isRoleBlocked": false,
+      "isSpiritModified": false,
+      "isSymbolEnabled": false,
+      "isTalentBlocked": false,
+      "isThreadPrior": false,
+      "isToolBarShown": true,
+      "isTrayIconEnabled": false,
+      "isVipImitationEnabled": true,
+      "isVirtualMovement": false,
+      "isVividMode": false,
+      "isWatcherEnabled": true,
+      "isWebBrowserSilent": true,
+      "isWeltEnabled": false,
+      "isZoomCompatible": false,
+      "optimizationCycle": 60000,
+      "permanentWidgetFlags": -1,
+      "scale": 1,
+      "skinModifiedFlags": 1025,
+      "speedFactor": 1,
+      "spiritHighlightFlags": 5,
+      "spiritModifiedFlags": 3,
+      "watcherModeFlags": 3
+    },
+    "notice": "",
+    "rejectVipUins": {
+      "redacted": true,
+      "original_length": 0,
+      "value": []
+    },
+    "rules": {
+      "description": "",
+      "skinRules": [],
+      "spiritRules": []
+    },
+    "version": "4.6.7"
+  },
+  "rules_section": {
+    "keys": [
+      "description",
+      "skinRules",
+      "spiritRules"
+    ],
+    "types": {
+      "description": "string",
+      "skinRules": "array",
+      "spiritRules": "array"
+    },
+    "lengths": {
+      "description": 0,
+      "skinRules": 0,
+      "spiritRules": 0
+    }
+  },
+  "notes": [
+    "键名与数据类型照抄源文件, 未做语义改写。",
+    "账号标识/令牌类字段已脱敏, 原始值不出现在任何输出文件中。"
+  ]
+}

@@ -1,0 +1,9 @@
+{"element": "Trigger", "values": {"ids": "2007,13", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "190", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "103,105,109", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "47,35,54,45", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "240,241,242", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "245", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "13000", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "72", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "343", "once": "true", "type": "enterRoom", "Click": ""}}

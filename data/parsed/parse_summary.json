@@ -1,0 +1,14 @@
+{
+  "source": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient",
+  "raw_dir": "D:\\work\\rocky_ai\\data\\raw",
+  "out_dir": "D:\\work\\rocky_ai\\data\\parsed",
+  "data_version": "4.6.7",
+  "files_ok": 4,
+  "files_total": 4,
+  "all_hashes_match": true,
+  "tables": 26,
+  "table_rows_total": 38273,
+  "combat_rules": 26,
+  "client_config_keys": 78,
+  "jsonl_rows": 38273
+}

@@ -1,0 +1,133 @@
+{
+  "generated_at": "2027-01-01T17:47:18.507242+08:00",
+  "raw_dir": "D:\\work\\rocky_ai\\data\\raw",
+  "data_version": "4.6.7",
+  "file_count": 4,
+  "files_expected": 4,
+  "files_ok": 4,
+  "files_with_mismatch": 0,
+  "files_missing": 0,
+  "missing_files": [],
+  "all_hashes_match": true,
+  "files": [
+    {
+      "relative_path": "MxMicroClient.config",
+      "source_path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\MxMicroClient.config",
+      "target_name": "MxMicroClient.config",
+      "present": true,
+      "source_size": 1798,
+      "source_mtime": "2027-01-01T17:36:40.700993+08:00",
+      "source_mtime_utc": "2027-01-01T09:36:40.700993+00:00",
+      "source_attributes": [
+        "ARCHIVE"
+      ],
+      "source_sha256": "54c0c64b7cf6acddf4857931ff92f8af9ef9289afadcebae6255932b0f52bf04",
+      "copy_path": "D:\\work\\rocky_ai\\data\\raw\\MxMicroClient.config",
+      "copy_size": 1798,
+      "copy_sha256": "54c0c64b7cf6acddf4857931ff92f8af9ef9289afadcebae6255932b0f52bf04",
+      "sha256_match": true,
+      "size_match": true,
+      "status": "copied"
+    },
+    {
+      "relative_path": "config/AngelConfig.xml",
+      "source_path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\AngelConfig.xml",
+      "target_name": "AngelConfig.xml",
+      "present": true,
+      "source_size": 10538203,
+      "source_mtime": "2027-01-01T16:54:53.682334+08:00",
+      "source_mtime_utc": "2027-01-01T08:54:53.682334+00:00",
+      "source_attributes": [
+        "HIDDEN"
+      ],
+      "source_sha256": "3707930f7f33a118a096e79494b5d90f106ef2141bde6ed100a71b26e3f9ddc3",
+      "copy_path": "D:\\work\\rocky_ai\\data\\raw\\AngelConfig.xml",
+      "copy_size": 10538203,
+      "copy_sha256": "3707930f7f33a118a096e79494b5d90f106ef2141bde6ed100a71b26e3f9ddc3",
+      "sha256_match": true,
+      "size_match": true,
+      "status": "copied",
+      "container_format": {
+        "source_bytes": 10538203,
+        "binary_separator_count": 26,
+        "binary_separator_lengths": [
+          3,
+          4,
+          5
+        ],
+        "first_binary_separator_hex": "0b81ca35",
+        "invalid_control_chars_after_strip": 0,
+        "starts_with_tag_after_strip": true,
+        "is_wellformed_single_root": false
+      }
+    },
+    {
+      "relative_path": "config/CombatConfig.xml",
+      "source_path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\CombatConfig.xml",
+      "target_name": "CombatConfig.xml",
+      "present": true,
+      "source_size": 3452,
+      "source_mtime": "2027-01-01T16:54:53.442825+08:00",
+      "source_mtime_utc": "2027-01-01T08:54:53.442825+00:00",
+      "source_attributes": [
+        "ARCHIVE"
+      ],
+      "source_sha256": "5036545500f7ce612703b14f25d7f92f87e86d615aba6ac0fd0a4acb817b16e1",
+      "copy_path": "D:\\work\\rocky_ai\\data\\raw\\CombatConfig.xml",
+      "copy_size": 3452,
+      "copy_sha256": "5036545500f7ce612703b14f25d7f92f87e86d615aba6ac0fd0a4acb817b16e1",
+      "sha256_match": true,
+      "size_match": true,
+      "status": "copied",
+      "container_format": {
+        "source_bytes": 3452,
+        "binary_separator_count": 0,
+        "binary_separator_lengths": [],
+        "first_binary_separator_hex": null,
+        "invalid_control_chars_after_strip": 0,
+        "starts_with_tag_after_strip": true,
+        "is_wellformed_single_root": true
+      }
+    },
+    {
+      "relative_path": "config/LadderMatchConfig.xml",
+      "source_path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\LadderMatchConfig.xml",
+      "target_name": "LadderMatchConfig.xml",
+      "present": true,
+      "source_size": 121469,
+      "source_mtime": "2027-01-01T16:54:53.507447+08:00",
+      "source_mtime_utc": "2027-01-01T08:54:53.507447+00:00",
+      "source_attributes": [
+        "ARCHIVE"
+      ],
+      "source_sha256": "f83fc427733e17c4cacc238a93b21e82859341cab06781a192bac9da3b49075f",
+      "copy_path": "D:\\work\\rocky_ai\\data\\raw\\LadderMatchConfig.xml",
+      "copy_size": 121469,
+      "copy_sha256": "f83fc427733e17c4cacc238a93b21e82859341cab06781a192bac9da3b49075f",
+      "sha256_match": true,
+      "size_match": true,
+      "status": "copied",
+      "container_format": {
+        "source_bytes": 121469,
+        "binary_separator_count": 0,
+        "binary_separator_lengths": [],
+        "first_binary_separator_hex": null,
+        "invalid_control_chars_after_strip": 0,
+        "starts_with_tag_after_strip": true,
+        "is_wellformed_single_root": true
+      }
+    }
+  ],
+  "read_only_policy": [
+    "源文件仅以 rb 模式打开, 未以任何方式写入明曦原始目录。",
+    "所有解析均在 data/raw 的副本上进行。",
+    "未读取游戏进程内存, 未注入/Hook, 未解析私有二进制协议。"
+  ],
+  "extra": {
+    "tables": 26,
+    "table_rows_total": 38273,
+    "combat_rules": 26,
+    "client_config_keys": 78,
+    "jsonl_rows": 38273
+  }
+}

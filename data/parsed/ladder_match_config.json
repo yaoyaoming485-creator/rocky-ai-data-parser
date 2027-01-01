@@ -1,0 +1,488 @@
+{
+  "source_file": "LadderMatchConfig.xml",
+  "source_read_meta": {
+    "source_bytes": 121469,
+    "text_chars": 103147,
+    "text_encoding": "utf-8",
+    "container": "single_document"
+  },
+  "root": {
+    "tag": "LadderMatchConfig",
+    "attributes": {},
+    "child_elements": [
+      "Medals",
+      "MatchRewards",
+      "WinRewards",
+      "SeasonRewards",
+      "SeasonRewardIds",
+      "DSeasonRewardIds",
+      "SeasonRewardRule",
+      "Rule",
+      "LimitSpirit",
+      "SpiritCost",
+      "LadderQuest0",
+      "LadderQuest1",
+      "LadderAchivement"
+    ]
+  },
+  "collection_count": 13,
+  "collections": [
+    {
+      "collection": "Medals",
+      "row_count": 7,
+      "row_tags": [
+        "Medal"
+      ],
+      "samples": [
+        {
+          "element": "Medal",
+          "values": {
+            "name": "镇狱修罗王"
+          }
+        },
+        {
+          "element": "Medal",
+          "values": {
+            "name": "觉醒大天使"
+          }
+        },
+        {
+          "element": "Medal",
+          "values": {
+            "name": "摩萨尤斯"
+          }
+        },
+        {
+          "element": "Medal",
+          "values": {
+            "name": "伊芙利特"
+          }
+        },
+        {
+          "element": "Medal",
+          "values": {
+            "name": "穆图"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "MatchRewards",
+      "row_count": 5,
+      "row_tags": [
+        "MatchReward"
+      ],
+      "samples": [
+        {
+          "element": "MatchReward",
+          "values": {
+            "name": "5w经验果"
+          }
+        },
+        {
+          "element": "MatchReward",
+          "values": {
+            "name": "5w经验果"
+          }
+        },
+        {
+          "element": "MatchReward",
+          "values": {
+            "name": "5w经验果"
+          }
+        },
+        {
+          "element": "MatchReward",
+          "values": {
+            "name": "5w经验果"
+          }
+        },
+        {
+          "element": "MatchReward",
+          "values": {
+            "name": "5w经验果"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "WinRewards",
+      "row_count": 5,
+      "row_tags": [
+        "WinReward"
+      ],
+      "samples": [
+        {
+          "element": "WinReward",
+          "values": {
+            "name": "防御、魔抗、精力之果随机其一，有概率获得果儿糖"
+          }
+        },
+        {
+          "element": "WinReward",
+          "values": {
+            "name": "防御、魔抗、精力之果随机其一，有概率获得果儿糖"
+          }
+        },
+        {
+          "element": "WinReward",
+          "values": {
+            "name": "攻击、魔攻、速度之果随机其一，有概率获得果儿糖"
+          }
+        },
+        {
+          "element": "WinReward",
+          "values": {
+            "name": "攻击、魔攻、速度之果随机其一，有概率获得果儿糖"
+          }
+        },
+        {
+          "element": "WinReward",
+          "values": {
+            "name": "攻击、魔攻、速度之果随机其一，有概率获得果儿糖"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "SeasonRewards",
+      "row_count": 5,
+      "row_tags": [
+        "SeasonReward"
+      ],
+      "samples": [
+        {
+          "element": "SeasonReward",
+          "values": {
+            "name": "果儿糖*3，5w经验果*5，入门训练师边框*30天"
+          }
+        },
+        {
+          "element": "SeasonReward",
+          "values": {
+            "name": "果儿糖*5，10w经验果*5，初级训练师边框*30天"
+          }
+        },
+        {
+          "element": "SeasonReward",
+          "values": {
+            "name": "果儿糖*5，10w经验果*10，中级训练师边框*30天"
+          }
+        },
+        {
+          "element": "SeasonReward",
+          "values": {
+            "name": "果儿糖*10，10w经验果*15，高级训练师边框*30天，专属宠物蛋*1"
+          }
+        },
+        {
+          "element": "SeasonReward",
+          "values": {
+            "name": "果儿糖*10，10w经验果*20，大师训练师边框*30天，专属宠物蛋*1，专属套装*1"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "SeasonRewardIds",
+      "row_count": 5,
+      "row_tags": [
+        "Level"
+      ],
+      "samples": [
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        },
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        },
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        },
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        },
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        }
+      ]
+    },
+    {
+      "collection": "DSeasonRewardIds",
+      "row_count": 2,
+      "row_tags": [
+        "Level"
+      ],
+      "samples": [
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        },
+        {
+          "element": "Level",
+          "values": {
+            "Reward": ""
+          }
+        }
+      ]
+    },
+    {
+      "collection": "SeasonRewardRule",
+      "row_count": 0,
+      "row_tags": [],
+      "samples": []
+    },
+    {
+      "collection": "Rule",
+      "row_count": 0,
+      "row_tags": [],
+      "samples": []
+    },
+    {
+      "collection": "LimitSpirit",
+      "row_count": 6,
+      "row_tags": [
+        "id"
+      ],
+      "samples": [
+        {
+          "element": "id",
+          "values": {}
+        },
+        {
+          "element": "id",
+          "values": {}
+        },
+        {
+          "element": "id",
+          "values": {}
+        },
+        {
+          "element": "id",
+          "values": {}
+        },
+        {
+          "element": "id",
+          "values": {}
+        }
+      ]
+    },
+    {
+      "collection": "SpiritCost",
+      "row_count": 100,
+      "row_tags": [
+        "spirit"
+      ],
+      "samples": [
+        {
+          "element": "spirit",
+          "values": {
+            "id": "3144",
+            "cost": "2"
+          }
+        },
+        {
+          "element": "spirit",
+          "values": {
+            "id": "3116",
+            "cost": "2"
+          }
+        },
+        {
+          "element": "spirit",
+          "values": {
+            "id": "3103",
+            "cost": "2"
+          }
+        },
+        {
+          "element": "spirit",
+          "values": {
+            "id": "3031",
+            "cost": "2"
+          }
+        },
+        {
+          "element": "spirit",
+          "values": {
+            "id": "2908",
+            "cost": "2"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "LadderQuest0",
+      "row_count": 255,
+      "row_tags": [
+        "Quest"
+      ],
+      "samples": [
+        {
+          "element": "Quest",
+          "values": {
+            "id": "1",
+            "diff": "1",
+            "desc": "获胜单局内使对手睡眠"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "2",
+            "diff": "1",
+            "desc": "获胜单局内使对手麻醉"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "3",
+            "diff": "1",
+            "desc": "获胜单局内使对手烧伤"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "4",
+            "diff": "1",
+            "desc": "获胜单局内使对手冰冻"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "5",
+            "diff": "1",
+            "desc": "获胜单局内使对手中毒"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "LadderQuest1",
+      "row_count": 285,
+      "row_tags": [
+        "Quest"
+      ],
+      "samples": [
+        {
+          "element": "Quest",
+          "values": {
+            "id": "1",
+            "diff": "1",
+            "desc": "获胜单局内将1只宠物物攻提升1级"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "2",
+            "diff": "1",
+            "desc": "获胜单局内将1只宠物物防提升1级"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "3",
+            "diff": "1",
+            "desc": "获胜单局内将1只宠物魔攻提升1级"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "4",
+            "diff": "1",
+            "desc": "获胜单局内将1只宠物魔防提升1级"
+          }
+        },
+        {
+          "element": "Quest",
+          "values": {
+            "id": "5",
+            "diff": "1",
+            "desc": "获胜单局内将1只宠物速度提升1级"
+          }
+        }
+      ]
+    },
+    {
+      "collection": "LadderAchivement",
+      "row_count": 118,
+      "row_tags": [
+        "Achivement"
+      ],
+      "samples": [
+        {
+          "element": "Achivement",
+          "values": {
+            "id": "1",
+            "diff": "1",
+            "name": "卓尔不凡",
+            "desc": "累积使用500次普通属性技能"
+          }
+        },
+        {
+          "element": "Achivement",
+          "values": {
+            "id": "2",
+            "diff": "1",
+            "name": "火力全开",
+            "desc": "累积使用500次火属性技能"
+          }
+        },
+        {
+          "element": "Achivement",
+          "values": {
+            "id": "3",
+            "diff": "1",
+            "name": "百川入海",
+            "desc": "累积使用500次水属性技能"
+          }
+        },
+        {
+          "element": "Achivement",
+          "values": {
+            "id": "4",
+            "diff": "1",
+            "name": "电闪雷鸣",
+            "desc": "累积使用500次电属性技能"
+          }
+        },
+        {
+          "element": "Achivement",
+          "values": {
+            "id": "5",
+            "diff": "1",
+            "name": "幻草化境",
+            "desc": "累积使用500次草属性技能"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "集合名、条目名与属性名均照抄源文件, 未改写。",
+    "每类集合最多抽取 5 条脱敏样本。"
+  ]
+}
