@@ -129,3 +129,14 @@
 - 备份目录: D:\work\rocky-backups\<时间戳>\ (逐字节, git blob 校验)
 - 明曦源目录全程只读; 独立副本在 D:\work\rocky-original-data\
 ---
+
+## 2027-01-01 19:25 V2.1.1 收尾增量(非阻塞任务 N1 / N3)
+
+- 新增 indexer.py: 本地 SQLite 检索索引(rows + fields 叶子值 + meta), 41 张表 / 38373 行可查;
+  实测: 按 spirit_conf.SpiritDes.id=3262 查得 弥迹辛西娅; 字段路径保留原始名
+- 新增 battle/schema.py: Battle State 契约 JSON Schema + 标准库轻量校验器
+- 新增 tests/test_indexer.py(10 个用例), 测试总数 125 -> 135 全绿
+- .gitignore 增加 data/snapshots/ 与 data/index/(均为可再生产物)
+- 交付包重新生成: rocky_ai-deliverable-v2.1.1.zip
+- Git: 本地提交, 仍**未推送**
+---
