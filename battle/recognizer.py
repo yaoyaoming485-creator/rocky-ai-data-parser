@@ -69,31 +69,81 @@ class BattleRecognizer:
         return state
 
     def static_skill(self, skill_id: Any) -> SkillState:
-        """只填静态可得字段的技能。"""
-        record = self.catalog.skill(skill_id)
-        provenance = f"spiritSkill_conf.SpiritSkillDes[id={skill_id}]" if record else None
+        """只填静态可得字段的技能。
+
+        V2.1.3(重复技能歧义): 不再静默取第一条。
+          * 唯一记录        -> 照常填写;
+          * 完全相同的重复  -> 视为**等价记录**, 取共同内容, note 写明等价来源与条数;
+          * 内容不同的重复  -> 逐字段判定: 一致字段照填, **冲突字段标记 UNKNOWN** 并写明冲突取值;
+          * 观测到的技能 ID 与当前 PP 由观测提供, 不受静态歧义影响。
+        """
+        records = self.catalog.get_skills_by_id(skill_id)
+        provenance = f"spiritSkill_conf.SpiritSkillDes[id={skill_id}]"
         state = SkillState()
-        if record:
-            state.skill_id = Field.observed(record.get("id"), provenance)
-            state.name = Field.observed(record.get("name"), provenance)
-            state.description = Field.observed(record.get("description"), provenance)
-            state.power = Field.observed(record.get("power"), provenance)
-            state.pp_max = Field.observed(record.get("ppMax"), provenance,
-                                          "源字段名 ppMax, 具体语义未标注")
-            state.speed = Field.observed(record.get("speed"), provenance)
-            state.attack_type = Field.observed(record.get("attackType"), provenance,
-                                               "数值编码, 无对照表")
-            state.damage_type = Field.observed(record.get("damageType"), provenance,
-                                               "数值编码, 无对照表")
-            status_id = record.get("property")
-            status_name = self.catalog.status_name(status_id)
+        if not records:
+            state.skill_id = Field.unknown("静态目录中无此技能")
+            return state
+
+        if len(records) == 1:
+            self._fill_skill(state, records[0], provenance)
+            return state
+
+        identical = all(r == records[0] for r in records[1:])
+        if identical:
+            self._fill_skill(state, records[0], provenance)
+            state.skill_id.note = (
+                f"该 ID 在源数据中有 {len(records)} 条完全相同的记录(等价记录), "
+                f"静态字段取自共同内容; 全部记录见 "
+                f"catalog.get_skills_by_id({skill_id!r})")
+            return state
+
+        ambiguity = f"该技能 ID 在源数据中有 {len(records)} 条内容不同的记录"
+        state.skill_id = Field.observed(records[0].get("id"), provenance,
+                                       f"{ambiguity}; 冲突字段已标记 UNKNOWN")
+        for attr, target in (("name", "name"), ("description", "description"),
+                             ("power", "power"), ("ppMax", "pp_max"),
+                             ("speed", "speed"), ("attackType", "attack_type"),
+                             ("damageType", "damage_type")):
+            values = [r.get(attr) for r in records]
+            if all(v == values[0] for v in values):
+                setattr(state, target, Field.observed(values[0], provenance))
+            else:
+                detail = " | ".join(str(v)[:60] for v in values)
+                setattr(state, target, Field.unknown(
+                    f"{ambiguity}, 字段 {attr} 取值冲突: {detail}"))
+        props = [r.get("property") for r in records]
+        if all(p == props[0] for p in props):
+            status_name = self.catalog.status_name(props[0])
             if status_name:
                 state.status_effect = Field.observed(
-                    status_name,
-                    f"spiritSkill_conf.PropertyDes[id={status_id}]")
+                    status_name, f"spiritSkill_conf.PropertyDes[id={props[0]}]")
+            else:
+                state.status_effect = Field.unknown("技能 property 无对应状态名")
         else:
-            state.skill_id = Field.unknown("静态目录中无此技能")
+            detail = " | ".join(str(p) for p in props)
+            state.status_effect = Field.unknown(
+                f"{ambiguity}, 字段 property 取值冲突: {detail}")
         return state
+
+    def _fill_skill(self, state: SkillState, record: Dict[str, Any],
+                    provenance: str) -> None:
+        """用单条技能记录填充静态字段。"""
+        state.skill_id = Field.observed(record.get("id"), provenance)
+        state.name = Field.observed(record.get("name"), provenance)
+        state.description = Field.observed(record.get("description"), provenance)
+        state.power = Field.observed(record.get("power"), provenance)
+        state.pp_max = Field.observed(record.get("ppMax"), provenance,
+                                      "源字段名 ppMax, 具体语义未标注")
+        state.speed = Field.observed(record.get("speed"), provenance)
+        state.attack_type = Field.observed(record.get("attackType"), provenance,
+                                           "数值编码, 无对照表")
+        state.damage_type = Field.observed(record.get("damageType"), provenance,
+                                           "数值编码, 无对照表")
+        status_id = record.get("property")
+        status_name = self.catalog.status_name(status_id)
+        if status_name:
+            state.status_effect = Field.observed(
+                status_name, f"spiritSkill_conf.PropertyDes[id={status_id}]")
 
     def static_equipment(self, equipment_id: Any) -> EquipmentState:
         record = self.catalog.equipment.get(str(equipment_id))

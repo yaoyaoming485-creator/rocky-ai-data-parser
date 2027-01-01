@@ -196,3 +196,48 @@
 - 明曦原始数据: 4 个文件哈希未变(只读)
 - Git: 本地提交, **未推送 GitHub**; 交付包含第三方原始数据副本, 已在 NOTICE-数据说明.txt 标注勿公开发布
 ---
+
+## 2027-01-01 19:35 V2.1.3 重复技能歧义修复
+
+### 修改文件(修改前 SHA256 -> 修改后 SHA256, 前 12 位; 修改前版本取自 git HEAD)
+
+| battle/catalog.py | 6D025446F41A | 8A55400D2BA6 |
+| battle/recognizer.py | 941F973C2A99 | 20485E670406 |
+| docs/MODIFICATION-LOG.md | 2B4C531BADAA | AA7EE884F86A |
+| duplicate_report.py | (new) | 75175E72081C |
+| README.md | CE5DD905A43D | 6C673728D2BE |
+
+### 新增文件
+
+| 文件 | SHA256 前 12 位 |
+|---|---|
+| tests/test_skill_duplicates.py | 44C3E9FED7B4 |
+| docs/V2.1.3-重复技能歧义修复报告.md | {{NEW_DOC}} |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 200 tests, 200 通过 / 0 失败 / 0 跳过 / 0 错误
+- 增量: V2.1.2 的 178 -> 200 (新增 22)
+- 既有 178 个测试全部保留, 未删除、未跳过、未降低断言
+
+### 重复技能处理结果(真实数据)
+
+- 技能表 4077 条记录 / 4071 个不同 ID / 6 组重复, 全部记录可查
+- 188 冲突字段 power(25 vs 60); 1317 / 1335 / 1579 冲突字段 description;
+  1358 冲突字段 description + power(125 vs 100) + speed(7 vs 9); 1356 完全相同(等价记录)
+- 单值接口 get_skill() / skill() 对重复 ID 抛 AmbiguousRecordError, 不再静默取第一条
+- catalog.skills 改为受控视图: 重复 ID 的 [id] 与 .get(id) 均抛异常
+- recognizer.static_skill(): 冲突字段标 UNKNOWN 并写明冲突取值; 一致字段照填;
+  观测到的技能 ID 与当前 PP 保留; 完全相同的重复识别为等价记录
+
+### 交付
+
+- 交付包: D:\work\rocky-ai-deliverable-v2.1.3.zip
+- SHA256: 瑙佸寘澶栨枃浠?D:\work\rocky-ai-deliverable-v2.1.3.sha256
+- 历史包保留: rocky_ai-deliverable.zip / rocky_ai-deliverable-v2.1.zip /
+  rocky_ai-deliverable-v2.1.1.zip / rocky-ai-deliverable-v2.1.2.zip
+- 备份目录: D:\work\rocky-backups\20270101-v213-191811 (4 个修改前文件, git blob 逐字节校验)
+- 明曦原始数据: 4 个文件哈希未变(只读)
+- Git: 本地提交, 未推送 GitHub
+---

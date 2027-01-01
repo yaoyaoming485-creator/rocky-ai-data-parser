@@ -45,6 +45,51 @@ class AmbiguousRecordError(LookupError):
             f"单值接口不能静默选择; 请用 {method}() 取全部记录")
 
 
+class SingleRecordView(dict):
+    """单值视图: 对存在重复记录的 ID, 任何读取路径都抛歧义异常, 不做静默选择。
+
+    V2.1.3: 技能索引改用本视图, 避免通过 catalog.skills[id] 绕开歧义检查。
+    """
+
+    def __init__(self, by_id: Dict[str, List[Dict[str, Any]]],
+                 ambiguous_ids, entity: str, method: str):
+        super().__init__()
+        self._by_id = by_id
+        self._ambiguous = {str(x) for x in ambiguous_ids}
+        self._entity = entity
+        self._method = method
+        for key, group in by_id.items():
+            if key not in self._ambiguous:
+                dict.__setitem__(self, key, group[0])
+
+    def _guard(self, key) -> None:
+        name = str(key)
+        if name in self._ambiguous:
+            raise AmbiguousRecordError(self._entity, name,
+                                      len(self._by_id[name]), self._method)
+
+    def __getitem__(self, key):
+        self._guard(key)
+        return dict.__getitem__(self, key)
+
+    def get(self, key, default=None):
+        self._guard(key)
+        return dict.get(self, key, default)
+
+    def __contains__(self, key) -> bool:
+        # 歧义 ID 依然"存在", 让调用方走到取值处触发异常, 而不是误判为不存在
+        return str(key) in self._ambiguous or dict.__contains__(self, key)
+
+    def keys(self):
+        return list(dict.keys(self))
+
+    def values(self):
+        return list(dict.values(self))
+
+    def items(self):
+        return list(dict.items(self))
+
+
 def flatten_record(record: Dict[str, Any]) -> Dict[str, Any]:
     """归一化记录形态(类型化模型是平铺字典, 通用行是 {element, values})。"""
     if isinstance(record, dict) and "values" in record and "element" in record:
@@ -108,7 +153,9 @@ class MingXiCatalog:
 
         skill_rows = rows("spiritSkill_conf.SpiritSkillDes")
         self.skills_by_id, self.skill_duplicates = build_index(skill_rows, "id")
-        self.skills = {k: v[0] for k, v in self.skills_by_id.items()}
+        # V2.1.3: 受控单值视图 —— 重复 ID 一律抛歧义异常, 不再静默取第一条
+        self.skills = SingleRecordView(self.skills_by_id, self.skill_duplicates,
+                                       "技能", "get_skills_by_id")
 
         equipment_rows = rows("spiritEquipment_conf.EquipmentDes")
         self.equipment_by_id, self.equipment_duplicates = build_index(equipment_rows, "id")
@@ -210,10 +257,39 @@ class MingXiCatalog:
 
     # ---------- 其它查询 ----------
     def skill(self, skill_id: Any) -> Optional[Dict[str, Any]]:
-        return self.skills.get(str(skill_id))
+        """单值接口(兼容名)。
+
+        V2.1.3: 重复 ID 抛 AmbiguousRecordError, **不再静默取第一条**。
+        """
+        group = self.skills_by_id.get(str(skill_id))
+        if not group:
+            return None
+        if len(group) > 1:
+            raise AmbiguousRecordError("技能", str(skill_id), len(group),
+                                      "get_skills_by_id")
+        return group[0]
+
+    def get_skills_by_id(self, skill_id: Any) -> List[Dict[str, Any]]:
+        """返回该 ID 的**全部**技能记录(源顺序)。不存在则空列表。"""
+        return list(self.skills_by_id.get(str(skill_id), []))
+
+    def get_skill(self, skill_id: Any) -> Dict[str, Any]:
+        """单值接口。重复 ID 抛 AmbiguousRecordError; 不存在抛 KeyError。"""
+        group = self.skills_by_id.get(str(skill_id))
+        if not group:
+            raise KeyError(f"技能 id={skill_id} 不存在")
+        if len(group) > 1:
+            raise AmbiguousRecordError("技能", str(skill_id), len(group),
+                                      "get_skills_by_id")
+        return group[0]
+
+    def skill_ambiguity(self, skill_id: Any) -> Optional[Dict[str, Any]]:
+        """返回该 ID 的重复诊断信息(非重复则 None)。"""
+        return self.skill_duplicates.get(str(skill_id))
 
     def skills_by_id_list(self, skill_id: Any) -> List[Dict[str, Any]]:
-        return list(self.skills_by_id.get(str(skill_id), []))
+        """兼容别名, 等价于 get_skills_by_id。"""
+        return self.get_skills_by_id(skill_id)
 
     def element_name(self, element_id: Any) -> Optional[str]:
         return self.elements.get(str(element_id))
@@ -266,5 +342,5 @@ def _int_key(value: str):
 
 __all__ = [
     "MingXiCatalog", "RAW_STAT_FIELDS", "AmbiguousRecordError",
-    "flatten_record", "build_index", "diff_fields",
+    "SingleRecordView", "flatten_record", "build_index", "diff_fields",
 ]

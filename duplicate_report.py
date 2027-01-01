@@ -75,10 +75,14 @@ def main(argv=None) -> int:
             info["duplicate_id_count"], info["identical_pair_count"],
             info["differing_pair_count"], info["extra_record_count"]))
         for dup in info["duplicates"]:
-            print("    id=%-8s 出现 %d 次  完全相同=%s" % (
-                dup["id"], dup["count"], dup["identical"]))
+            extra = ""
+            if not dup["identical"]:
+                extra = "  冲突字段=" + (",".join(dup["differing_fields"]) or "-")
+            print("    id=%-8s 出现 %d 次  完全相同=%s%s" % (
+                dup["id"], dup["count"], dup["identical"], extra))
     print()
-    print("所有原始记录仍可通过 catalog.get_spirits_by_id(id) 取得")
+    print("所有原始记录仍可通过 catalog.get_spirits_by_id(id) / get_skills_by_id(id) 取得")
+    print("单值接口 get_spirit() / get_skill() 对重复 ID 均抛 AmbiguousRecordError, 不做静默选择")
 
     if args.save:
         out = ROOT / "data" / "parsed" / "duplicate_id_report.json"

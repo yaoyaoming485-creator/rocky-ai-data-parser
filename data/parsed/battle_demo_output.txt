@@ -1,6 +1,6 @@
 ﻿python.exe : 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
-所在位置 行:1 字符: 234
-+ ...  demo ---'; & 'C:\Users\yaoming\AppData\Roaming\uv\python\cpython-3.1 ...
+所在位置 行:1 字符: 197
++ ...  demo ==='; & 'C:\Users\yaoming\AppData\Roaming\uv\python\cpython-3.1 ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (精灵索引存在重复 ID: 2 ...) 对这些 ID 会抛歧义异常:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
