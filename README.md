@@ -101,3 +101,24 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 * **MxMicroClient.config 会在客户端运行期间被回写**
   (实测 isMediaMuted / isVipImitationEnabled 由 false 变为 true),
   因此必须以"复制后再解析"的方式取数, 不能直接读源文件。
+
+---
+
+## 7. data/raw/ 说明
+
+`data/raw/` 存放明曦客户端四个数据文件的**逐字节副本**, 已纳入版本库, 便于复现解析结果。
+
+| 文件 | 字节 | SHA256 |
+|---|---|---|
+| MxMicroClient.config | 1798 | 54c0c64b7cf6acddf4857931ff92f8af9ef9289afadcebae6255932b0f52bf04 |
+| config/AngelConfig.xml | 10538203 | 3707930f7f33a118a096e79494b5d90f106ef2141bde6ed100a71b26e3f9ddc3 |
+| config/CombatConfig.xml | 3452 | 5036545500f7ce612703b14f25d7f92f87e86d615aba6ac0fd0a4acb817b16e1 |
+| config/LadderMatchConfig.xml | 121469 | f83fc427733e17c4cacc238a93b21e82859341cab06781a192bac9da3b49075f |
+
+注意事项:
+
+* 这些副本属于第三方(腾讯《洛克王国》)客户端数据, 本仓库仅作技术分析用途。
+* 客户端在本机把 `AngelConfig.xml` 标记为 **Hidden**, git 不保存 DOS 文件属性,
+  克隆后该文件不会自动隐藏。
+* 每次运行流水线都会重新复制并校验 SHA256, 副本与源文件不一致时完整性报告会标红。
+* `__pycache__/` 为可再生的字节码, 不纳入版本库。
