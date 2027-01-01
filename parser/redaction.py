@@ -97,6 +97,31 @@ def redact_mapping(data: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
+def redact_leaf(key: str, value: Any) -> Any:
+    """XML 叶子值脱敏: 键名命中敏感词则整体替换, 否则只清洗文本中的个人标识。
+
+    与 redact_value 的区别: 不递归处理嵌套结构, 因为 XML 转换时已经
+    由 element_to_value 逐层递归, 逐值处理可避免二次脱敏。
+
+    纯数字字符串不做数字段清洗: 实测明曦 XML 里 1337 个家具 id 全是 9 位纯数字
+    (120000001...), 属于游戏内部 ID; 若按 >=9 位数字串清洗会把它们整片遮掉,
+    属于过度脱敏。账号标识由键名规则(rejectVipUins / uin / token 等)覆盖。
+    """
+    if is_sensitive_key(key):
+        length = len(value) if isinstance(value, str) else 0
+        return {"redacted": True, "original_length": length, "value": REDACTED}
+    if isinstance(value, str):
+        if value.strip().isdigit():
+            return value
+        return redact_text(value)
+    return value
+
+
+def redact_transform():
+    """返回可传给 xmlvalue 的 transform 钩子。"""
+    return redact_leaf
+
+
 def redact_rows(rows: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """脱敏一组行字典(键名为属性名)。"""
     return [redact_mapping(row) for row in rows]
@@ -105,4 +130,5 @@ def redact_rows(rows: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
 __all__ = [
     "REDACTED", "SENSITIVE_TOKENS", "split_key", "is_sensitive_key",
     "redact_text", "redact_value", "redact_mapping", "redact_rows",
+    "redact_leaf", "redact_transform",
 ]

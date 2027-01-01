@@ -1,2 +1,2 @@
-{"element": "template", "values": {"id": "1", "pos": "162,87", "src": "cls://BookBG1", "info": "", "pager": "", "detail": "", "spirit": ""}}
-{"element": "template", "values": {"extend": "1", "id": "2", "searchbar": ""}}
+{"element": "template", "values": {"id": "1", "pos": "162,87", "src": "cls://BookBG1", "info": {"@attrs": {"pos": "7,-5"}}, "pager": {"@attrs": {"pos": "133,350"}}, "detail": {"@attrs": {"pos": "365,-53"}}, "spirit": [{"@attrs": {"pos": "25,55", "type": "icon"}}, {"@attrs": {"pos": "136,55", "type": "icon"}}, {"@attrs": {"pos": "248,55", "type": "icon"}}, {"@attrs": {"pos": "25,156", "type": "icon"}}, {"@attrs": {"pos": "136,156", "type": "icon"}}, {"@attrs": {"pos": "248,156", "type": "icon"}}, {"@attrs": {"pos": "25,257", "type": "icon"}}, {"@attrs": {"pos": "136,257", "type": "icon"}}, {"@attrs": {"pos": "248,257", "type": "icon"}}]}}
+{"element": "template", "values": {"extend": "1", "id": "2", "searchbar": {"@attrs": {"pos": "220, 30"}}}}

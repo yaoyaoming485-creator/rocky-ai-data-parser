@@ -1,9 +1,9 @@
-{"element": "Trigger", "values": {"ids": "2007,13", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "190", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "103,105,109", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "47,35,54,45", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "240,241,242", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "245", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "13000", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "72", "once": "true", "type": "enterRoom", "Click": ""}}
-{"element": "Trigger", "values": {"ids": "343", "once": "true", "type": "enterRoom", "Click": ""}}
+{"element": "Trigger", "values": {"ids": "2007,13", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onRunScript"}, "Script": [{"@attrs": {"label": "default", "src": "activityApp://VipLogin/apps/VipLoginApp", "type": "asWindow", "winPos": "0|0"}, "Default": {"Goto": {"@attrs": {"value": "index_1"}}}}, {"@attrs": {"isModal": "true", "label": "index_1", "name": "签到礼包", "src": "activityApp://1799/ui1799", "type": "asWindow", "winPos": "0|0"}, "Default": {"Goto": {"@attrs": {"value": "index_2"}}}}, {"@attrs": {"label": "index_2", "type": "switch"}, "Func": {"@attrs": {"args": "4|0", "invoke": "have"}}, "Case": {"@attrs": {"value": "1"}, "Goto": {"@attrs": {"value": "index_3"}}}, "Default": {"Goto": {"@attrs": {"value": "index_4"}}}}, {"@attrs": {"isModal": "true", "label": "index_3", "src": "VIP/VipExpiredApp", "type": "asWindow"}, "Default": {"Goto": {"@attrs": {"value": "index_4"}}}}], "Batch": {"@attrs": {"label": "index_4"}, "Click": {"@attrs": {"event": "onOpenAsWin", "isModal": "false", "name": "", "src": "VIPTips", "winPos": "0|0"}}}}}}
+{"element": "Trigger", "values": {"ids": "190", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"cache": "true", "event": "onOpenAsWin", "isModal": "false", "name": "", "src": "activityApp://ClubDanceGetPushInfo/apps/ClubDanceGetPushInfoApp", "winPos": "0|0"}}}}
+{"element": "Trigger", "values": {"ids": "103,105,109", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "onGuaguaRabbitDiscipline"}}}}
+{"element": "Trigger", "values": {"ids": "47,35,54,45", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "onEvolutionOfSprite"}}}}
+{"element": "Trigger", "values": {"ids": "240,241,242", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "SceneJumper"}}}}
+{"element": "Trigger", "values": {"ids": "245", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "ChallengeLeWei"}}}}
+{"element": "Trigger", "values": {"ids": "13000", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "ExtMiniBattleGame"}}}}
+{"element": "Trigger", "values": {"ids": "72", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "GoldenTemple"}}}}
+{"element": "Trigger", "values": {"ids": "343", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "BIGAngelCombat"}}}}

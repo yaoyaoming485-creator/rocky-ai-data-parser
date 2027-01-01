@@ -1,9 +1,11 @@
 {
   "source_file": "CombatConfig.xml",
   "source_read_meta": {
+    "mode": "segmented",
     "source_bytes": 3452,
-    "text_chars": 1894,
-    "text_encoding": "utf-8",
+    "binary_separator_count": 0,
+    "segment_count": 1,
+    "max_segment_bytes": 3452,
     "container": "single_document"
   },
   "root": {

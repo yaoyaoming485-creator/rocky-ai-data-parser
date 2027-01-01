@@ -1,6 +1,6 @@
 # ROCKY AI 数据完整性检查报告
 
-- 生成时间: 2027-01-01T17:47:18.507242+08:00
+- 生成时间: 2027-01-01T18:13:42.268688+08:00
 - 原始数据目录: 明曦客户端数据目录(只读)
 - ROCKY 副本目录: D:\work\rocky_ai\data\raw
 - 数据版本: 4.6.7
@@ -29,3 +29,7 @@
 - combat_rules: 26
 - client_config_keys: 78
 - jsonl_rows: 38273
+- xml_reader_mode: segmented
+- xml_segment_count: 26
+- xml_max_segment_bytes: 3674656
+- xml_binary_separator_count: 26

@@ -43,11 +43,11 @@
   - 子元素: level
     - 「level」 的属性: id, label, total
 - 脱敏样本(最多 5 条):
-  - 「title」: {"id": "1", "tips": "成功捕获宠物数量达到$total$", "type": "1", "level": ""}
-  - 「title」: {"id": "2", "tips": "使用果儿糖获得一只6项天赋均高于28的宠物", "type": "1", "level": ""}
-  - 「title」: {"id": "3", "tips": "使用果儿糖获得一只6项天赋相同的宠物", "type": "1", "level": ""}
-  - 「title」: {"id": "4", "tips": "成功捕获难度为5颗星的宠物数量达到$total$", "type": "1", "level": ""}
-  - 「title」: {"id": "5", "tips": "消耗10个以上的咕噜球捕获到宠物数量达到$total$", "type": "1", "level": ""}
+  - 「title」: {"id": "1", "tips": "成功捕获宠物数量达到$total$", "type": "1", "level": {"@attrs": {"id": "1", "label": "捕宠达人", "total": "1000"}}}
+  - 「title」: {"id": "2", "tips": "使用果儿糖获得一只6项天赋均高于28的宠物", "type": "1", "level": {"@attrs": {"id": "1", "label": "果儿糖传奇", "total": "1"}}}
+  - 「title」: {"id": "3", "tips": "使用果儿糖获得一只6项天赋相同的宠物", "type": "1", "level": {"@attrs": {"id": "1", "label": "纯属巧合", "total": "1"}}}
+  - 「title」: {"id": "4", "tips": "成功捕获难度为5颗星的宠物数量达到$total$", "type": "1", "level": {"@attrs": {"id": "1", "label": "五星战队", "total": "50"}}}
+  - 「title」: {"id": "5", "tips": "消耗10个以上的咕噜球捕获到宠物数量达到$total$", "type": "1", "level": {"@attrs": {"id": "1", "label": "烧钱的宠物", "total": "50"}}}
 
 ### ItemConfig
 - 行元素 「Item」 - 记录数 7628
@@ -84,11 +84,11 @@
   - 属性: buyLevel, des, grownTime, harvestExpdes, harvestId, harvestN, id, linkName, name, seasonN, seedExp, src, proficiencyExp, proficiencyType, proficiencylv
   - 子元素: -
 - 脱敏样本(最多 5 条):
-  - 「ManorSeedDes」: {"buyLevel": "8", "des": "", "grownTime": "30", "harvestExpdes": "1", "harvestId": "[REDACTED]", "harvestN": "17", "id": "[REDACTED]", "linkName": "", "name": "白萝卜种子", "seasonN": "1", "seedExp": "1", "src": ""}
-  - 「ManorSeedDes」: {"buyLevel": "12", "des": "", "grownTime": "45", "harvestExpdes": "1", "harvestId": "[REDACTED]", "harvestN": "20", "id": "[REDACTED]", "linkName": "", "name": "狗尾巴草种子", "seasonN": "1", "seedExp": "1", "src": ""}
-  - 「ManorSeedDes」: {"buyLevel": "14", "des": "", "grownTime": "72", "harvestExpdes": "1", "harvestId": "[REDACTED]", "harvestN": "12", "id": "[REDACTED]", "linkName": "", "name": "胡萝卜种子", "seasonN": "1", "seedExp": "1", "src": ""}
-  - 「ManorSeedDes」: {"buyLevel": "10", "des": "", "grownTime": "1440", "harvestExpdes": "2", "harvestId": "[REDACTED]", "harvestN": "16", "id": "[REDACTED]", "linkName": "", "name": "茄子种子", "seasonN": "1", "seedExp": "1", "src": ""}
-  - 「ManorSeedDes」: {"buyLevel": "15", "des": "", "grownTime": "2880", "harvestExpdes": "3", "harvestId": "[REDACTED]", "harvestN": "25", "id": "[REDACTED]", "linkName": "", "name": "水稻种子", "seasonN": "1", "seedExp": "1", "src": ""}
+  - 「ManorSeedDes」: {"buyLevel": "8", "des": "", "grownTime": "30", "harvestExpdes": "1", "harvestId": "100794372", "harvestN": "17", "id": "100728839", "linkName": "", "name": "白萝卜种子", "seasonN": "1", "seedExp": "1", "src": ""}
+  - 「ManorSeedDes」: {"buyLevel": "12", "des": "", "grownTime": "45", "harvestExpdes": "1", "harvestId": "100794373", "harvestN": "20", "id": "100728840", "linkName": "", "name": "狗尾巴草种子", "seasonN": "1", "seedExp": "1", "src": ""}
+  - 「ManorSeedDes」: {"buyLevel": "14", "des": "", "grownTime": "72", "harvestExpdes": "1", "harvestId": "100794370", "harvestN": "12", "id": "100728835", "linkName": "", "name": "胡萝卜种子", "seasonN": "1", "seedExp": "1", "src": ""}
+  - 「ManorSeedDes」: {"buyLevel": "10", "des": "", "grownTime": "1440", "harvestExpdes": "2", "harvestId": "100794386", "harvestN": "16", "id": "100728856", "linkName": "", "name": "茄子种子", "seasonN": "1", "seedExp": "1", "src": ""}
+  - 「ManorSeedDes」: {"buyLevel": "15", "des": "", "grownTime": "2880", "harvestExpdes": "3", "harvestId": "100794376", "harvestN": "25", "id": "100728855", "linkName": "", "name": "水稻种子", "seasonN": "1", "seedExp": "1", "src": ""}
 
 ### scene_conf
 - 行元素 「SceneDes」 - 记录数 714
@@ -118,11 +118,11 @@
   - 子元素: step
     - 「step」 的属性: -
 - 脱敏样本(最多 5 条):
-  - 「guide」: {"sceneId": "10005", "stepId": "0", "triggerMode": "1", "step": ["", [""], ["", ""]]}
-  - 「guide」: {"sceneId": "10005", "stepId": "1", "triggerMode": "1", "step": ["", ["", ""]]}
-  - 「guide」: {"sceneId": "10005", "stepId": "2", "triggerMode": "1", "step": ["", ["", ""]]}
-  - 「guide」: {"sceneId": "10005", "stepId": "3", "triggerMode": "1", "step": ["", [""], ["", ""]]}
-  - 「guide」: {"sceneId": "10005", "stepId": "4", "triggerMode": "1", "step": ["", [""], ["", ""]]}
+  - 「guide」: {"sceneId": "10005", "stepId": "0", "triggerMode": "1", "step": [{"customStep": {"@attrs": {"desc": "隐藏玩家、界面", "doWhat": "hideAll"}}}, {"app": {"@attrs": {"desc": "新世界新手引导第一段1", "url": "newbieGuide/NewWorldGuide001-1"}}}, {"changeStepId": {"@attrs": {"value": "1"}}, "customStep": {"@attrs": {"desc":
+  - 「guide」: {"sceneId": "10005", "stepId": "1", "triggerMode": "1", "step": [{"app": {"@attrs": {"desc": "新世界新手引导第一段2", "url": "newbieGuide/NewWorldGuide001-2"}}}, {"changeStepId": {"@attrs": {"value": "2"}}, "customStep": {"@attrs": {"desc": "下一步", "doWhat": "nothing"}}}]}
+  - 「guide」: {"sceneId": "10005", "stepId": "2", "triggerMode": "1", "step": [{"app": {"@attrs": {"desc": "新世界新手引导第二段1", "url": "newbieGuide/NewWorldGuide002-1"}}}, {"changeStepId": {"@attrs": {"value": "3"}}, "customStep": {"@attrs": {"desc": "战斗结束请求奖励", "doWhat": "requestCombatReward"}}}]}
+  - 「guide」: {"sceneId": "10005", "stepId": "3", "triggerMode": "1", "step": [{"app": {"@attrs": {"desc": "新世界新手引导第二段2", "url": "newbieGuide/NewWorldGuide002-2"}}}, {"combat": {"@attrs": {"id": "801301", "name": "火苗龙"}}}, {"changeStepId": {"@attrs": {"value": "4"}}, "customStep": {"@attrs": {"desc": "战斗结束请求奖励", 
+  - 「guide」: {"sceneId": "10005", "stepId": "4", "triggerMode": "1", "step": [{"app": {"@attrs": {"desc": "新世界新手引导第二段3", "url": "newbieGuide/NewWorldGuide002-3"}}}, {"combat": {"@attrs": {"id": "801302", "name": "果冻"}}}, {"changeStepId": {"@attrs": {"value": "5"}}, "customStep": {"@attrs": {"desc": "战斗结束请求奖励", "
 
 ### AutoExec
 - 行元素 「Trigger」 - 记录数 9
@@ -137,11 +137,11 @@
   - 子元素: PluginNode
     - 「PluginNode」 的属性: name, isCall
 - 脱敏样本(最多 5 条):
-  - 「Trigger」: {"ids": "2007,13", "once": "true", "type": "enterRoom", "Click": [[{"_truncated": true, "_child_count": 1}], [{"_truncated": true, "_child_count": 1}], ["", {"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}], [{"_truncated": true, "_child_count": 1}], [""]]}
-  - 「Trigger」: {"ids": "190", "once": "true", "type": "enterRoom", "Click": ""}
-  - 「Trigger」: {"ids": "103,105,109", "once": "true", "type": "enterRoom", "Click": ""}
-  - 「Trigger」: {"ids": "47,35,54,45", "once": "true", "type": "enterRoom", "Click": ""}
-  - 「Trigger」: {"ids": "240,241,242", "once": "true", "type": "enterRoom", "Click": ""}
+  - 「Trigger」: {"ids": "2007,13", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onRunScript"}, "Script": [{"@attrs": {"label": "default", "src": "activityApp://VipLogin/apps/VipLoginApp", "type": "asWindow", "winPos": "0|0"}, "Default": {"Goto": {"@attrs": {"value": "index_1"}}}}, {"@attrs": 
+  - 「Trigger」: {"ids": "190", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"cache": "true", "event": "onOpenAsWin", "isModal": "false", "name": "", "src": "activityApp://ClubDanceGetPushInfo/apps/ClubDanceGetPushInfoApp", "winPos": "0|0"}}}
+  - 「Trigger」: {"ids": "103,105,109", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "onGuaguaRabbitDiscipline"}}}
+  - 「Trigger」: {"ids": "47,35,54,45", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "onEvolutionOfSprite"}}}
+  - 「Trigger」: {"ids": "240,241,242", "once": "true", "type": "enterRoom", "Click": {"@attrs": {"event": "onPluginCall", "params": "SceneJumper"}}}
 
 ### FurnitureConstInfo
 - 行元素 「Furniture」 - 记录数 1337
@@ -163,11 +163,11 @@
     - 「buildMaterialArray」 的属性: -
     - 「productArray」 的属性: -
 - 脱敏样本(最多 5 条):
-  - 「Furniture」: {"id": "120000001", "name": "宠物仓库", "info": "对于背包中放不下的宠物，可以选择放入宠物仓库", "recycleMaterialArray": "\n        ", "rechargeMoneyPerDay": "0", "settleType": "102", "comfortable": "0", "settleLayer": "25", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMater
-  - 「Furniture」: {"id": "120000002", "name": "试炼之途", "info": "草、水、石、火、冰、电、翼、幽、机械、龙十大徽章的试炼之途", "recycleMaterialArray": "\n        ", "rechargeMoneyPerDay": "0", "settleType": "101", "comfortable": "0", "settleLayer": "15", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "bui
-  - 「Furniture」: {"id": "120000003", "name": "宠物图鉴", "info": "宠物图鉴记录了你遇到的所有宠物。", "recycleMaterialArray": "\n        ", "rechargeMoneyPerDay": "0", "settleType": "102", "comfortable": "0", "settleLayer": "25", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterialArr
-  - 「Furniture」: {"id": "120000004", "name": "宠物蛋箱", "info": "用于存放宠物蛋，也能够接受好友赠送的宠物蛋。", "recycleMaterialArray": "\n        ", "rechargeMoneyPerDay": "0", "settleType": "103", "comfortable": "0", "settleLayer": "35", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMater
-  - 「Furniture」: {"id": "120000005", "name": "家园锻炼报告", "info": "展示宠物锻炼的成果，让你更清楚的了解宠物的成长。", "recycleMaterialArray": "\n        ", "rechargeMoneyPerDay": "0", "settleType": "101", "comfortable": "0", "settleLayer": "19", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildM
+  - 「Furniture」: {"id": "120000001", "name": "宠物仓库", "info": "对于背包中放不下的宠物，可以选择放入宠物仓库", "recycleMaterialArray": "", "rechargeMoneyPerDay": "0", "settleType": "102", "comfortable": "0", "settleLayer": "25", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterialArray":
+  - 「Furniture」: {"id": "120000002", "name": "试炼之途", "info": "草、水、石、火、冰、电、翼、幽、机械、龙十大徽章的试炼之途", "recycleMaterialArray": "", "rechargeMoneyPerDay": "0", "settleType": "101", "comfortable": "0", "settleLayer": "15", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterial
+  - 「Furniture」: {"id": "120000003", "name": "宠物图鉴", "info": "宠物图鉴记录了你遇到的所有宠物。", "recycleMaterialArray": "", "rechargeMoneyPerDay": "0", "settleType": "102", "comfortable": "0", "settleLayer": "25", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterialArray": "", "
+  - 「Furniture」: {"id": "120000004", "name": "宠物蛋箱", "info": "用于存放宠物蛋，也能够接受好友赠送的宠物蛋。", "recycleMaterialArray": "", "rechargeMoneyPerDay": "0", "settleType": "103", "comfortable": "0", "settleLayer": "35", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterialArray":
+  - 「Furniture」: {"id": "120000005", "name": "家园锻炼报告", "info": "展示宠物锻炼的成果，让你更清楚的了解宠物的成长。", "recycleMaterialArray": "", "rechargeMoneyPerDay": "0", "settleType": "101", "comfortable": "0", "settleLayer": "19", "funcType": "0", "expireTime": "0", "buildLevel": "0", "sendExp": "0", "buildEnergy": "0", "buildMaterialArr
 
 ### magic_conf
 - 行元素 「Magic」 - 记录数 83
@@ -233,11 +233,11 @@
     - 「reward」 的属性: -
     - 「condition_num」 的属性: -
 - 脱敏样本(最多 5 条):
-  - 「task」: {"id": "20001", "name": "mMagic", "type": "14", "subtype": "", "repeated": "", "next_task": "20002", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "3000", "title": "", "reward": ["", "", "", ["", "", ""], ["", "", ""]], "condition_num": "5"}
-  - 「task」: {"id": "20002", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20003", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "3500", "title": "", "reward": ["", "", "", ["", "", ""], ["", "", ""]], "condition_num": "5"}
-  - 「task」: {"id": "20003", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20004", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "4000", "title": "", "reward": ["1", "16842754", "2", ["1", "16908290", "2"], ["", "", ""]], "condition_num": "5"}
-  - 「task」: {"id": "20004", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20005", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "4500", "title": "", "reward": ["1", "16842754", "2", ["1", "16908290", "2"], ["", "", ""]], "condition_num": "2"}
-  - 「task」: {"id": "20005", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20006", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "5000", "title": "", "reward": ["1", "16842754", "2", ["1", "16908290", "2"], ["", "", ""]], "condition_num": "3"}
+  - 「task」: {"id": "20001", "name": "mMagic", "type": "14", "subtype": "", "repeated": "", "next_task": "20002", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "3000", "title": "", "reward": [{"type": "", "id": "", "count": ""}, {"type": "", "id": "", "count": ""}, {"type": "", "id"
+  - 「task」: {"id": "20002", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20003", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "3500", "title": "", "reward": [{"type": "", "id": "", "count": ""}, {"type": "", "id": "", "count": ""}, {"type": "", "id": "", 
+  - 「task」: {"id": "20003", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20004", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "4000", "title": "", "reward": [{"type": "1", "id": "16842754", "count": "2"}, {"type": "1", "id": "16908290", "count": "2"}, {"t
+  - 「task」: {"id": "20004", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20005", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "4500", "title": "", "reward": [{"type": "1", "id": "16842754", "count": "2"}, {"type": "1", "id": "16908290", "count": "2"}, {"t
+  - 「task」: {"id": "20005", "name": "", "type": "14", "subtype": "", "repeated": "", "next_task": "20006", "level_limit": "0", "prior_task": "", "energy": "0", "money": "100", "exp": "5000", "title": "", "reward": [{"type": "1", "id": "16842754", "count": "2"}, {"type": "1", "id": "16908290", "count": "2"}, {"t
 
 ### GuideList
 - 行元素 「Item」 - 记录数 38
@@ -349,11 +349,11 @@
     - 「Conditions」 的属性: update
     - 「TFlow」 的属性: -
 - 脱敏样本(最多 5 条):
-  - 「Task」: {"id": "15 ", "name": "我想成为商人", "accept": "", "submit": "", "Conditions": ["经常做记忆力大考验很能长智慧哦！", "跳跳集市那里，罗伦斯背包里有不少神秘羽毛呢！", "商店通常都有账簿！", "书最多的地方可能有羽毛笔！", "爱因斯坦经常用来演算公式的。"], "TFlow": [[{"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}]]}
-  - 「Task」: {"id": "16 ", "name": "我想成为侦探", "submit": "", "Conditions": ["时尚小裁缝能快速提高魅力哦！", "跳跳集市那里，罗伦斯背包里有不少咕噜茶呢！", "找找侦探的大本营。", "编辑校对会用到放大镜。", "堆了很多杂七杂八东西的地方会有。"], "TFlow": [[{"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}]]}
-  - 「Task」: {"id": "17 ", "name": "我想成为探险者", "submit": "", "Conditions": ["经历洛克山营救和城堡守护能够让体能增长喔！", "当小小代课老师智慧无穷！", "可能藏在某个地方的二楼！", "替人鱼湾的雕像捕捉音符吧！", "了解占星台中央的星象仪的奥秘。"], "TFlow": [[{"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}]]}
-  - 「Task」: {"id": "18 ", "name": "我想成为骑士", "submit": "", "Conditions": ["获得骑士的荣耀和马戏团的掌声都能增长体能哦！", "跳跳集市那里，罗伦斯背包里有不少紫藤呢！", "有水井的地方可能有。", "找找天空城吧！", "海边的猫头鹰注视的地方。"], "TFlow": [[{"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}]]}
-  - 「Task」: {"id": "28 ", "name": "我想成为园艺师", "submit": "", "Conditions": ["到宠物园献爱心的人最有魅力啦！", "跳跳集市那里，罗伦斯背包里有不少无忧草呢！", "找找娃娃机的附近。", "下雪的地方有清理用的铲子。", "爱因斯坦今天修剪过屋外的草坪。"], "TFlow": [[{"_truncated": true, "_child_count": 1}, {"_truncated": true, "_child_count": 1}]]}
+  - 「Task」: {"id": "15 ", "name": "我想成为商人", "accept": {"@attrs": {"goPos": "0|0", "sID": "134", "sv": "0"}}, "submit": {"@attrs": {"goPos": "445|595", "sID": "25", "sv": "1"}}, "Conditions": {"@attrs": {"update": "true"}, "Condition": [{"#text": "经常做记忆力大考验很能长智慧哦！", "@attrs": {"goPos": "0|0", "msg": "智慧条件达成", "s
+  - 「Task」: {"id": "16 ", "name": "我想成为侦探", "submit": {"@attrs": {"goPos": "445|595", "sID": "29", "sv": "1"}}, "Conditions": {"@attrs": {"update": "true"}, "Condition": [{"#text": "时尚小裁缝能快速提高魅力哦！", "@attrs": {"msg": "魅力条件达成"}}, {"#text": "跳跳集市那里，罗伦斯背包里有不少咕噜茶呢！", "@attrs": {"msg": "咕噜茶条件达成"}}, {"#text": "找找侦探的大
+  - 「Task」: {"id": "17 ", "name": "我想成为探险者", "submit": {"@attrs": {"goPos": "445|595", "sID": "32", "sv": "1"}}, "Conditions": {"@attrs": {"update": "true"}, "Condition": [{"#text": "经历洛克山营救和城堡守护能够让体能增长喔！", "@attrs": {"msg": "体能条件达成"}}, {"#text": "当小小代课老师智慧无穷！", "@attrs": {"msg": "智慧条件达成"}}, {"#text": "可能藏在某个地方
+  - 「Task」: {"id": "18 ", "name": "我想成为骑士", "submit": {"@attrs": {"goPos": "445|595", "sID": "13", "sv": "0"}}, "Conditions": {"@attrs": {"update": "true"}, "Condition": [{"#text": "获得骑士的荣耀和马戏团的掌声都能增长体能哦！", "@attrs": {"msg": "体能条件达成"}}, {"#text": "跳跳集市那里，罗伦斯背包里有不少紫藤呢！", "@attrs": {"msg": "紫藤条件达成"}}, {"#text": "
+  - 「Task」: {"id": "28 ", "name": "我想成为园艺师", "submit": {"@attrs": {"goPos": "445|595", "sID": "26", "sv": "0"}}, "Conditions": {"@attrs": {"update": "true"}, "Condition": [{"#text": "到宠物园献爱心的人最有魅力啦！", "@attrs": {"msg": "魅力条件达成"}}, {"#text": "跳跳集市那里，罗伦斯背包里有不少无忧草呢！", "@attrs": {"msg": "无忧草条件达成"}}, {"#text": "找找娃娃
 
 ### SpiritBooks
 - 行元素 「SpiritBook」 - 记录数 42
@@ -370,11 +370,11 @@
     - 「spirit」 的属性: pos, type
     - 「searchbar」 的属性: pos
 - 脱敏样本(最多 5 条):
-  - 「template」: {"id": "1", "pos": "162,87", "src": "cls://BookBG1", "info": "", "pager": "", "detail": "", "spirit": ["", "", "", "", "", "", "", "", ""]}
-  - 「template」: {"extend": "1", "id": "2", "searchbar": ""}
-  - 「SpiritBook」: {"hasCover": "false", "id": "1", "name": "近期新宠", "templates": [""], "groups": [["", "", "", "", "", "", "", "", ""]]}
-  - 「SpiritBook」: {"id": "10", "name": "宠物大全", "templates": [""], "groups": [""]}
-  - 「SpiritBook」: {"id": "11", "name": "外观大全", "templates": [""], "groups": [["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]]}
+  - 「template」: {"id": "1", "pos": "162,87", "src": "cls://BookBG1", "info": {"@attrs": {"pos": "7,-5"}}, "pager": {"@attrs": {"pos": "133,350"}}, "detail": {"@attrs": {"pos": "365,-53"}}, "spirit": [{"@attrs": {"pos": "25,55", "type": "icon"}}, {"@attrs": {"pos": "136,55", "type": "icon"}}, {"@attrs": {"pos": "248
+  - 「template」: {"extend": "1", "id": "2", "searchbar": {"@attrs": {"pos": "220, 30"}}}
+  - 「SpiritBook」: {"hasCover": "false", "id": "1", "name": "近期新宠", "templates": {"template": {"@attrs": {"extend": "1", "id": "1", "order": "hot|new", "src": "cls://BookBG3", "type": "common"}}}, "groups": {"group": {"@attrs": {"tmpl": "1"}, "spirit": [{"@attrs": {"id": "3451", "newed": "true"}}, {"@attrs": {"id": "3
+  - 「SpiritBook」: {"id": "10", "name": "宠物大全", "templates": {"template": {"@attrs": {"extend": "2", "id": "1", "src": "cls://BookBG10", "type": "common"}}}, "groups": {"group": {"@attrs": {"tmpl": "1"}}}}
+  - 「SpiritBook」: {"id": "11", "name": "外观大全", "templates": {"template": {"@attrs": {"extend": "1", "id": "1", "src": "cls://BookBG11", "type": "common"}}}, "groups": {"group": {"@attrs": {"tmpl": "1"}, "spirit": [{"@attrs": {"id": "132720"}}, {"@attrs": {"id": "132730"}}, {"@attrs": {"id": "129621"}}, {"@attrs": {"i
 
 ### spiritEquipment_conf
 - 行元素 「EquipmentDes」 - 记录数 136

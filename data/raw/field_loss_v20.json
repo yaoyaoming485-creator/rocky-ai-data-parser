@@ -1,0 +1,236 @@
+{
+ "achieve_conf": {
+  "rows": 84,
+  "rows_with_loss": 84,
+  "lost_units": 420,
+  "duplicate_child_rows": 21,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 126,
+  "mixed_content_rows": 0
+ },
+ "ItemConfig": {
+  "rows": 7628,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "DazzleDressSet": {
+  "rows": 70,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "ManorSeedConfig": {
+  "rows": 124,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "scene_conf": {
+  "rows": 714,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "plugins_conf": {
+  "rows": 164,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "NewbieGuideConfig": {
+  "rows": 22,
+  "rows_with_loss": 22,
+  "lost_units": 195,
+  "duplicate_child_rows": 19,
+  "nested_child_rows": 88,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "AutoExec": {
+  "rows": 15,
+  "rows_with_loss": 11,
+  "lost_units": 70,
+  "duplicate_child_rows": 2,
+  "nested_child_rows": 7,
+  "child_attribute_rows": 26,
+  "mixed_content_rows": 0
+ },
+ "FurnitureConstInfo": {
+  "rows": 1337,
+  "rows_with_loss": 1254,
+  "lost_units": 3745,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 1363,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "magic_conf": {
+  "rows": 83,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "striveItem_conf": {
+  "rows": 7,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "guardianPet_conf": {
+  "rows": 91,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "GrowUpTask": {
+  "rows": 309,
+  "rows_with_loss": 309,
+  "lost_units": 3399,
+  "duplicate_child_rows": 309,
+  "nested_child_rows": 927,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "GuideList": {
+  "rows": 38,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "GameList": {
+  "rows": 60,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "guardianPetVipAvatar_conf": {
+  "rows": 3,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "spiritRect_conf": {
+  "rows": 1003,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "RoomList": {
+  "rows": 11560,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "Title_Conf": {
+  "rows": 25,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "spirit_conf": {
+  "rows": 6587,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "spiritSkill_conf": {
+  "rows": 4228,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "TaskList": {
+  "rows": 1725,
+  "rows_with_loss": 1723,
+  "lost_units": 12646,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 1669,
+  "child_attribute_rows": 4328,
+  "mixed_content_rows": 0
+ },
+ "SpiritBooks": {
+  "rows": 44,
+  "rows_with_loss": 44,
+  "lost_units": 116,
+  "duplicate_child_rows": 1,
+  "nested_child_rows": 84,
+  "child_attribute_rows": 13,
+  "mixed_content_rows": 0
+ },
+ "spiritEquipment_conf": {
+  "rows": 146,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "DazzleDress": {
+  "rows": 664,
+  "rows_with_loss": 0,
+  "lost_units": 0,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 0,
+  "mixed_content_rows": 0
+ },
+ "TaskGroup": {
+  "rows": 1542,
+  "rows_with_loss": 1,
+  "lost_units": 3,
+  "duplicate_child_rows": 0,
+  "nested_child_rows": 0,
+  "child_attribute_rows": 1,
+  "mixed_content_rows": 0
+ }
+}

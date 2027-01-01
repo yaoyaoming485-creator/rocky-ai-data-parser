@@ -150,12 +150,17 @@ def run(source: Path, raw: Path, out: Path, do_copy: bool = True,
 
     rows_written = export_jsonl(out, angel["typed_records"]) if do_jsonl else 0
 
+    reader = angel.get("source_read_meta", {})
     extra = {
         "tables": len(angel["tables"]),
         "table_rows_total": sum(t["row_count"] for t in angel["tables"].values()),
         "combat_rules": combat["rule_count"],
         "client_config_keys": client["key_count"],
         "jsonl_rows": rows_written,
+        "xml_reader_mode": reader.get("mode"),
+        "xml_segment_count": reader.get("segment_count"),
+        "xml_max_segment_bytes": reader.get("max_segment_bytes"),
+        "xml_binary_separator_count": reader.get("binary_separator_count"),
     }
     report = build_integrity_report(records, raw, extra)
     write_json(out / "integrity_report.json", report)

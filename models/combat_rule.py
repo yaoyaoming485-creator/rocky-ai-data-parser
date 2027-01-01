@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from xmlvalue import child_values
+
 
 @dataclass
 class CombatRule:
@@ -25,7 +27,9 @@ class CombatRule:
     def from_element(cls, elem) -> "CombatRule":
         attrs = dict(elem.attrib)
         known = {k: attrs.pop(k) for k in ("id", "tooltip") if k in attrs}
-        return cls(**known, extra=attrs)
+        extra = dict(attrs)
+        extra.update(child_values(elem))
+        return cls(**known, extra=extra)
 
     def to_dict(self) -> dict:
         data = {"id": self.id, "tooltip": self.tooltip}

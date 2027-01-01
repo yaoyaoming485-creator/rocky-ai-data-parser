@@ -1,10 +1,11 @@
 {
   "source_file": "LadderMatchConfig.xml",
   "source_read_meta": {
+    "mode": "segmented",
     "source_bytes": 121469,
-    "text_chars": 103147,
-    "text_encoding": "utf-8",
-    "container": "single_document"
+    "binary_separator_count": 0,
+    "segment_count": 1,
+    "max_segment_bytes": 121469
   },
   "root": {
     "tag": "LadderMatchConfig",

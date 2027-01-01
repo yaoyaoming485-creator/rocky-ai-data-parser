@@ -1,16 +1,12 @@
 {
   "source_file": "AngelConfig.xml",
   "source_read_meta": {
+    "mode": "segmented",
     "source_bytes": 10538203,
     "binary_separator_count": 26,
-    "binary_separator_lengths": [
-      3,
-      4,
-      5
-    ],
+    "segment_count": 26,
+    "max_segment_bytes": 3674656,
     "first_binary_separator_hex": "0b81ca35",
-    "text_chars": 8863696,
-    "text_encoding": "utf-8",
     "container": "concatenated_top_level_elements"
   },
   "root": {
@@ -82,7 +78,13 @@
             "id": "1",
             "tips": "成功捕获宠物数量达到$total$",
             "type": "1",
-            "level": ""
+            "level": {
+              "@attrs": {
+                "id": "1",
+                "label": "捕宠达人",
+                "total": "1000"
+              }
+            }
           }
         },
         {
@@ -91,7 +93,13 @@
             "id": "2",
             "tips": "使用果儿糖获得一只6项天赋均高于28的宠物",
             "type": "1",
-            "level": ""
+            "level": {
+              "@attrs": {
+                "id": "1",
+                "label": "果儿糖传奇",
+                "total": "1"
+              }
+            }
           }
         },
         {
@@ -100,7 +108,13 @@
             "id": "3",
             "tips": "使用果儿糖获得一只6项天赋相同的宠物",
             "type": "1",
-            "level": ""
+            "level": {
+              "@attrs": {
+                "id": "1",
+                "label": "纯属巧合",
+                "total": "1"
+              }
+            }
           }
         },
         {
@@ -109,7 +123,13 @@
             "id": "4",
             "tips": "成功捕获难度为5颗星的宠物数量达到$total$",
             "type": "1",
-            "level": ""
+            "level": {
+              "@attrs": {
+                "id": "1",
+                "label": "五星战队",
+                "total": "50"
+              }
+            }
           }
         },
         {
@@ -118,7 +138,13 @@
             "id": "5",
             "tips": "消耗10个以上的咕噜球捕获到宠物数量达到$total$",
             "type": "1",
-            "level": ""
+            "level": {
+              "@attrs": {
+                "id": "1",
+                "label": "烧钱的宠物",
+                "total": "50"
+              }
+            }
           }
         }
       ]
@@ -310,9 +336,9 @@
             "des": "",
             "grownTime": "30",
             "harvestExpdes": "1",
-            "harvestId": "[REDACTED]",
+            "harvestId": "100794372",
             "harvestN": "17",
-            "id": "[REDACTED]",
+            "id": "100728839",
             "linkName": "",
             "name": "白萝卜种子",
             "seasonN": "1",
@@ -327,9 +353,9 @@
             "des": "",
             "grownTime": "45",
             "harvestExpdes": "1",
-            "harvestId": "[REDACTED]",
+            "harvestId": "100794373",
             "harvestN": "20",
-            "id": "[REDACTED]",
+            "id": "100728840",
             "linkName": "",
             "name": "狗尾巴草种子",
             "seasonN": "1",
@@ -344,9 +370,9 @@
             "des": "",
             "grownTime": "72",
             "harvestExpdes": "1",
-            "harvestId": "[REDACTED]",
+            "harvestId": "100794370",
             "harvestN": "12",
-            "id": "[REDACTED]",
+            "id": "100728835",
             "linkName": "",
             "name": "胡萝卜种子",
             "seasonN": "1",
@@ -361,9 +387,9 @@
             "des": "",
             "grownTime": "1440",
             "harvestExpdes": "2",
-            "harvestId": "[REDACTED]",
+            "harvestId": "100794386",
             "harvestN": "16",
-            "id": "[REDACTED]",
+            "id": "100728856",
             "linkName": "",
             "name": "茄子种子",
             "seasonN": "1",
@@ -378,9 +404,9 @@
             "des": "",
             "grownTime": "2880",
             "harvestExpdes": "3",
-            "harvestId": "[REDACTED]",
+            "harvestId": "100794376",
             "harvestN": "25",
-            "id": "[REDACTED]",
+            "id": "100728855",
             "linkName": "",
             "name": "水稻种子",
             "seasonN": "1",
@@ -569,14 +595,35 @@
             "stepId": "0",
             "triggerMode": "1",
             "step": [
-              "",
-              [
-                ""
-              ],
-              [
-                "",
-                ""
-              ]
+              {
+                "customStep": {
+                  "@attrs": {
+                    "desc": "隐藏玩家、界面",
+                    "doWhat": "hideAll"
+                  }
+                }
+              },
+              {
+                "app": {
+                  "@attrs": {
+                    "desc": "新世界新手引导第一段1",
+                    "url": "newbieGuide/NewWorldGuide001-1"
+                  }
+                }
+              },
+              {
+                "changeStepId": {
+                  "@attrs": {
+                    "value": "1"
+                  }
+                },
+                "customStep": {
+                  "@attrs": {
+                    "desc": "奖励宠物【迪莫】",
+                    "doWhat": "giveDimo"
+                  }
+                }
+              }
             ]
           }
         },
@@ -587,11 +634,27 @@
             "stepId": "1",
             "triggerMode": "1",
             "step": [
-              "",
-              [
-                "",
-                ""
-              ]
+              {
+                "app": {
+                  "@attrs": {
+                    "desc": "新世界新手引导第一段2",
+                    "url": "newbieGuide/NewWorldGuide001-2"
+                  }
+                }
+              },
+              {
+                "changeStepId": {
+                  "@attrs": {
+                    "value": "2"
+                  }
+                },
+                "customStep": {
+                  "@attrs": {
+                    "desc": "下一步",
+                    "doWhat": "nothing"
+                  }
+                }
+              }
             ]
           }
         },
@@ -602,11 +665,27 @@
             "stepId": "2",
             "triggerMode": "1",
             "step": [
-              "",
-              [
-                "",
-                ""
-              ]
+              {
+                "app": {
+                  "@attrs": {
+                    "desc": "新世界新手引导第二段1",
+                    "url": "newbieGuide/NewWorldGuide002-1"
+                  }
+                }
+              },
+              {
+                "changeStepId": {
+                  "@attrs": {
+                    "value": "3"
+                  }
+                },
+                "customStep": {
+                  "@attrs": {
+                    "desc": "战斗结束请求奖励",
+                    "doWhat": "requestCombatReward"
+                  }
+                }
+              }
             ]
           }
         },
@@ -617,14 +696,35 @@
             "stepId": "3",
             "triggerMode": "1",
             "step": [
-              "",
-              [
-                ""
-              ],
-              [
-                "",
-                ""
-              ]
+              {
+                "app": {
+                  "@attrs": {
+                    "desc": "新世界新手引导第二段2",
+                    "url": "newbieGuide/NewWorldGuide002-2"
+                  }
+                }
+              },
+              {
+                "combat": {
+                  "@attrs": {
+                    "id": "801301",
+                    "name": "火苗龙"
+                  }
+                }
+              },
+              {
+                "changeStepId": {
+                  "@attrs": {
+                    "value": "4"
+                  }
+                },
+                "customStep": {
+                  "@attrs": {
+                    "desc": "战斗结束请求奖励",
+                    "doWhat": "requestCombatReward"
+                  }
+                }
+              }
             ]
           }
         },
@@ -635,14 +735,35 @@
             "stepId": "4",
             "triggerMode": "1",
             "step": [
-              "",
-              [
-                ""
-              ],
-              [
-                "",
-                ""
-              ]
+              {
+                "app": {
+                  "@attrs": {
+                    "desc": "新世界新手引导第二段3",
+                    "url": "newbieGuide/NewWorldGuide002-3"
+                  }
+                }
+              },
+              {
+                "combat": {
+                  "@attrs": {
+                    "id": "801302",
+                    "name": "果冻"
+                  }
+                }
+              },
+              {
+                "changeStepId": {
+                  "@attrs": {
+                    "value": "5"
+                  }
+                },
+                "customStep": {
+                  "@attrs": {
+                    "desc": "战斗结束请求奖励",
+                    "doWhat": "requestCombatReward"
+                  }
+                }
+              }
             ]
           }
         }
@@ -720,40 +841,103 @@
             "ids": "2007,13",
             "once": "true",
             "type": "enterRoom",
-            "Click": [
-              [
+            "Click": {
+              "@attrs": {
+                "event": "onRunScript"
+              },
+              "Script": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
-                }
-              ],
-              [
-                {
-                  "_truncated": true,
-                  "_child_count": 1
-                }
-              ],
-              [
-                "",
-                {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "@attrs": {
+                    "label": "default",
+                    "src": "activityApp://VipLogin/apps/VipLoginApp",
+                    "type": "asWindow",
+                    "winPos": "0|0"
+                  },
+                  "Default": {
+                    "Goto": {
+                      "@attrs": {
+                        "value": "index_1"
+                      }
+                    }
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
-                }
-              ],
-              [
+                  "@attrs": {
+                    "isModal": "true",
+                    "label": "index_1",
+                    "name": "签到礼包",
+                    "src": "activityApp://1799/ui1799",
+                    "type": "asWindow",
+                    "winPos": "0|0"
+                  },
+                  "Default": {
+                    "Goto": {
+                      "@attrs": {
+                        "value": "index_2"
+                      }
+                    }
+                  }
+                },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "@attrs": {
+                    "label": "index_2",
+                    "type": "switch"
+                  },
+                  "Func": {
+                    "@attrs": {
+                      "args": "4|0",
+                      "invoke": "have"
+                    }
+                  },
+                  "Case": {
+                    "@attrs": {
+                      "value": "1"
+                    },
+                    "Goto": {
+                      "@attrs": {
+                        "value": "index_3"
+                      }
+                    }
+                  },
+                  "Default": {
+                    "Goto": {
+                      "@attrs": {
+                        "value": "index_4"
+                      }
+                    }
+                  }
+                },
+                {
+                  "@attrs": {
+                    "isModal": "true",
+                    "label": "index_3",
+                    "src": "VIP/VipExpiredApp",
+                    "type": "asWindow"
+                  },
+                  "Default": {
+                    "Goto": {
+                      "@attrs": {
+                        "value": "index_4"
+                      }
+                    }
+                  }
                 }
               ],
-              [
-                ""
-              ]
-            ]
+              "Batch": {
+                "@attrs": {
+                  "label": "index_4"
+                },
+                "Click": {
+                  "@attrs": {
+                    "event": "onOpenAsWin",
+                    "isModal": "false",
+                    "name": "",
+                    "src": "VIPTips",
+                    "winPos": "0|0"
+                  }
+                }
+              }
+            }
           }
         },
         {
@@ -762,7 +946,16 @@
             "ids": "190",
             "once": "true",
             "type": "enterRoom",
-            "Click": ""
+            "Click": {
+              "@attrs": {
+                "cache": "true",
+                "event": "onOpenAsWin",
+                "isModal": "false",
+                "name": "",
+                "src": "activityApp://ClubDanceGetPushInfo/apps/ClubDanceGetPushInfoApp",
+                "winPos": "0|0"
+              }
+            }
           }
         },
         {
@@ -771,7 +964,12 @@
             "ids": "103,105,109",
             "once": "true",
             "type": "enterRoom",
-            "Click": ""
+            "Click": {
+              "@attrs": {
+                "event": "onPluginCall",
+                "params": "onGuaguaRabbitDiscipline"
+              }
+            }
           }
         },
         {
@@ -780,7 +978,12 @@
             "ids": "47,35,54,45",
             "once": "true",
             "type": "enterRoom",
-            "Click": ""
+            "Click": {
+              "@attrs": {
+                "event": "onPluginCall",
+                "params": "onEvolutionOfSprite"
+              }
+            }
           }
         },
         {
@@ -789,7 +992,12 @@
             "ids": "240,241,242",
             "once": "true",
             "type": "enterRoom",
-            "Click": ""
+            "Click": {
+              "@attrs": {
+                "event": "onPluginCall",
+                "params": "SceneJumper"
+              }
+            }
           }
         }
       ]
@@ -848,7 +1056,7 @@
             "id": "120000001",
             "name": "宠物仓库",
             "info": "对于背包中放不下的宠物，可以选择放入宠物仓库",
-            "recycleMaterialArray": "\n        ",
+            "recycleMaterialArray": "",
             "rechargeMoneyPerDay": "0",
             "settleType": "102",
             "comfortable": "0",
@@ -858,8 +1066,8 @@
             "buildLevel": "0",
             "sendExp": "0",
             "buildEnergy": "0",
-            "buildMaterialArray": "\n        ",
-            "productArray": "\n        "
+            "buildMaterialArray": "",
+            "productArray": ""
           }
         },
         {
@@ -868,7 +1076,7 @@
             "id": "120000002",
             "name": "试炼之途",
             "info": "草、水、石、火、冰、电、翼、幽、机械、龙十大徽章的试炼之途",
-            "recycleMaterialArray": "\n        ",
+            "recycleMaterialArray": "",
             "rechargeMoneyPerDay": "0",
             "settleType": "101",
             "comfortable": "0",
@@ -878,8 +1086,8 @@
             "buildLevel": "0",
             "sendExp": "0",
             "buildEnergy": "0",
-            "buildMaterialArray": "\n        ",
-            "productArray": "\n        "
+            "buildMaterialArray": "",
+            "productArray": ""
           }
         },
         {
@@ -888,7 +1096,7 @@
             "id": "120000003",
             "name": "宠物图鉴",
             "info": "宠物图鉴记录了你遇到的所有宠物。",
-            "recycleMaterialArray": "\n        ",
+            "recycleMaterialArray": "",
             "rechargeMoneyPerDay": "0",
             "settleType": "102",
             "comfortable": "0",
@@ -898,8 +1106,8 @@
             "buildLevel": "0",
             "sendExp": "0",
             "buildEnergy": "0",
-            "buildMaterialArray": "\n        ",
-            "productArray": "\n        "
+            "buildMaterialArray": "",
+            "productArray": ""
           }
         },
         {
@@ -908,7 +1116,7 @@
             "id": "120000004",
             "name": "宠物蛋箱",
             "info": "用于存放宠物蛋，也能够接受好友赠送的宠物蛋。",
-            "recycleMaterialArray": "\n        ",
+            "recycleMaterialArray": "",
             "rechargeMoneyPerDay": "0",
             "settleType": "103",
             "comfortable": "0",
@@ -918,8 +1126,8 @@
             "buildLevel": "0",
             "sendExp": "0",
             "buildEnergy": "0",
-            "buildMaterialArray": "\n        ",
-            "productArray": "\n        "
+            "buildMaterialArray": "",
+            "productArray": ""
           }
         },
         {
@@ -928,7 +1136,7 @@
             "id": "120000005",
             "name": "家园锻炼报告",
             "info": "展示宠物锻炼的成果，让你更清楚的了解宠物的成长。",
-            "recycleMaterialArray": "\n        ",
+            "recycleMaterialArray": "",
             "rechargeMoneyPerDay": "0",
             "settleType": "101",
             "comfortable": "0",
@@ -938,8 +1146,8 @@
             "buildLevel": "0",
             "sendExp": "0",
             "buildEnergy": "0",
-            "buildMaterialArray": "\n        ",
-            "productArray": "\n        "
+            "buildMaterialArray": "",
+            "productArray": ""
           }
         }
       ]
@@ -1326,19 +1534,21 @@
             "exp": "3000",
             "title": "",
             "reward": [
-              "",
-              "",
-              "",
-              [
-                "",
-                "",
-                ""
-              ],
-              [
-                "",
-                "",
-                ""
-              ]
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              }
             ],
             "condition_num": "5"
           }
@@ -1359,19 +1569,21 @@
             "exp": "3500",
             "title": "",
             "reward": [
-              "",
-              "",
-              "",
-              [
-                "",
-                "",
-                ""
-              ],
-              [
-                "",
-                "",
-                ""
-              ]
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              }
             ],
             "condition_num": "5"
           }
@@ -1392,19 +1604,21 @@
             "exp": "4000",
             "title": "",
             "reward": [
-              "1",
-              "16842754",
-              "2",
-              [
-                "1",
-                "16908290",
-                "2"
-              ],
-              [
-                "",
-                "",
-                ""
-              ]
+              {
+                "type": "1",
+                "id": "16842754",
+                "count": "2"
+              },
+              {
+                "type": "1",
+                "id": "16908290",
+                "count": "2"
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              }
             ],
             "condition_num": "5"
           }
@@ -1425,19 +1639,21 @@
             "exp": "4500",
             "title": "",
             "reward": [
-              "1",
-              "16842754",
-              "2",
-              [
-                "1",
-                "16908290",
-                "2"
-              ],
-              [
-                "",
-                "",
-                ""
-              ]
+              {
+                "type": "1",
+                "id": "16842754",
+                "count": "2"
+              },
+              {
+                "type": "1",
+                "id": "16908290",
+                "count": "2"
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              }
             ],
             "condition_num": "2"
           }
@@ -1458,19 +1674,21 @@
             "exp": "5000",
             "title": "",
             "reward": [
-              "1",
-              "16842754",
-              "2",
-              [
-                "1",
-                "16908290",
-                "2"
-              ],
-              [
-                "",
-                "",
-                ""
-              ]
+              {
+                "type": "1",
+                "id": "16842754",
+                "count": "2"
+              },
+              {
+                "type": "1",
+                "id": "16908290",
+                "count": "2"
+              },
+              {
+                "type": "",
+                "id": "",
+                "count": ""
+              }
             ],
             "condition_num": "3"
           }
@@ -7928,27 +8146,220 @@
           "values": {
             "id": "15 ",
             "name": "我想成为商人",
-            "accept": "",
-            "submit": "",
-            "Conditions": [
-              "经常做记忆力大考验很能长智慧哦！",
-              "跳跳集市那里，罗伦斯背包里有不少神秘羽毛呢！",
-              "商店通常都有账簿！",
-              "书最多的地方可能有羽毛笔！",
-              "爱因斯坦经常用来演算公式的。"
-            ],
-            "TFlow": [
-              [
+            "accept": {
+              "@attrs": {
+                "goPos": "0|0",
+                "sID": "134",
+                "sv": "0"
+              }
+            },
+            "submit": {
+              "@attrs": {
+                "goPos": "445|595",
+                "sID": "25",
+                "sv": "1"
+              }
+            },
+            "Conditions": {
+              "@attrs": {
+                "update": "true"
+              },
+              "Condition": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "经常做记忆力大考验很能长智慧哦！",
+                  "@attrs": {
+                    "goPos": "0|0",
+                    "msg": "智慧条件达成",
+                    "sID": "0",
+                    "sv": "0"
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "跳跳集市那里，罗伦斯背包里有不少神秘羽毛呢！",
+                  "@attrs": {
+                    "goPos": "0|0",
+                    "msg": "神秘羽毛条件达成",
+                    "sID": "0",
+                    "sv": "0"
+                  }
+                },
+                {
+                  "#text": "商店通常都有账簿！",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "账簿条件达成",
+                    "sID": "4",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "书最多的地方可能有羽毛笔！",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "羽毛笔条件达成",
+                    "sID": "7",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "爱因斯坦经常用来演算公式的。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "魔法算板条件达成",
+                    "sID": "9",
+                    "sv": "1"
+                  }
                 }
               ]
-            ]
+            },
+            "TFlow": {
+              "Defined": {
+                "Run": [
+                  {
+                    "@attrs": {
+                      "state": "1"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "dialog"
+                      },
+                      "Page": {
+                        "Dialog": [
+                          {
+                            "#text": "用聪明的头脑，在交易中赚到多多的洛克贝，才是一等一的商人！",
+                            "@attrs": {
+                              "npcID": "101400",
+                              "npcName": "拉尔夫"
+                            }
+                          },
+                          {
+                            "#text": "要行商，必须有相当的智慧，而且，守护神明遗落到人间的神秘羽毛,一定要搜集够！而账簿、羽毛笔、魔法算板，你怎么可以不带在身上呢？",
+                            "@attrs": {
+                              "npcID": "101400",
+                              "npcName": "拉尔夫"
+                            }
+                          },
+                          {
+                            "#text": "做好准备之后，你就可以来找我，我将批准你加入商人协会！",
+                            "@attrs": {
+                              "npcID": "101400",
+                              "npcName": "拉尔夫"
+                            }
+                          }
+                        ],
+                        "Button": [
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "好的"
+                            },
+                            "Click": {
+                              "@attrs": {
+                                "event": "onTaskCall2",
+                                "params": "1|15"
+                              }
+                            }
+                          },
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "下次再来"
+                            },
+                            "End": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "state": "2"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "switch"
+                      },
+                      "Func": {
+                        "@attrs": {
+                          "args": "15",
+                          "invoke": "taskIsComplete"
+                        }
+                      },
+                      "Case": [
+                        {
+                          "@attrs": {
+                            "value": "0"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "商人协会不是随便就可以加入的，你还不满足成为一个商人的条件。如果你真有心成为一个商人，还需要继续努力哦！",
+                                "@attrs": {
+                                  "npcID": "101400",
+                                  "npcName": "拉尔夫"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "好的"
+                                },
+                                "End": ""
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "@attrs": {
+                            "value": "1"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": [
+                                {
+                                  "#text": "做得不错嘛！我以商贸协会会长的名义，承认你，{name}，正式成为我们的一份子。",
+                                  "@attrs": {
+                                    "npcID": "101400",
+                                    "npcName": "拉尔夫"
+                                  }
+                                },
+                                {
+                                  "#text": "日后有什么对贸易往来有疑问的都可以来找我，希望我们能一起，努力将王国变得越来越富有！",
+                                  "@attrs": {
+                                    "npcID": "101400",
+                                    "npcName": "拉尔夫"
+                                  }
+                                }
+                              ],
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "我会努力的！"
+                                },
+                                "Click": {
+                                  "@attrs": {
+                                    "event": "onTaskCall2",
+                                    "params": "2|15"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         {
@@ -7956,26 +8367,200 @@
           "values": {
             "id": "16 ",
             "name": "我想成为侦探",
-            "submit": "",
-            "Conditions": [
-              "时尚小裁缝能快速提高魅力哦！",
-              "跳跳集市那里，罗伦斯背包里有不少咕噜茶呢！",
-              "找找侦探的大本营。",
-              "编辑校对会用到放大镜。",
-              "堆了很多杂七杂八东西的地方会有。"
-            ],
-            "TFlow": [
-              [
+            "submit": {
+              "@attrs": {
+                "goPos": "445|595",
+                "sID": "29",
+                "sv": "1"
+              }
+            },
+            "Conditions": {
+              "@attrs": {
+                "update": "true"
+              },
+              "Condition": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "时尚小裁缝能快速提高魅力哦！",
+                  "@attrs": {
+                    "msg": "魅力条件达成"
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "跳跳集市那里，罗伦斯背包里有不少咕噜茶呢！",
+                  "@attrs": {
+                    "msg": "咕噜茶条件达成"
+                  }
+                },
+                {
+                  "#text": "找找侦探的大本营。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "望远镜条件达成",
+                    "sID": "29",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "编辑校对会用到放大镜。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "放大镜条件达成",
+                    "sID": "24",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "堆了很多杂七杂八东西的地方会有。",
+                  "@attrs": {
+                    "goPos": "425|595",
+                    "msg": "凸透镜条件达成",
+                    "sID": "10",
+                    "sv": "1"
+                  }
                 }
               ]
-            ]
+            },
+            "TFlow": {
+              "Defined": {
+                "Run": [
+                  {
+                    "@attrs": {
+                      "state": "1"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "dialog"
+                      },
+                      "Page": {
+                        "Dialog": [
+                          {
+                            "#text": "我们最敬重侦探协会创始人福尔摩斯，他所惯用的，提神咕噜茶，以及搜索信息的三大镜子，都成为侦探入门的传统配备。要加入侦探协会，还要有相当的魅力！",
+                            "@attrs": {
+                              "npcID": "101300",
+                              "npcName": "罗宾"
+                            }
+                          },
+                          {
+                            "#text": "如果你真心想成为一个侦探，那么你必须满足我说的以上条件。当你准备好了，我会考虑接纳你加入侦探协会。",
+                            "@attrs": {
+                              "npcID": "101300",
+                              "npcName": "罗宾"
+                            }
+                          }
+                        ],
+                        "Button": [
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "好的"
+                            },
+                            "Click": {
+                              "@attrs": {
+                                "event": "onTaskCall2",
+                                "params": "1|16"
+                              }
+                            }
+                          },
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "下次再来"
+                            },
+                            "End": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "state": "2"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "switch"
+                      },
+                      "Func": {
+                        "@attrs": {
+                          "args": "16",
+                          "invoke": "taskIsComplete"
+                        }
+                      },
+                      "Case": [
+                        {
+                          "@attrs": {
+                            "value": "0"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "你认为一个以慎密的思维著称的组织，能够在你连基本条件都不满足的情况下接纳你入会么？",
+                                "@attrs": {
+                                  "npcID": "101300",
+                                  "npcName": "罗宾"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "好的"
+                                },
+                                "End": ""
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "@attrs": {
+                            "value": "1"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": [
+                                {
+                                  "#text": "你终于搜集完成全部的侦探装备了吗？呵呵，欢迎你加入侦探协会！",
+                                  "@attrs": {
+                                    "npcID": "101300",
+                                    "npcName": "罗宾"
+                                  }
+                                },
+                                {
+                                  "#text": "有时间，记得常来事务所看看，我们可是有很多委托要完成的呢！",
+                                  "@attrs": {
+                                    "npcID": "101300",
+                                    "npcName": "罗宾"
+                                  }
+                                }
+                              ],
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "一定会的！"
+                                },
+                                "Click": {
+                                  "@attrs": {
+                                    "event": "onTaskCall2",
+                                    "params": "2|16"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         {
@@ -7983,26 +8568,191 @@
           "values": {
             "id": "17 ",
             "name": "我想成为探险者",
-            "submit": "",
-            "Conditions": [
-              "经历洛克山营救和城堡守护能够让体能增长喔！",
-              "当小小代课老师智慧无穷！",
-              "可能藏在某个地方的二楼！",
-              "替人鱼湾的雕像捕捉音符吧！",
-              "了解占星台中央的星象仪的奥秘。"
-            ],
-            "TFlow": [
-              [
+            "submit": {
+              "@attrs": {
+                "goPos": "445|595",
+                "sID": "32",
+                "sv": "1"
+              }
+            },
+            "Conditions": {
+              "@attrs": {
+                "update": "true"
+              },
+              "Condition": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "经历洛克山营救和城堡守护能够让体能增长喔！",
+                  "@attrs": {
+                    "msg": "体能条件达成"
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "当小小代课老师智慧无穷！",
+                  "@attrs": {
+                    "msg": "智慧条件达成"
+                  }
+                },
+                {
+                  "#text": "可能藏在某个地方的二楼！",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "古老的圣杯条件达成",
+                    "sID": "10",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "替人鱼湾的雕像捕捉音符吧！",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "失传的琴谱条件达成",
+                    "sID": "19",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "了解占星台中央的星象仪的奥秘。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "遗失的王冠钻石条件达成",
+                    "sID": "11",
+                    "sv": "1"
+                  }
                 }
               ]
-            ]
+            },
+            "TFlow": {
+              "Defined": {
+                "Run": [
+                  {
+                    "@attrs": {
+                      "state": "1"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "dialog"
+                      },
+                      "Page": {
+                        "Dialog": [
+                          {
+                            "#text": "探险者们是魔力同盟的全能人士！我们上天入海，博览群书，探寻古迹。所以，一定的体能、智慧都是成为探险者的必备条件！",
+                            "@attrs": {
+                              "npcID": "101600",
+                              "npcName": "吉洛斯"
+                            }
+                          },
+                          {
+                            "#text": "如果你能够寻找到王国几件失传古物，我就会承认你的能力，你也能成为探险协会的一员了！",
+                            "@attrs": {
+                              "npcID": "101600",
+                              "npcName": "吉洛斯"
+                            }
+                          }
+                        ],
+                        "Button": [
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "好的"
+                            },
+                            "Click": {
+                              "@attrs": {
+                                "event": "onTaskCall2",
+                                "params": "1|17"
+                              }
+                            }
+                          },
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "下次再来"
+                            },
+                            "End": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "state": "2"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "switch"
+                      },
+                      "Func": {
+                        "@attrs": {
+                          "args": "17",
+                          "invoke": "taskIsComplete"
+                        }
+                      },
+                      "Case": [
+                        {
+                          "@attrs": {
+                            "value": "0"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "要知道探险家经常深入危险的场所，如果我现在就允许你加入我们，那么你将成为探险旅途上的拖累。你还需要进一步的磨练。",
+                                "@attrs": {
+                                  "npcID": "101600",
+                                  "npcName": "吉洛斯"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "好的"
+                                },
+                                "End": ""
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "@attrs": {
+                            "value": "1"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "我等你好久了！呵呵，你终于完成我的入会考验了！你以后，就是探险协会的一份子了！经常进行探险，人生才有意义！",
+                                "@attrs": {
+                                  "npcID": "101600",
+                                  "npcName": "吉洛斯"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "知道了！"
+                                },
+                                "Click": {
+                                  "@attrs": {
+                                    "event": "onTaskCall2",
+                                    "params": "2|17"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         {
@@ -8010,26 +8760,207 @@
           "values": {
             "id": "18 ",
             "name": "我想成为骑士",
-            "submit": "",
-            "Conditions": [
-              "获得骑士的荣耀和马戏团的掌声都能增长体能哦！",
-              "跳跳集市那里，罗伦斯背包里有不少紫藤呢！",
-              "有水井的地方可能有。",
-              "找找天空城吧！",
-              "海边的猫头鹰注视的地方。"
-            ],
-            "TFlow": [
-              [
+            "submit": {
+              "@attrs": {
+                "goPos": "445|595",
+                "sID": "13",
+                "sv": "0"
+              }
+            },
+            "Conditions": {
+              "@attrs": {
+                "update": "true"
+              },
+              "Condition": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "获得骑士的荣耀和马戏团的掌声都能增长体能哦！",
+                  "@attrs": {
+                    "msg": "体能条件达成"
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "跳跳集市那里，罗伦斯背包里有不少紫藤呢！",
+                  "@attrs": {
+                    "msg": "紫藤条件达成"
+                  }
+                },
+                {
+                  "#text": "有水井的地方可能有。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "石墨条件达成",
+                    "sID": "18",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "找找天空城吧！",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "精钢条件达成",
+                    "sID": "20",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "海边的猫头鹰注视的地方。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "猫眼石条件达成",
+                    "sID": "27",
+                    "sv": "1"
+                  }
                 }
               ]
-            ]
+            },
+            "TFlow": {
+              "Defined": {
+                "Run": [
+                  {
+                    "@attrs": {
+                      "state": "1"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "dialog"
+                      },
+                      "Page": {
+                        "Dialog": [
+                          {
+                            "#text": "一直以来，洛克王国都由白银骑士团守护！除了具备“体能”，骑士还要随身带上祈祷平安的紫藤，这就是骑士团刚柔并济的传统！",
+                            "@attrs": {
+                              "npcID": "101000",
+                              "npcName": "兰斯洛"
+                            }
+                          },
+                          {
+                            "#text": "从古到今，骑士的盔甲都是自备材料。去找到石墨、精钢和猫眼石吧，这样协会就会给你炼制一个头盔！",
+                            "@attrs": {
+                              "npcID": "101000",
+                              "npcName": "兰斯洛"
+                            }
+                          },
+                          {
+                            "#text": "当然，前提是你告诉我，你真的想要成为骑士！",
+                            "@attrs": {
+                              "npcID": "101000",
+                              "npcName": "兰斯洛"
+                            }
+                          }
+                        ],
+                        "Button": [
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "好的"
+                            },
+                            "Click": {
+                              "@attrs": {
+                                "event": "onTaskCall2",
+                                "params": "1|18"
+                              }
+                            }
+                          },
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "下次再来"
+                            },
+                            "End": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "state": "2"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "switch"
+                      },
+                      "Func": {
+                        "@attrs": {
+                          "args": "18",
+                          "invoke": "taskIsComplete"
+                        }
+                      },
+                      "Case": [
+                        {
+                          "@attrs": {
+                            "value": "0"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "骑士们以服从为天职，拥有铁一般的纪律。现在，你还不具备成为一个骑士的资格，我不可能违背骑士团的规定接收你。",
+                                "@attrs": {
+                                  "npcID": "101000",
+                                  "npcName": "兰斯洛"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "好的"
+                                },
+                                "End": ""
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "@attrs": {
+                            "value": "1"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": [
+                                {
+                                  "#text": "考验完成了吗，{name}。很好。那么我代表骑士团全体团员，欢迎你的加入。",
+                                  "@attrs": {
+                                    "npcID": "101000",
+                                    "npcName": "兰斯洛"
+                                  }
+                                },
+                                {
+                                  "#text": "王国的安危由骑士团来守护，永远记得，要让自己变得越来越坚强！",
+                                  "@attrs": {
+                                    "npcID": "101000",
+                                    "npcName": "兰斯洛"
+                                  }
+                                }
+                              ],
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "我会努力的！"
+                                },
+                                "Click": {
+                                  "@attrs": {
+                                    "event": "onTaskCall2",
+                                    "params": "2|18"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         {
@@ -8037,26 +8968,198 @@
           "values": {
             "id": "28 ",
             "name": "我想成为园艺师",
-            "submit": "",
-            "Conditions": [
-              "到宠物园献爱心的人最有魅力啦！",
-              "跳跳集市那里，罗伦斯背包里有不少无忧草呢！",
-              "找找娃娃机的附近。",
-              "下雪的地方有清理用的铲子。",
-              "爱因斯坦今天修剪过屋外的草坪。"
-            ],
-            "TFlow": [
-              [
+            "submit": {
+              "@attrs": {
+                "goPos": "445|595",
+                "sID": "26",
+                "sv": "0"
+              }
+            },
+            "Conditions": {
+              "@attrs": {
+                "update": "true"
+              },
+              "Condition": [
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "到宠物园献爱心的人最有魅力啦！",
+                  "@attrs": {
+                    "msg": "魅力条件达成"
+                  }
                 },
                 {
-                  "_truncated": true,
-                  "_child_count": 1
+                  "#text": "跳跳集市那里，罗伦斯背包里有不少无忧草呢！",
+                  "@attrs": {
+                    "msg": "无忧草条件达成"
+                  }
+                },
+                {
+                  "#text": "找找娃娃机的附近。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "水壶条件达成",
+                    "sID": "16",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "下雪的地方有清理用的铲子。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "铲子条件达成",
+                    "sID": "17",
+                    "sv": "1"
+                  }
+                },
+                {
+                  "#text": "爱因斯坦今天修剪过屋外的草坪。",
+                  "@attrs": {
+                    "goPos": "445|595",
+                    "msg": "园艺剪刀条件达成",
+                    "sID": "8",
+                    "sv": "1"
+                  }
                 }
               ]
-            ]
+            },
+            "TFlow": {
+              "Defined": {
+                "Run": [
+                  {
+                    "@attrs": {
+                      "state": "1"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "dialog"
+                      },
+                      "Page": {
+                        "Dialog": [
+                          {
+                            "#text": "小洛克想要成为绿色园林协会的园艺师吗？",
+                            "@attrs": {
+                              "npcID": "101100",
+                              "npcName": "艾迪"
+                            }
+                          },
+                          {
+                            "#text": "要知道，无忧无虑的人，身心才能充满爱！于是使用无忧草是协会的传统哦！而且啊，要美化环境的人，魅力值怎么能低呢！",
+                            "@attrs": {
+                              "npcID": "101100",
+                              "npcName": "艾迪"
+                            }
+                          },
+                          {
+                            "#text": "还有铲子、水壶和园艺剪刀，这些都是必备的。找到之后，我就可以让你加入协会的了！",
+                            "@attrs": {
+                              "npcID": "101100",
+                              "npcName": "艾迪"
+                            }
+                          }
+                        ],
+                        "Button": [
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "好的"
+                            },
+                            "Click": {
+                              "@attrs": {
+                                "event": "onTaskCall2",
+                                "params": "1|28"
+                              }
+                            }
+                          },
+                          {
+                            "@attrs": {
+                              "close": "true",
+                              "label": "下次再来"
+                            },
+                            "End": ""
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "state": "2"
+                    },
+                    "Script": {
+                      "@attrs": {
+                        "label": "default",
+                        "type": "switch"
+                      },
+                      "Func": {
+                        "@attrs": {
+                          "args": "28",
+                          "invoke": "taskIsComplete"
+                        }
+                      },
+                      "Case": [
+                        {
+                          "@attrs": {
+                            "value": "0"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "你手上的东西还没有齐全，是做不了绿化的，我也不可以接收你进入绿色园林协会哦……",
+                                "@attrs": {
+                                  "npcID": "101100",
+                                  "npcName": "艾迪"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "好的"
+                                },
+                                "End": ""
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "@attrs": {
+                            "value": "1"
+                          },
+                          "Script": {
+                            "@attrs": {
+                              "type": "dialog"
+                            },
+                            "Page": {
+                              "Dialog": {
+                                "#text": "啊啦啦，终于都找齐了吗？艾迪好高兴呢，你终于正式成为绿色园林协会的一份子啦！撒花！我们要一起努力让世界充满爱哦！",
+                                "@attrs": {
+                                  "npcID": "101100",
+                                  "npcName": "艾迪"
+                                }
+                              },
+                              "Button": {
+                                "@attrs": {
+                                  "close": "true",
+                                  "label": "我会努力的！"
+                                },
+                                "Click": {
+                                  "@attrs": {
+                                    "event": "onTaskCall2",
+                                    "params": "2|28"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           }
         }
       ]
@@ -8133,19 +9236,76 @@
             "id": "1",
             "pos": "162,87",
             "src": "cls://BookBG1",
-            "info": "",
-            "pager": "",
-            "detail": "",
+            "info": {
+              "@attrs": {
+                "pos": "7,-5"
+              }
+            },
+            "pager": {
+              "@attrs": {
+                "pos": "133,350"
+              }
+            },
+            "detail": {
+              "@attrs": {
+                "pos": "365,-53"
+              }
+            },
             "spirit": [
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              ""
+              {
+                "@attrs": {
+                  "pos": "25,55",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "136,55",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "248,55",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "25,156",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "136,156",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "248,156",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "25,257",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "136,257",
+                  "type": "icon"
+                }
+              },
+              {
+                "@attrs": {
+                  "pos": "248,257",
+                  "type": "icon"
+                }
+              }
             ]
           }
         },
@@ -8154,7 +9314,11 @@
           "values": {
             "extend": "1",
             "id": "2",
-            "searchbar": ""
+            "searchbar": {
+              "@attrs": {
+                "pos": "220, 30"
+              }
+            }
           }
         },
         {
@@ -8163,22 +9327,80 @@
             "hasCover": "false",
             "id": "1",
             "name": "近期新宠",
-            "templates": [
-              ""
-            ],
-            "groups": [
-              [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                ""
-              ]
-            ]
+            "templates": {
+              "template": {
+                "@attrs": {
+                  "extend": "1",
+                  "id": "1",
+                  "order": "hot|new",
+                  "src": "cls://BookBG3",
+                  "type": "common"
+                }
+              }
+            },
+            "groups": {
+              "group": {
+                "@attrs": {
+                  "tmpl": "1"
+                },
+                "spirit": [
+                  {
+                    "@attrs": {
+                      "id": "3451",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3468",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3457",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3427",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3428",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3448",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3447",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3450",
+                      "newed": "true"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "3449",
+                      "newed": "true"
+                    }
+                  }
+                ]
+              }
+            }
           }
         },
         {
@@ -8186,12 +9408,23 @@
           "values": {
             "id": "10",
             "name": "宠物大全",
-            "templates": [
-              ""
-            ],
-            "groups": [
-              ""
-            ]
+            "templates": {
+              "template": {
+                "@attrs": {
+                  "extend": "2",
+                  "id": "1",
+                  "src": "cls://BookBG10",
+                  "type": "common"
+                }
+              }
+            },
+            "groups": {
+              "group": {
+                "@attrs": {
+                  "tmpl": "1"
+                }
+              }
+            }
           }
         },
         {
@@ -8199,60 +9432,260 @@
           "values": {
             "id": "11",
             "name": "外观大全",
-            "templates": [
-              ""
-            ],
-            "groups": [
-              [
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "",
-                ""
-              ]
-            ]
+            "templates": {
+              "template": {
+                "@attrs": {
+                  "extend": "1",
+                  "id": "1",
+                  "src": "cls://BookBG11",
+                  "type": "common"
+                }
+              }
+            },
+            "groups": {
+              "group": {
+                "@attrs": {
+                  "tmpl": "1"
+                },
+                "spirit": [
+                  {
+                    "@attrs": {
+                      "id": "132720"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132730"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129621"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "130921"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131240"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131520"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132510"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "126291"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "125851"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132360"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131392"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131382"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132200"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129200"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132260"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131590"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129490"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "120300"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131170"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129300"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "132190"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "127680"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "130180"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129620"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131381"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131391"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "126650"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "125590"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "125600"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "123790"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "130810"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "125520"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "123830"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "130920"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "128100"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "128620"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131380"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "123620"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "123680"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "131390"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "126960"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "126890"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "124560"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "125850"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "126290"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "129280"
+                    }
+                  },
+                  {
+                    "@attrs": {
+                      "id": "130390"
+                    }
+                  }
+                ]
+              }
+            }
           }
         }
       ]

@@ -26,11 +26,11 @@ from models import RowSchema, Table
 from models.item import Item
 from models.skill import Skill, Talent
 from models.spirit import NamedId, Spirit, SpiritSkin
-from parser.redaction import redact_mapping, redact_value
+from parser.redaction import redact_transform
 from parser.xmlio import iter_top_level
+from xmlvalue import row_values
 
 MAX_SAMPLES_PER_TABLE = 5
-MAX_CHILD_DEPTH = 3
 
 # 需要专门建模的表/行元素; 其余表以通用行字典输出, 不丢数据。
 TYPED_TARGETS: Dict[str, Dict[str, Any]] = {
@@ -51,35 +51,9 @@ TYPED_TARGETS: Dict[str, Dict[str, Any]] = {
 }
 
 
-def _child_to_value(child: ET.Element, depth: int) -> Any:
-    """把子元素转成可 JSON 化的值(保留原始标签与文本)。"""
-    grandchildren = list(child)
-    if not grandchildren:
-        return child.text if child.text is not None else ""
-    if depth >= MAX_CHILD_DEPTH:
-        return {"_truncated": True, "_child_count": len(grandchildren)}
-    return [_child_to_value(g, depth + 1) for g in grandchildren]
-
-
 def _row_to_sample(elem: ET.Element) -> Dict[str, Any]:
-    """把一行转成脱敏样本字典(保留原始属性名与子元素名)。"""
-    sample: Dict[str, Any] = {}
-    for name, value in elem.attrib.items():
-        sample[name] = redact_value(name, value)
-    children: Dict[str, Any] = {}
-    for child in elem:
-        value = _child_to_value(child, 1)
-        if child.tag in children:
-            existing = children[child.tag]
-            if isinstance(existing, list):
-                existing.append(value)
-            else:
-                children[child.tag] = [existing, value]
-        else:
-            children[child.tag] = value
-    for name, value in children.items():
-        sample.setdefault(name, value)
-    return {"element": elem.tag, "values": sample}
+    """把一行转成脱敏样本字典(保留原始属性名与子元素名, 递归不截断)。"""
+    return {"element": elem.tag, "values": row_values(elem, redact_transform())}
 
 
 def _absorb_schema(table: Table, elem: ET.Element) -> None:
@@ -117,13 +91,10 @@ def _build_typed(table_name: str, row_tag: str, elem: ET.Element,
 
 def _generic_rows(table_name: str, elem: ET.Element,
                   typed_records: Dict[str, List[Any]]) -> None:
-    """未专门建模的行, 以通用字典保存(键名保持原样)。"""
+    """未专门建模的行, 以通用字典保存(键名保持原样, 子节点递归保留)。"""
     key = f"{table_name}.{elem.tag}"
-    values = dict(elem.attrib)
-    for child in elem:
-        values.setdefault(child.tag, (child.text or "").strip())
     typed_records.setdefault(key, []).append(
-        {"element": elem.tag, "values": redact_mapping(values)}
+        {"element": elem.tag, "values": row_values(elem, redact_transform())}
     )
 
 
@@ -146,15 +117,19 @@ def _unique_name(tables: Dict[str, Any], name: str) -> str:
     return f"{name}#{index}"
 
 
-def parse_angel_config(path: Path) -> Dict[str, Any]:
-    """解析 AngelConfig.xml。"""
+def parse_angel_config(path: Path, mode: str = "auto") -> Dict[str, Any]:
+    """解析 AngelConfig.xml。
+
+    mode 传给 parser.xmlio.iter_top_level:
+        "segmented" 分段读取(默认路径), "whole" 整体读取, "auto" 自动选择。
+    """
     path = Path(path)
     tables: "OrderedDict[str, Table]" = OrderedDict()
     typed_records: Dict[str, List[Any]] = {}
     root_elements: List[str] = []
     read_meta: Dict[str, Any] = {}
 
-    for block, meta in iter_top_level(path):
+    for block, meta in iter_top_level(path, mode=mode):
         read_meta = meta
         root_elements.append(block.tag)
         name = _unique_name(tables, block.get("name") or block.tag)

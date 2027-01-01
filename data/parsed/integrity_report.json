@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:47:18.507242+08:00",
+  "generated_at": "2027-01-01T18:13:42.268688+08:00",
   "raw_dir": "D:\\work\\rocky_ai\\data\\raw",
   "data_version": "4.6.7",
   "file_count": 4,
@@ -128,6 +128,10 @@
     "table_rows_total": 38273,
     "combat_rules": 26,
     "client_config_keys": 78,
-    "jsonl_rows": 38273
+    "jsonl_rows": 38273,
+    "xml_reader_mode": "segmented",
+    "xml_segment_count": 26,
+    "xml_max_segment_bytes": 3674656,
+    "xml_binary_separator_count": 26
   }
 }

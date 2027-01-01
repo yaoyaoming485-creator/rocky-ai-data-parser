@@ -27,15 +27,18 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
         combat_parser.py   CombatConfig.xml 解析(26 条环境规则)
         config_parser.py   MxMicroClient.config 解析(键名 + 类型 + 脱敏)
         ladder_parser.py   LadderMatchConfig.xml 解析(排位赛配置)
-        xmlio.py           XML 读取层(兼容明曦的非良构容器格式)
+        xmlio.py           XML 读取层(分段读取 / 整体读取 / 容器体检)
         redaction.py       脱敏工具(账号标识 / 令牌 / 个人信息)
       models/
         spirit.py      SpiritDes / spiritSkinDes / PropertyDes
         skill.py       SpiritSkillDes / talentDes
         item.py        Item
         combat_rule.py CombatRule
-      tests/           35 个单元测试
+      tests/           74 个单元测试(V2.0 的 35 个 + V2.1 新增 39 个)
+      xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
+      bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
+      field_loss_report.py  V2.0 字段丢失量化(V2.1)
       main.py          流水线入口
 
 > 说明: 需求给出的结构中, 第四个源文件 LadderMatchConfig.xml 没有对应的解析器位置,
@@ -122,3 +125,25 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
   克隆后该文件不会自动隐藏。
 * 每次运行流水线都会重新复制并校验 SHA256, 副本与源文件不一致时完整性报告会标红。
 * `__pycache__/` 为可再生的字节码, 不纳入版本库。
+
+---
+
+## 8. V2.1 变更(数据解析器质量修复)
+
+| 项 | V2.0 | V2.1 |
+|---|---|---|
+| XML 取值 | `setdefault(child.tag, child.text)`, 只取直接子元素文本 | 递归转换(`xmlvalue.py`), 保留全部属性/文本/深层节点, 同名节点转数组 |
+| 深层节点 | 深度 ≥3 会被替换成 `_truncated` 标记 | 无深度上限, 不再静默截断 |
+| 字段丢失(实测) | 20,594 个信息单元 | 0 (真实文件 38,273 行逐字段校验) |
+| XML 读取 | 整体读取, 内存 O(文件总大小) | **分段读取**, 内存 O(单段大小); Python 堆峰值 68.27 MB -> 50.25 MB |
+| 测试 | 35 个 | 74 个 |
+| 表 / 记录数 | 26 / 38,273 | 26 / 38,273 (不变) |
+
+细节见 [docs/V2.1-修复报告.md](docs/V2.1-修复报告.md)。
+
+复核命令:
+
+    python -m unittest discover -s tests -t .
+    python bench_xmlio.py data/raw/AngelConfig.xml --compare
+    python bench_xmlio.py data/raw/AngelConfig.xml segmented
+    python field_loss_report.py data/raw/AngelConfig.xml
