@@ -212,7 +212,7 @@
 | 文件 | SHA256 前 12 位 |
 |---|---|
 | tests/test_skill_duplicates.py | 44C3E9FED7B4 |
-| docs/V2.1.3-重复技能歧义修复报告.md | {{NEW_DOC}} |
+| docs/V2.1.3-重复技能歧义修复报告.md | D9E5156C28D1 |
 
 ### 测试
 
