@@ -1,0 +1,148 @@
+{
+  "spirits": {
+    "total_records": 6435,
+    "distinct_ids": 6433,
+    "duplicate_id_count": 2,
+    "extra_record_count": 2,
+    "identical_pair_count": 2,
+    "differing_pair_count": 0,
+    "duplicates": [
+      {
+        "id": "1712",
+        "count": 2,
+        "identical": true,
+        "differing_fields": [],
+        "names": [
+          "林中鹤仙 ",
+          "林中鹤仙 "
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "11627",
+        "count": 2,
+        "identical": true,
+        "differing_fields": [],
+        "names": [
+          "幽之世影",
+          "幽之世影"
+        ],
+        "record_count": 2
+      }
+    ]
+  },
+  "skills": {
+    "duplicate_id_count": 6,
+    "extra_record_count": 6,
+    "identical_pair_count": 1,
+    "differing_pair_count": 5,
+    "duplicates": [
+      {
+        "id": "188",
+        "count": 2,
+        "identical": false,
+        "differing_fields": [
+          "power"
+        ],
+        "names": [
+          "光刺炮",
+          "光刺炮"
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "1317",
+        "count": 2,
+        "identical": false,
+        "differing_fields": [
+          "description"
+        ],
+        "names": [
+          "铁骑觉醒",
+          "铁骑觉醒"
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "1335",
+        "count": 2,
+        "identical": false,
+        "differing_fields": [
+          "description"
+        ],
+        "names": [
+          "黄金铁骑",
+          "黄金铁骑"
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "1356",
+        "count": 2,
+        "identical": true,
+        "differing_fields": [],
+        "names": [
+          "黑化觉醒",
+          "黑化觉醒"
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "1358",
+        "count": 2,
+        "identical": false,
+        "differing_fields": [
+          "description",
+          "power",
+          "speed"
+        ],
+        "names": [
+          "强袭",
+          "强袭"
+        ],
+        "record_count": 2
+      },
+      {
+        "id": "1579",
+        "count": 2,
+        "identical": false,
+        "differing_fields": [
+          "description"
+        ],
+        "names": [
+          "惊涛",
+          "惊涛"
+        ],
+        "record_count": 2
+      }
+    ]
+  },
+  "equipment": {
+    "duplicate_id_count": 0,
+    "extra_record_count": 0,
+    "identical_pair_count": 0,
+    "differing_pair_count": 0,
+    "duplicates": []
+  },
+  "items": {
+    "duplicate_id_count": 0,
+    "extra_record_count": 0,
+    "identical_pair_count": 0,
+    "differing_pair_count": 0,
+    "duplicates": []
+  },
+  "source": "D:\\work\\rocky_ai\\data\\snapshots\\20270101-182520",
+  "catalog_stats": {
+    "spirits": 6435,
+    "distinct_spirit_ids": 6433,
+    "duplicate_spirit_ids": 2,
+    "skills": 4077,
+    "equipment": 136,
+    "items": 7628,
+    "elements": 21,
+    "skill_status_effects": 13,
+    "equipment_properties": 10,
+    "weather_rules": 26
+  },
+  "note": "所有原始记录都保留在 id -> records[] 索引里; get_spirit() 对重复 ID 抛 AmbiguousRecordError, 不做静默选择"
+}

@@ -42,11 +42,16 @@ class BattleRecognizer:
 
     # ---------- 静态档案 ----------
     def static_spirit(self, spirit_id: Any) -> SpiritState:
-        """只填静态可得字段的精灵档案。"""
-        record = self.catalog.spirit(spirit_id)
-        provenance = f"spirit_conf.SpiritDes[id={spirit_id}]" if record else None
+        """只填静态可得字段的精灵档案。
+
+        重复 ID(V2.1.2): 全部记录都能通过 get_spirits_by_id 取到; 这里的静态字段
+        取第一条, 并在 note 里写明歧义, 不做静默覆盖。
+        """
+        records = self.catalog.get_spirits_by_id(spirit_id)
+        provenance = f"spirit_conf.SpiritDes[id={spirit_id}]" if records else None
         state = SpiritState()
-        if record:
+        if records:
+            record = records[0]
             state.spirit_id = Field.observed(record.get("id"), provenance)
             state.name = Field.observed(record.get("name"), provenance)
             state.raw_stats = {
@@ -55,6 +60,10 @@ class BattleRecognizer:
             }
             state.element = Field.unknown(
                 "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段")
+            if len(records) > 1:
+                state.spirit_id.note = (
+                    f"该 ID 在源数据中有 {len(records)} 条记录(重复 ID), "
+                    f"静态字段取第 1 条; 全部记录见 catalog.get_spirits_by_id({spirit_id!r})")
         else:
             state.spirit_id = Field.unknown("静态目录中无此精灵")
         return state
@@ -155,7 +164,8 @@ class BattleRecognizer:
         spirit = self.static_spirit(spirit_obs.get("id"))
         for key, field_name in (("hp", "hp"), ("max_hp", "max_hp"),
                                 ("pp", "pp"), ("max_pp", "max_pp"),
-                                ("level", "level")):
+                                ("level", "level"), ("status", "status"),
+                                ("buffs", "buffs")):
             if spirit_obs.get(key) is not None:
                 setattr(spirit, field_name,
                         Field.observed(spirit_obs[key], f"observation:{source}"))

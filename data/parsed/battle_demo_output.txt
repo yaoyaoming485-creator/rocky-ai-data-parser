@@ -1,0 +1,93 @@
+﻿python.exe : 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+所在位置 行:1 字符: 234
++ ...  demo ---'; & 'C:\Users\yaoming\AppData\Roaming\uv\python\cpython-3.1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (精灵索引存在重复 ID: 2 ...) 对这些 ID 会抛歧义异常:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+------------------------------------------------------------------------------
+ROCKY AI 战斗分析演示  |  静态来源: 本地明曦静态数据(20270101-182520)
+战斗数据: SYNTHETIC_DEMO (全部为合成演示数据, 不是真实游戏对局)
+------------------------------------------------------------------------------
+
+【1】当前战场状态
+  对局: DEMO-BATTLE-0001  [observation:SYNTHETIC_DEMO]
+  阶段: combat  [observation:SYNTHETIC_DEMO]  回合: 5  [observation:SYNTHETIC_DEMO]
+  天气规则: 1  [CombatConfig.Weather[id=1]] -> 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降
+  已知字段比例: 0.827
+  行动顺序: ['3262', '1']  [observation:SYNTHETIC_DEMO]
+
+【2】双方精灵
+  我方 (self) 精灵数=1 出手序号=UNKNOWN
+    id=3262 名称=弥迹辛西娅 等级=30 HP=100/120 PP=12/30 状态=睡眠 buff=['力量强化']
+      系别=UNKNOWN   (本地数据无精灵->系别映射, 保持 UNKNOWN)
+      技能 1198 F088重炮         power=255    ppMax=10   当前PP=2     状态效果=UNKNOWN
+      技能 3151 物理毁灭           power=255    ppMax=20   当前PP=0     状态效果=UNKNOWN
+      技能 10001 睡眠             power=None   ppMax=None 当前PP=3     状态效果=睡眠
+      技能 10005 中毒             power=None   ppMax=None 当前PP=UNKNOWN 状态效果=中毒
+      技能 3152 魔法毁灭           power=255    ppMax=20   当前PP=5     状态效果=UNKNOWN
+  敌方 (enemy) 精灵数=1 出手序号=UNKNOWN
+    id=1 名称=喵喵 等级=28 HP=60/95 PP=18/25 状态=中毒 buff=UNKNOWN
+      系别=UNKNOWN   (本地数据无精灵->系别映射, 保持 UNKNOWN)
+      技能 3152 魔法毁灭           power=255    ppMax=20   当前PP=4     状态效果=UNKNOWN
+      技能 1198 F088重炮         power=255    ppMax=10   当前PP=1     状态效果=UNKNOWN
+
+【3】已知与未知信息
+  未知字段数: 17
+    - self.active_index = UNKNOWN   原因: 来源未提供该数据
+    - self.spirits[0].element = UNKNOWN   原因: 系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段
+    - self.spirits[0].skills[0].status_effect = UNKNOWN   原因: 来源未提供该数据
+    - self.spirits[0].skills[0].usable = UNKNOWN   原因: 观测未提供
+    - self.spirits[0].skills[1].status_effect = UNKNOWN   原因: 来源未提供该数据
+    - self.spirits[0].skills[1].usable = UNKNOWN   原因: 观测未提供
+    - self.spirits[0].skills[2].usable = UNKNOWN   原因: 观测未提供
+    - self.spirits[0].skills[3].current_pp = UNKNOWN   原因: 观测未提供
+    ... 其余 9 项见简报 JSON
+
+【4】技能可用性分组 (计数 {'confirmed': 2, 'unknown': 1, 'excluded': 2, 'total': 5})
+  可确认可用 2 个 / 可用性未知 1 个 / 明确不可用 2 个
+
+【5】可确认可用的技能
+  + 1198 F088重炮         score=256.20 置信度=0.60  PP状态=current_pp=2
+      理由: 当前 PP 充足(2)
+      理由: 威力字段 power = 255
+      理由: 先手字段 speed = 8(权重 0.1, 权重系数为本项目设定)
+      理由: PP 余量 2/10(比例 0.20, 权重 2.0)
+      理由: 当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降
+      注意: 缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响
+      注意: 未做系别匹配(本地数据缺精灵/技能 -> 系别映射)
+      注意: 观测未提供 usable 标记
+  + 10001 睡眠             score=5.00 置信度=0.60  PP状态=current_pp=3
+      理由: 当前 PP 充足(3)
+      理由: 附带异常状态: 睡眠
+      理由: 当前环境规则 id=1: 暴晒天气：火系与神火系技能威力伤害上升，水系与神水系技能威力伤害下降，电系技能命中下降
+      注意: power 未知, 未能参与排序
+      注意: PP 余量未知, 未纳入排序
+      注意: 缺精灵/技能系别映射, 无法判断该规则对本次技能的具体影响
+
+【6】被排除的技能及原因
+  - 3152 魔法毁灭           原因: 观测明确标记该技能不可用
+  - 3151 物理毁灭           原因: 当前 PP 为 0, 技能不可用
+
+【7】可用性未知的候选(待确认, 不当作可用)
+  ? 10005 中毒             原因: 当前 PP 未知且可用性未观测
+
+【8】推荐结果
+  推荐技能: 1198 F088重炮   分数=256.20  置信度=0.60
+  备选方案: 10001 睡眠 (score=5.00, 置信度=0.60)
+
+【9】战术分析(全局注意事项)
+  * 本地数据不含对局实时状态; HP/PP/buff/行动顺序只能由观测源提供
+  * 本地数据不含伤害公式, 建议只反映可观测字段的相对大小, 不代表实际伤害
+  * 系别表存在但精灵/技能记录没有指向它的字段, 天气规则无法落到具体技能
+  * SpiritDes 的 mg/mk/mspeed/fy/wg/sd/sm 语义未标注, 只按原名保留
+  * 技能归属(精灵 -> 技能列表)不在本地数据中, 技能来自观测源
+
+【10】UNKNOWN 如何影响决策
+  - 系别 UNKNOWN  -> 天气规则无法落到具体技能, 只能原文引用
+  - 伤害公式不在本地数据 -> 置信度封顶 0.60, 不换算实际伤害
+  - PP / 可用性 UNKNOWN -> 技能归入'待确认', 不会被当作可用
+------------------------------------------------------------------------------
+
+已写入: D:\work\rocky_ai\data\parsed\battle_demo_brief.json

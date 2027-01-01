@@ -1,0 +1,24 @@
+ROCKY AI Data Parser V2.1.2 交付包 —— 数据与发布说明
+
+生成时间: 2027-01-01
+基线: V2.1.1 (本地提交 527a6b2)
+测试: 178 个全部通过 (178 通过 / 0 失败 / 0 跳过)
+
+【包内含第三方原始数据, 请勿公开发布】
+  data/raw/ 下 4 个文件是明曦微端(腾讯《洛克王国》)客户端本地数据的**逐字节副本**:
+    MxMicroClient.config / AngelConfig.xml / CombatConfig.xml / LadderMatchConfig.xml
+  这些文件属于第三方, 本包仅用于本地分析复现。
+  本次交付**未推送 GitHub**; 若将来需要发布, 请先移除 data/raw/。
+
+【数据来源】
+  源目录: %APPDATA%\Tencent\MingXi\MxMicroClient (全程只读, 哈希未变)
+  独立副本: D:\work\rocky-original-data
+
+【验证命令】
+  python -m unittest discover -s tests -t .
+  python battle_demo.py --save
+  python duplicate_report.py --save
+  python main.py
+
+【备份】
+  D:\work\rocky-backups\20270101-v212-* (修改前版本, git blob 逐字节校验)

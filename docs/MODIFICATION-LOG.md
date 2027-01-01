@@ -140,3 +140,59 @@
 - 交付包重新生成: rocky_ai-deliverable-v2.1.1.zip
 - Git: 本地提交, 仍**未推送**
 ---
+
+## 2027-01-01 19:40 V2.1.2 修复任务书
+
+### 修改文件(修改前 SHA256 -> 修改后 SHA256, 前 12 位)
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| battle/catalog.py | 20DA1C7BA492 | 6D025446F41A | 索引改 id->records[]; 新增 AmbiguousRecordError / duplicate_report / 日志 |
+| battle/recognizer.py | 4D7879F99123 | 941F973C2A99 | 观测支持 status/buffs; 重复 ID 显式标注歧义 |
+| battle/recommender.py | C7082E6C42B7 | 2D636B0577F5 | judge_availability 三态判定; 分组; recommend_groups; 排除原因 |
+| battle/analyst.py | ABD606ADEC61 | C536277726E5 | 按可用性分组输出; 无确认可用时不选首选; 简报补 turn_order |
+| battle_demo.py | 8B25934FC6F0 | 633BB92CC8F5 | 重写为独立演示环境(双方精灵/异常状态/三组技能/置信度) |
+| README.md | 39CAD3C5A733 | CE5DD905A43D | 测试数量统一到 178; 新增 V2.1.2 小节 |
+| docs/V2.1.1-修复报告.md | 9A774055465D | CCBFB6F5ECC4 | 更正 125->135; 顶部加更正说明 |
+| docs/V2.1-修复报告.md | (未改内容, 加历史口径标注) | - | 标注 74 为 V2.1 历史值 |
+| docs/未完成任务清单.md | (未改内容) | - | CI 项 125 -> 178 |
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 前 12 位 |
+|---|---:|---|
+| duplicate_report.py | 3451 | 86C0747D4B67 |
+| tests/test_catalog_duplicates.py | 5781 | 86D6C2A57BFC |
+| tests/test_availability.py | 7071 | 81C03FB00780 |
+| tests/test_demo.py | 3351 | 7DF52A7500BF |
+| docs/V2.1.2-修复报告.md | 5456 | 5BF94DD547C7 |
+| docs/V2.1.2-重复ID诊断报告.md | 2754 | 4B4FE8ABCBE9 |
+| docs/V2.1.2-推荐器可用性规则.md | 3426 | 88F4FFCEA14E |
+| docs/V2.1.2-演示运行说明.md | 3842 | FC6A4861BC46 |
+| NOTICE-数据说明.txt | 1019 | 9A66BC76E36C |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 178 tests, 178 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0, 14.333 s)
+- 完整日志: data/parsed/test_run_v212.txt
+- 增量: V2.1.1 的 135 -> 178 (新增 43: catalog_duplicates 23 / availability 13 / demo 7)
+- 既有 135 个测试全部保留, 未删除、未跳过、未降低断言
+
+### 关键事实校验
+
+- 精灵: 原始记录 6435 / 不同 ID 6433 / 重复 ID 2 (1712, 11627, 均完全相同)
+- 技能: 原始记录 4077 / 重复 ID 6, 其中 5 对内容不同(旧字典索引会吞掉这 5 条)
+- 装备 / 道具: 无重复
+- 真实数据 JSONL 记录总数 38273 不变
+
+### 交付与备份
+
+- 交付包: D:\work\rocky-ai-deliverable-v2.1.2.zip
+- 大小: 3036700 字节 (2.9 MiB)
+- SHA256: 8A2BB7AE03A5337BDA851B3DEC614E6A37AC4120253A028738B82A8A9B6B999B
+- 历史包保留: rocky_ai-deliverable.zip / rocky_ai-deliverable-v2.1.zip / rocky_ai-deliverable-v2.1.1.zip
+- 备份目录: D:\work\rocky-backups\20270101-v212-190347 (8 个修改前文件, git blob 逐字节校验)
+- 明曦原始数据: 4 个文件哈希未变(只读)
+- Git: 本地提交, **未推送 GitHub**; 交付包含第三方原始数据副本, 已在 NOTICE-数据说明.txt 标注勿公开发布
+---

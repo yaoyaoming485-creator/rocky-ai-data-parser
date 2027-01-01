@@ -5,7 +5,9 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 from battle.catalog import MingXiCatalog
-from battle.recommender import SkillOption
+from battle.recommender import (
+    SkillOption, build_recommendation, rank_options, recommend,
+)
 from models.battle_state import BattleState, UNKNOWN
 
 GLOBAL_CAVEATS = [
@@ -52,14 +54,33 @@ def collect_unknowns(state: BattleState) -> List[Dict[str, Any]]:
 
 def tactical_brief(state: BattleState, catalog: MingXiCatalog,
                    options: List[SkillOption] = None) -> Dict[str, Any]:
-    """生成战术简报。"""
+    """生成战术简报。
+
+    options 可以是已算好的候选列表; 传 None 时自行计算。
+    V2.1.2: 简报按**可用性**分组输出, 并且只有在存在"可确认可用"的技能时才给出首选。
+    """
     unknowns = collect_unknowns(state)
+    if options is None:
+        options = recommend(state, catalog)
+    groups = rank_options(list(options))
+    confirmed = groups["confirmed"]
+
+    message = ""
+    if not confirmed:
+        if groups["unknown"]:
+            message = "暂无可确认可用的技能; 以下为可用性待确认的候选"
+        elif groups["excluded"]:
+            message = "暂无可确认可用的技能; 所有候选均被判定为不可用"
+        else:
+            message = "暂无可确认可用的技能"
+
     brief: Dict[str, Any] = {
         "state_summary": {
             "battle_id": state.battle_id.to_dict(),
             "phase": state.phase.to_dict(),
             "round_index": state.round_index.to_dict(),
             "weather": state.weather.to_dict(),
+            "turn_order": state.turn_order.to_dict(),
             "sides": {name: {
                 "spirit_count": len(side.spirits),
                 "active_index": side.active_index.to_dict(),
@@ -71,13 +92,29 @@ def tactical_brief(state: BattleState, catalog: MingXiCatalog,
         "unknowns": unknowns,
         "unknown_count": len(unknowns),
         "global_caveats": list(GLOBAL_CAVEATS),
-        "options": [o.to_dict() for o in (options or [])],
+        "options": [o.to_dict() for o in options],
+        "availability": {
+            "confirmed": [o.to_dict() for o in confirmed],
+            "unknown": [o.to_dict() for o in groups["unknown"]],
+            "excluded": [o.to_dict() for o in groups["excluded"]],
+            "counts": {
+                "confirmed": len(confirmed),
+                "unknown": len(groups["unknown"]),
+                "excluded": len(groups["excluded"]),
+                "total": len(options),
+            },
+        },
         "catalog_stats": catalog.stats(),
     }
-    if options:
-        best = options[0]
-        brief["top_option"] = best.to_dict()
-        brief["confidence"] = best.confidence
+    if confirmed:
+        brief["top_option"] = confirmed[0].to_dict()
+        brief["confidence"] = confirmed[0].confidence
+        brief["message"] = message
+    else:
+        brief["top_option"] = None
+        brief["confidence"] = 0.0
+        brief["message"] = message
+        brief["pending_candidates"] = [o.to_dict() for o in groups["unknown"]]
     return brief
 
 
