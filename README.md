@@ -374,6 +374,7 @@ python tools/collect_community.py --watch-pages 5 --extra-threads 12 --offline
 | rocky-ai-deliverable-v3.0.1.zip | V3.0.1 补丁 / v3.0-public-data | 18,042,835 | 0E4E934231A8DAAE |
 | rocky-ai-deliverable-v3.1.zip | V3.1 真实战局输入 MVP / v3.1-battle-observation | 18,110,072 | C2908418E3325971 |
 | rocky-ai-deliverable-v3.2.zip | V3.2 明曦数据通道探测器 / v3.2-mingxi-data-channel | 18,156,781 | FD8E878AFDF08727 |
+| rocky-ai-deliverable-v3.3.zip | V3.3 论坛知识库与天梯实战数据 / v3.3-community-knowledge | 18,843,290 | 2968C7154F8978BB |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 
