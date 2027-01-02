@@ -24,5 +24,9 @@ data/external/source_snapshots/
 # 真实战局截图与本地会话存档(V3.1): 截图属于用户本机画面, 默认不入库
 data/observations/
 
+# 社区知识库(V3.3)的论坛原始页面快照: 体积大且属于第三方站点内容, 不入库;
+# 仓库内只保留结构化字段、来源链接与证据摘要, 见 data/community/*.jsonl
+data/community/cache/
+
 # 说明: data/raw/ 明曦原始数据副本已纳入版本库(与客户端文件逐字节相同),
 # 便于他人复现解析结果; 流水线每次运行会重新复制并校验 SHA256。

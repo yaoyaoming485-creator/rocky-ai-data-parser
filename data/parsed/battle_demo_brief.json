@@ -798,7 +798,7 @@
     "本地数据不含对局实时状态; HP/PP/buff/行动顺序只能由观测源提供",
     "本地数据不含伤害公式, 建议只反映可观测字段的相对大小, 不代表实际伤害",
     "系别表存在但精灵/技能记录没有指向它的字段, 天气规则无法落到具体技能",
-    "SpiritDes 的 mg/mk/mspeed/fy/wg/sd/sm 语义未标注, 只按原名保留",
+    "SpiritDes 的 mg/mk/mspeed/fy/wg/sd/sm 中, sm/wg/fy/sd/mg/mk 的语义已由公开资料确证(sm=精力 wg=物攻 fy=物防 sd=速度 mg=魔攻 mk=魔防), mspeed 仍未定; 本模块仍按原名透传, 语义映射见 knowledge/pet_database.py",
     "技能归属(精灵 -> 技能列表)不在本地数据中, 技能来自观测源"
   ],
   "options": [

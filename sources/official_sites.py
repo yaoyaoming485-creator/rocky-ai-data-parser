@@ -114,6 +114,23 @@ SITES: Dict[str, Site] = {
         kind="spirit_list",
         description="第三方社区站宠物大全, 详情页 URL 路径含系别拼音, 可作为属性归属的交叉验证。",
     ),
+    "forum_category": Site(
+        site_id="forum_category",
+        name="洛克王国官方论坛 - 攻略分类页",
+        base_url="https://17roco.gamebbs.qq.com/forum.php?mod=forumdisplay&fid=40",
+        source_level=LEVEL_A,
+        kind="forum_category",
+        description="Discuz 论坛版块分类页(fid=40)。列表页只是入口; 每个帖子的来源等级要按作者身份单独判定, 不能因为在官方论坛就升为 A 级。",
+        entry_paths=("fid=40&filter=typeid&typeid=8",),
+    ),
+    "forum_thread": Site(
+        site_id="forum_thread",
+        name="洛克王国官方论坛 - 主题详情页",
+        base_url="https://17roco.gamebbs.qq.com/forum.php?mod=viewthread",
+        source_level=LEVEL_A,
+        kind="forum_topic",
+        description="Discuz 主题页, 含楼层(作者 / 时间 / 正文)。版主团或官方账号发布算 A 级, 普通玩家攻略算 C 级, 无法判定作者身份算 UNKNOWN。",
+    ),
     "p4399_typechart": Site(
         site_id="p4399_typechart",
         name="4399 - 洛克王国属性相克表(C 级社区站)",
@@ -127,7 +144,8 @@ SITES: Dict[str, Site] = {
 
 #: 采集器允许访问的域名白名单(防止误采无关站点)。
 #: V3.0.1: 判定规则是"精确匹配或真子域(必须带 . 前缀)", 后缀伪装会被拒绝。
-ALLOWED_HOSTS = ("17roco.qq.com", "roco.qq.com", "roco.dvg.cn", "news.4399.com")
+ALLOWED_HOSTS = ("17roco.qq.com", "roco.qq.com", "roco.dvg.cn", "news.4399.com",
+                "17roco.gamebbs.qq.com")
 
 
 def get_site(site_id: str) -> Site:

@@ -594,3 +594,99 @@
 - 备份: 本轮为纯新增模块, 无需覆盖式备份; 既有生产代码未修改
 - Git: 分支 v3.2-mingxi-data-channel; main 未修改; 旧标签与历史未动
 - 推送目标: origin/v3.2-mingxi-data-channel(不合并 main)
+
+---
+
+## 2027-01-02 V3.3 论坛知识库与天梯实战数据建设
+
+- 基线: V3.2 提交 42f6117 (分支 v3.2-mingxi-data-channel)
+- 本轮分支: v3.3-community-knowledge (从 v3.2-mingxi-data-channel 新建)
+- main 与历史标签未修改; 未覆盖任何历史提交
+- 备份目录: D:\work\rocky-backups\v33-20270103-000102
+
+### 备份文件(修改前的版本)
+
+| 文件 | 备份路径 | 修改前 SHA256 |
+|---|---|---|
+| README.md | D:\work\rocky-backups\v33-20270103-000102\README.md | DE37E7C37B7EF131EDDA38D6DB00898751583E49C4EDC53FC0731583C2A71F10 |
+| .gitignore | D:\work\rocky-backups\v33-20270103-000102\.gitignore | BD290677448596D9368134725A3289DFA0C376D256FD7B606F7358391DCD63C6 |
+| sources/official_sites.py | D:\work\rocky-backups\v33-20270103-000102\sources__official_sites.py | E9BCCDF9B0291281620B0087DB06E9F70D90A586453850FB51A724D09BCB6999 |
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 |
+|---|---|---|
+| sources/forum_sites.py | 2660 | 5B077A42E8599E6D662DF8F8B727B7E1766CA129AD36B70657D893976B52862E |
+| sources/discuz_reader.py | 7109 | C63E38EA1213D7088C2233DF0E620DBBAD0666D544768D706DECB2AB78AFE646 |
+| sources/forum_parser.py | 10627 | 97D40AFA39CAE8654FC2E0B26C34A36652454E55C02B07D9B1C383AF063661B4 |
+| sources/forum_collector.py | 6716 | 8DD2EAA3AC37C2954A5735D87FE9A5644C106C8C7FCE39C696DC31967466A78B |
+| sources/community_video.py | 9255 | F5AC7089E9664EA794799679DD0B82B6F83B1724CB0B480C25E30E41202A80EB |
+| knowledge/community_schema.py | 4402 | 85383DB32931C8F8502AC0E3C262B40C3A7F2E47EBA6A58A3CBF52BB661AA2A8 |
+| knowledge/community_extractor.py | 19882 | 06973E9550B2479EDFC437B90276C5578F18BE96C625AECFC96450851DA1CBE2 |
+| knowledge/community_registry.py | 9745 | D114ABBC8607E0389918A2329993748C21DE7AD6E819E53AC041CCFB295612BB |
+| knowledge/community_query.py | 6845 | FFF86A9B4E465DAD6871478453E6E2F0A81BD5B687C14AF9B6AD068E94CDBFB3 |
+| tools/collect_community.py | 8893 | 9098F57C1427A22FE304D48F9441CAD460657288B28D8C19E675382A78FB6CAB |
+| tests/test_community.py | 41198 | BEF844F1F2A3B3E5D56753A43A19F657E43D214D187541A7C819205DD42F4257 |
+| docs/V3.3社区知识库说明.md | 10559 | E256B1485FDC57B4C567F209BB190C1B534B967F0E31C66546EDE2408C1369A0 |
+| docs/V3.3论坛采集报告.md | 7761 | 1647E71B79E56FFCB32DCBEFB15447D770C09C22D87CF694FEF3157AE7B905D7 |
+| docs/实战案例标注规范.md | 3624 | 9BADB787D2C78B2CD1E67B5421E85FC9CAA3E0EBAC1FB7179AD2D191A5F00828 |
+| docs/实战案例标注模板.json | 893 | 7C28B1A40627BE4B60486D5D69A0593DEA1E5453C0A0D75E755C240759C37EC2 |
+| data/parsed/test_run_v33.txt | 66625 | 3B0BABEDA552D6FE786B2A903AB0D7D33B0C2BE42813F56048D568D901B29488 |
+| data/community/forum_threads.jsonl | 13228 | E1E7C93D016E9D318DA20F682477F10BAB5756556F945C67EC3E5C93C8DC7BCF |
+| data/community/forum_posts.jsonl | 994023 | 0367032278F680967B7655CF0CB3DB730B5DB6FC4269B06D1342A5CD44D067AD |
+| data/community/skill_facts.jsonl | 6038700 | 3E184863A2C9240BFCFC99D65261401111C7602056A1FA39C824F04509611BF2 |
+| data/community/spirit_facts.jsonl | 1194756 | BF2576EBE0BC52C2C252FC432BDB173378BC3C0522D08A285A8504091CF6CA9E |
+| data/community/battle_rules.jsonl | 592704 | 5B9F6387C7A7C5CD9A7DAD5B388EA9EDBF2B200267DCF258B8256F35DF690ACC |
+| data/community/patch_history.jsonl | 95776 | 80859B07C6F6521FE33BB0EA980DC177AE3B3184DF53524A77449F33C9D06F72 |
+| data/community/ladder_rotation.jsonl | 7144 | 686AA567A60BD67719F6346CE29299E3F65A906580283EABFB65936FC692525A |
+| data/community/video_registry.jsonl | 3555 | E89A4E285DB0B98549377485A13547903A1785F49EE0264AE397E1FE5CDE92AB |
+| data/community/battle_samples.jsonl | 0 | E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855 |
+| data/community/collection_summary.json | 4515 | 0B189CBE8E96A98FC040C0A15FBFC3935D5FBFFF657EAACDEEC5D1C8730F5DE7 |
+
+### 修改文件
+
+| 文件 | 修改前 | 修改后 | 字节 |
+|---|---|---|---|
+| README.md | DE37E7C37B7EF131EDDA38D6DB00898751583E49C4EDC53FC0731583C2A71F10 | DC8D5C209465262F1C0850A253457F2758C00E251A5DD48417D59A1A52B76FF8 | 23472 |
+| .gitignore | BD290677448596D9368134725A3289DFA0C376D256FD7B606F7358391DCD63C6 | 4D5F01B46DB9B71B5FDFC57EAF3BDAF65A341C78B4987DE7360A29B1E54F0934 | 1031 |
+| sources/official_sites.py | E9BCCDF9B0291281620B0087DB06E9F70D90A586453850FB51A724D09BCB6999 | 9AF86832CD82E77E90A94A699D4B91A87BB7EDBDA3C7DF5B3A329DF33A7ACAC3 | 7604 |
+
+### 本轮实现要点
+
+- 论坛采集: Discuz! X3 公开页面, 同主机请求间隔 >= 2 秒, 超时 30 秒, 失败重试 2 次, 原始快照落 data/community/cache/(gitignored)
+- 来源等级按作者身份逐条判定(A/B/C/UNKNOWN); 位于官方论坛不自动升 A
+- 数值必须有上下文关键词: 关键词在前直接定类, 数值在前按前后 6 字最近关键词定类, 否则记 numeric_ambiguous + UNKNOWN
+- 技能版本历史按发表日期分组: 同日差异算冲突, 跨日期差异算版本调整; 旧值不删除, 生效日期不明填 UNKNOWN
+- 冲突事实全部保留并标记 conflict, 不覆盖、不删除
+- 手游(《洛克王国：世界》)资料在抽取入口整层排除
+- B 站只取公开元数据与字幕; UP 主按 uid 隔离; 无字幕或无时间证据不生成回合样本
+- 现有推荐公式未修改, V3.0/V3.1/V3.2 行为未变
+
+### 实测结果(本机)
+
+- 分类页 5 页, 发现主题 199 个, 版主 8 位
+- 采集主题 18 个 / 446 个楼层(重点主题 6 个 + 近期主题 12 个)
+- 事实 9075 条: skill_name 1171 / skill_effect 1178 / pp 1144 / speed 1178 / power 698 / duration 625 / numeric_ambiguous 132 / 精灵类 1077 / 战斗规则 436 / 天梯 7
+- 来源等级(按楼层): A 2 / B 320 / C 124 / UNKNOWN 0
+- 技能版本历史 77 条; 冲突 8 组(全部保留)
+- B 站视频 7 个: 6 个元数据实采 + 1 个 metadata_fallback; 全部无公开字幕, 回合样本 0 条
+- 标题与任务书不一致 2 处已如实记录: tid=166455 实际为『游戏回合末后的特殊胜利结算』, tid=152843 用『&』而非『与』
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 460 tests, 460 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V3.2 的 412 -> 460 (新增 48, 全部离线, 不访问论坛与 B 站)
+- 既有 412 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v33.txt
+
+### 安全边界
+
+- 只读公开页面; 不登录、不绕验证码、不改访问控制; 不注入、不 Hook、不读进程内存; 不用截图/OCR
+- 不提交整站镜像: 原始快照在 gitignored 目录, 仓库内只保留结构化字段、来源链接与证据摘要
+- 抓取失败记录错误, 不静默当成功
+
+### Git
+
+- 分支: v3.3-community-knowledge; main 未修改; 旧标签与历史未动
+- 推送目标: origin/v3.3-community-knowledge(不合并 main)

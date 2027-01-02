@@ -46,7 +46,11 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
       observation/      真实战局输入(V3.1): 截图读取 / 识别解析 / 字段置信度 / 人工录入 / 校验 / 战斗会话
       ui/dashboard/      网页战局面板(V3.1, 纯标准库)
       tools/           只读工具(V3.2): mingxi_probe 明曦数据通道探测器 + 一键脚本
-      tests/           412 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48 + V3.1 57 + V3.2 25)
+      sources/forum_*.py   论坛采集(V3.3): 站点登记 / Discuz 只读抓取 / 页面解析 / 主题采集
+      sources/community_video.py  B 站公开元数据与字幕(V3.3)
+      knowledge/community_*.py   社区知识(V3.3): 事实模型 / 抽取 / 登记与版本历史 / 查询接口
+      tools/collect_community.py 社区知识采集流水线(V3.3)
+      tests/           460 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48 + V3.1 57 + V3.2 25 + V3.3 48)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -322,6 +326,36 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_mingxi_probe.ps1 -
 
 # 或直接用 Python
 python -m tools.mingxi_probe --watch 30
+```
+
+---
+
+## 19. V3.3 变更(社区知识库与天梯实战数据)
+
+| 项 | V3.2 | V3.3 |
+|---|---|---|
+| 测试 | 412 个 | **460 个**(460 通过 / 0 失败 / 0 跳过) |
+| 社区来源 | 无 | 洛克王国官方论坛(Discuz! X3)公开页面 + B 站公开元数据/字幕 |
+| 事实模型 | - | 每条事实带来源等级(A/B/C/UNKNOWN)、URL、楼层、作者、发表/编辑时间、证据片段、原文 SHA256 |
+| 技能版本历史 | - | `patch_history.jsonl`: 旧值/新值并列保存, 生效日期不明填 UNKNOWN, 冲突并存 |
+| 天梯数据 | - | `ladder_rotation.jsonl`: 参赛系别与禁赛宠物(本轮 7 条, 全部来自 A 级官方公告) |
+| 推荐公式 | - | **未修改**(本版只提供查询接口, 不动现有推荐逻辑) |
+| 实战回合样本 | - | `battle_samples.jsonl`: B 站公开字幕不可得, 本轮 0 条, 走人工标注规范 |
+
+**关键口径**: 论坛是官方论坛, 但**每个用户发帖都不自动具备官方权威性**, 等级按作者身份逐条判定;
+数字没有上下文关键词就记 `numeric_ambiguous` + UNKNOWN, 绝不因为出现过就当成 PP/威力/先手值;
+《洛克王国：世界》手游资料在抽取入口整层排除。
+
+本轮实测: 5 个分类页 / 199 个主题 / 采集 18 个主题 / 446 个楼层 / 9075 条事实
+(A 级 2 楼层, B 级 320, C 级 124) / 77 条版本历史 / 8 组冲突 / 7 个视频。
+详见 docs/V3.3论坛采集报告.md 与 docs/V3.3社区知识库说明.md。
+
+```
+# 采集社区知识(会真实访问论坛, 同主机间隔 >= 2 秒)
+python tools/collect_community.py --watch-pages 5 --extra-threads 12
+
+# 只用本地快照重放(不触网)
+python tools/collect_community.py --watch-pages 5 --extra-threads 12 --offline
 ```
 
 ---
