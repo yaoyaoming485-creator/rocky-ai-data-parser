@@ -31,7 +31,8 @@ from parser.combat_parser import parse_combat_config
 
 LOGGER = logging.getLogger("rocky.catalog")
 
-# SpiritDes 中原名保留、但语义未标注的数值字段
+# SpiritDes 中原名保留的数值字段(V3.0.1 已用公开资料确证其中 6 个的语义,
+# 见 knowledge/pet_database.py 的 RAW_STAT_SEMANTICS; mspeed 仍未定)
 RAW_STAT_FIELDS = ("mg", "mk", "mspeed", "fy", "wg", "sd", "sm")
 
 

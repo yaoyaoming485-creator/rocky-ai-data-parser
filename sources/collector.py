@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +29,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from sources import source_parser as P
 from sources.official_sites import (LEVEL_A, LEVEL_C, get_site, site_by_url)
 from sources.page_discovery import extract_pagination, extract_title
-from sources.public_page_reader import fetch, save_snapshot, strip_tags
+from sources.public_page_reader import detect_charset, fetch, save_snapshot, strip_tags
 from sources.source_registry import SourceRecord, SourceRegistry, write_jsonl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,47 +53,118 @@ def _now() -> str:
 class Collector:
     """采集器: 负责抓取、登记、解析与落盘。"""
 
-    def __init__(self, offline: bool = False, snapshot_dir: str = SNAP_DIR):
+    def __init__(self, offline: bool = False, snapshot_dir: str = SNAP_DIR,
+                 registry_path: str = ""):
         self.offline = offline
         self.snapshot_dir = snapshot_dir
         self.registry = SourceRegistry()
         self._snapshot_map: Dict[str, str] = {}
         self._cache: Dict[str, Any] = {}
+        #: url -> 该页面的登记信息(标题/采集时间/字符集/原始哈希)
+        self._page_meta: Dict[str, Dict[str, Any]] = {}
+        if offline:
+            self._load_offline_registry(
+                registry_path or os.path.join(OUT_DIR, "source_registry.jsonl"))
+
+    def _load_offline_registry(self, registry_path: str) -> None:
+        """离线模式: 从 source_registry.jsonl 恢复 URL -> 快照 映射。
+
+        V3.0.1: 快照缺失或哈希不一致必须明确报错, 不允许静默返回空数据。
+        """
+        if not os.path.isfile(registry_path):
+            raise FileNotFoundError(
+                "离线重放需要来源登记表, 但找不到: {}; 请先执行一次在线采集".format(
+                    registry_path))
+        registry = SourceRegistry.load_jsonl(registry_path)
+        self.registry = registry
+        missing: List[str] = []
+        base_dir = os.path.dirname(self.snapshot_dir.rstrip(os.sep))
+        for rec in registry.records:
+            if not rec.snapshot:
+                missing.append(rec.url)
+                continue
+            path = os.path.join(base_dir, rec.snapshot.replace("/", os.sep))
+            if not os.path.isfile(path):
+                missing.append(rec.url)
+                continue
+            with open(path, "rb") as fh:
+                body = fh.read()
+            digest = hashlib.sha256(body).hexdigest().upper()
+            if rec.raw_sha256 and rec.raw_sha256 != "UNKNOWN" and digest != rec.raw_sha256:
+                raise ValueError(
+                    "快照哈希不一致, 拒绝重放: {} 期望 {} 实际 {}".format(
+                        rec.url, rec.raw_sha256, digest))
+            self._snapshot_map[rec.url] = rec.snapshot
+            self._page_meta[rec.url] = {"title": rec.title,
+                                        "collected_at": rec.collected_at,
+                                        "charset": rec.charset,
+                                        "raw_sha256": digest}
+        if missing:
+            raise FileNotFoundError(
+                "以下页面没有可用快照, 无法离线重放(共 {} 个): {}".format(
+                    len(missing), ", ".join(missing[:8])))
 
     # ---------- 基础抓取 ----------
-    def grab(self, url: str, method: str = "http_text") -> Tuple[Optional[bytes], str, str]:
-        """返回 (原始字节, 页面标题, 采集时间); 失败时返回 (None, "", now)。"""
+    def grab(self, url: str, method: str = "http_text") -> Tuple[Optional[bytes], str, str, str]:
+        """返回 (原始字节, 页面标题, 采集时间, 字符集)。
+
+        离线模式: 只读快照, 校验 SHA256, **不发起任何网络请求**。
+        快照缺失 / 哈希不一致 -> 明确报错, 不静默返回空数据。
+        """
         if url in self._cache:
-            body, title, at = self._cache[url]
-            return body, title, at
+            return self._cache[url]
         if self.offline:
             rel = self._snapshot_map.get(url)
             if not rel:
-                return None, "", _now()
+                raise KeyError("离线模式没有该页面的快照: {}".format(url))
             path = os.path.join(os.path.dirname(self.snapshot_dir.rstrip(os.sep)),
                                 rel.replace("/", os.sep))
+            if not os.path.isfile(path):
+                raise FileNotFoundError("快照文件缺失: {}".format(path))
             with open(path, "rb") as fh:
                 body = fh.read()
-            text = body.decode("utf-8", "replace")
-            title = extract_title(text)
-            at = _now()
-            self._cache[url] = (body, title, at)
-            return body, title, at
+            digest = hashlib.sha256(body).hexdigest().upper()
+            meta = self._page_meta.get(url, {})
+            expect = meta.get("raw_sha256")
+            if expect and expect != digest:
+                raise ValueError(
+                    "快照哈希不一致, 拒绝重放: {} 期望 {} 实际 {}".format(
+                        url, expect, digest))
+            # 字符集以实际内容判定为准(登记表里可能是旧版本写死的值);
+            # SHA256 仍然按登记表校验。
+            charset = detect_charset(body)
+            try:
+                body.decode(charset)
+            except (UnicodeDecodeError, LookupError):
+                charset = meta.get("charset") or "latin-1"
+            text = body.decode(charset, "replace")
+            title = meta.get("title") or extract_title(text)
+            at = meta.get("collected_at") or _now()
+            # 把**实际使用**的字符集写回元数据, 保证登记表与实体来源一致
+            self._page_meta[url] = {"title": title, "collected_at": at,
+                                    "charset": charset, "raw_sha256": digest}
+            self._cache[url] = (body, title, at, charset)
+            return self._cache[url]
         try:
             res = fetch(url)
         except Exception as exc:
-            print(f"  ! 抓取失败 {url}: {exc}")
-            return None, "", _now()
-        title = extract_title(res.text())
+            print("  ! 抓取失败 {}: {}".format(url, exc))
+            return None, "", _now(), "UNKNOWN"
+        charset = res.charset or detect_charset(res.body)
+        text = res.body.decode(charset, "replace")
+        title = extract_title(text)
         rel = save_snapshot(res, self.snapshot_dir)
         self._snapshot_map[url] = rel
-        self._cache[url] = (res.body, title, res.fetched_at)
-        return res.body, title, res.fetched_at
+        digest = res.sha256
+        self._page_meta[url] = {"title": title, "collected_at": res.fetched_at,
+                                "charset": charset, "raw_sha256": digest}
+        self._cache[url] = (res.body, title, res.fetched_at, charset)
+        return self._cache[url]
 
     def register(self, url: str, title: str, collected_at: str, body: Optional[bytes],
-                 method: str = "http_text", records: int = 0, note: str = "") -> None:
-        """把一次采集登记进来源注册表。"""
-        import hashlib
+                 method: str = "http_text", records: int = 0, note: str = "",
+                 charset: str = "UNKNOWN") -> None:
+        """把一次采集登记进来源注册表。charset 记录**实际用于解码正文**的字符集。"""
         site = site_by_url(url)
         digest = hashlib.sha256(body).hexdigest().upper() if body else "UNKNOWN"
         self.registry.add(SourceRecord(
@@ -105,7 +177,7 @@ class Collector:
             method=method,
             raw_sha256=digest,
             bytes=len(body) if body else 0,
-            charset="utf-8",
+            charset=charset or "UNKNOWN",
             game_version="UNKNOWN",
             snapshot=self._snapshot_map.get(url),
             note=note,
@@ -113,8 +185,15 @@ class Collector:
         ))
 
     def provenance(self, url: str, title: str, collected_at: str,
-                   excerpt: str = "", confidence: float = 0.5) -> Dict[str, Any]:
+                   excerpt: str = "", confidence: float = 0.5,
+                   charset: str = "UNKNOWN") -> Dict[str, Any]:
+        """构造实体的来源信息(含该页原始哈希, 便于与来源登记表逐页对上)。"""
         site = site_by_url(url)
+        meta = self._page_meta.get(url, {})
+        # "UNKNOWN" 视为未指定, 退回该页登记的实际字符集
+        used_charset = charset
+        if not used_charset or used_charset == "UNKNOWN":
+            used_charset = meta.get("charset", "UNKNOWN")
         return {
             "url": url,
             "title": title,
@@ -124,6 +203,8 @@ class Collector:
             "game_version": "UNKNOWN",
             "evidence": excerpt[:400],
             "confidence": confidence,
+            "raw_sha256": meta.get("raw_sha256", "UNKNOWN"),
+            "charset": used_charset,
         }
 
 
@@ -131,30 +212,47 @@ class Collector:
     def collect_spirits(self) -> List[Dict[str, Any]]:
         site = get_site("dvg_spirits")
         out: List[Dict[str, Any]] = []
+        merged: Dict[str, Dict[str, Any]] = {}
+        order: List[str] = []
         for sx in ELEMENT_IDS:
             base = site.query(f"sx={sx}")
-            body, title, at = self.grab(base)
+            body, title, at, charset = self.grab(base)
             if not body:
                 continue
             html = body.decode("utf-8", "replace")
             pages = extract_pagination(html, base, r"spirits\.php\?sx=\d+[^\x22]*p=\d+")
             pages = [base] + [p for p in pages if p != base]
-            records: List[Dict[str, Any]] = []
+            count = 0
             for page_url in pages:
-                pbody, ptitle, pat = self.grab(page_url)
+                pbody, ptitle, pat, pcharset = self.grab(page_url)
                 if not pbody:
                     continue
                 recs = P.parse_dvg_spirit_cards(pbody.decode("utf-8", "replace"))
-                records.extend(recs)
-                self.register(page_url, ptitle or title, pat, pbody, records=len(recs))
-            for rec in records:
-                rec["source"] = self.provenance(base, title, at,
-                                                excerpt=f"{rec.get('name')} 系别={rec.get('element_names')}",
-                                                confidence=0.7)
-                rec["collection_method"] = "http_text"
-                rec["status"] = "ok"
-                out.append(rec)
-            print(f"  dvg spirits sx={sx}: {len(records)} 条")
+                self.register(page_url, ptitle or title, pat, pbody, records=len(recs),
+                              charset=pcharset)
+                count += len(recs)
+                for rec in recs:
+                    prov = self.provenance(
+                        page_url, ptitle or title, pat,
+                        excerpt="{} 系别={}".format(rec.get("name"),
+                                                  rec.get("element_names")),
+                        confidence=0.7, charset=pcharset)
+                    key = str(rec.get("entity_id"))
+                    if key not in merged:
+                        rec["source"] = prov
+                        rec["sources"] = [prov]
+                        merged[key] = rec
+                        order.append(key)
+                    else:
+                        # 同一实体在多个页面出现(例如双属性精灵会出现在两个系别页)
+                        # -> 保留全部来源证据, 不去重掉
+                        merged[key].setdefault("sources", []).append(prov)
+            print("  dvg spirits sx={}: {} 条".format(sx, count))
+        for key in order:
+            rec = merged[key]
+            rec["collection_method"] = "http_text"
+            rec["status"] = "ok"
+            out.append(rec)
         return out
 
 
@@ -162,30 +260,46 @@ class Collector:
     def collect_skills(self) -> List[Dict[str, Any]]:
         site = get_site("dvg_skills")
         out: List[Dict[str, Any]] = []
+        merged: Dict[str, Dict[str, Any]] = {}
+        order: List[str] = []
         for sx in ELEMENT_IDS:
             base = site.query(f"sx={sx}")
-            body, title, at = self.grab(base)
+            body, title, at, charset = self.grab(base)
             if not body:
                 continue
             html = body.decode("utf-8", "replace")
             pages = extract_pagination(html, base, r"skills\.php\?sx=\d+[^\x22]*p=\d+")
             pages = [base] + [p for p in pages if p != base]
-            records: List[Dict[str, Any]] = []
+            count = 0
             for page_url in pages:
-                pbody, ptitle, pat = self.grab(page_url)
+                pbody, ptitle, pat, pcharset = self.grab(page_url)
                 if not pbody:
                     continue
                 recs = P.parse_dvg_skill_cards(pbody.decode("utf-8", "replace"))
-                records.extend(recs)
-                self.register(page_url, ptitle or title, pat, pbody, records=len(recs))
-            for rec in records:
-                rec["source"] = self.provenance(base, title, at,
-                                                excerpt=f"{rec.get('name')} 威力={rec.get('power_raw')} PP={rec.get('pp_raw')}",
-                                                confidence=0.7)
-                rec["collection_method"] = "http_text"
-                rec["status"] = "ok"
-                out.append(rec)
-            print(f"  dvg skills sx={sx}: {len(records)} 条")
+                self.register(page_url, ptitle or title, pat, pbody, records=len(recs),
+                              charset=pcharset)
+                count += len(recs)
+                for rec in recs:
+                    prov = self.provenance(
+                        page_url, ptitle or title, pat,
+                        excerpt="{} 威力={} PP={}".format(rec.get("name"),
+                                                     rec.get("power_raw"),
+                                                     rec.get("pp_raw")),
+                        confidence=0.7, charset=pcharset)
+                    key = str(rec.get("entity_id"))
+                    if key not in merged:
+                        rec["source"] = prov
+                        rec["sources"] = [prov]
+                        merged[key] = rec
+                        order.append(key)
+                    else:
+                        merged[key].setdefault("sources", []).append(prov)
+            print("  dvg skills sx={}: {} 条".format(sx, count))
+        for key in order:
+            rec = merged[key]
+            rec["collection_method"] = "http_text"
+            rec["status"] = "ok"
+            out.append(rec)
         return out
 
 
@@ -194,7 +308,7 @@ class Collector:
         out = []
         for sid in skill_ids:
             url = site.query(f"id={sid}")
-            body, title, at = self.grab(url)
+            body, title, at, charset = self.grab(url)
             if not body:
                 continue
             rec = P.parse_dvg_skill_detail(body.decode("utf-8", "replace"))
@@ -203,7 +317,8 @@ class Collector:
                                             confidence=0.75)
             rec["collection_method"] = "http_text"
             rec["status"] = "ok"
-            self.register(url, title, at, body, records=len(rec.get("owners", [])) + 1)
+            self.register(url, title, at, body, records=len(rec.get("owners", [])) + 1,
+                          charset=charset)
             out.append(rec)
             print(f"  dvg skill detail {sid}: power={rec.get('power_raw')}")
         return out
@@ -214,7 +329,7 @@ class Collector:
         out: List[Dict[str, Any]] = []
         old_site = get_site("p4399_typechart")
         old_url = "https://news.4399.com/luoke/xk/old/"
-        body, title, at = self.grab(old_url)
+        body, title, at, charset = self.grab(old_url)
         if body:
             html = body.decode("gb18030", "replace")
             for rec in P.parse_4399_old_type_chart(html):
@@ -226,9 +341,9 @@ class Collector:
                 rec["status"] = "ok"
                 out.append(rec)
             self.register(old_url, title, at, body, records=len(out),
-                          note="旧版属性相克表, 页面自带表头, 方向可确证")
+                          note="旧版属性相克表, 页面自带表头, 方向可确证", charset=charset)
         new_url = old_site.base_url
-        body2, title2, at2 = self.grab(new_url)
+        body2, title2, at2, charset2 = self.grab(new_url)
         if body2:
             html2 = body2.decode("gb18030", "replace")
             observed = P.parse_4399_new_type_chart(html2)
@@ -241,14 +356,14 @@ class Collector:
                 rec["status"] = "observed"
                 out.append(rec)
             self.register(new_url, title2, at2, body2, records=len(observed),
-                          note="新版属性相克表(图片单元格), 无文字图例")
+                          note="新版属性相克表(图片单元格), 无文字图例", charset=charset2)
         return out
 
 
     def collect_4399_pets(self) -> List[Dict[str, Any]]:
         site = get_site("p4399_pets")
         url = site.base_url
-        body, title, at = self.grab(url)
+        body, title, at, charset = self.grab(url)
         if not body:
             return []
         recs = P.parse_4399_pet_index(body.decode("gb18030", "replace"))
@@ -258,8 +373,8 @@ class Collector:
                                             confidence=0.55)
             rec["collection_method"] = "http_text"
             rec["status"] = "ok"
-        self.register(url, title, at, body, records=len(recs))
-        print(f"  4399 宠物索引: {len(recs)} 条")
+        self.register(url, title, at, body, records=len(recs), charset=charset)
+        print("  4399 宠物索引: {} 条".format(len(recs)))
         return recs
 
 
@@ -267,7 +382,7 @@ class Collector:
     def collect_official_briefs(self, count: int = BRIEF_COUNT) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
         index_site = get_site("official_news_index")
         index_url = index_site.url("list_1.shtml")
-        body, title, at = self.grab(index_url)
+        body, title, at, charset = self.grab(index_url)
         briefs: List[Dict[str, Any]] = []
         rules: List[Dict[str, Any]] = []
         statuses: List[Dict[str, Any]] = []
@@ -283,9 +398,9 @@ class Collector:
                 u = "https://roco.qq.com" + u
             if u not in item_urls:
                 item_urls.append(u)
-        self.register(index_url, title, at, body, records=len(item_urls))
+        self.register(index_url, title, at, body, records=len(item_urls), charset=charset)
         for url in item_urls[:count]:
-            b, t, a = self.grab(url)
+            b, t, a, c = self.grab(url)
             if not b:
                 continue
             rec = P.parse_official_update_brief(b.decode("gb18030", "replace"))
@@ -295,7 +410,7 @@ class Collector:
             rec["collection_method"] = "http_text"
             rec["status"] = "ok"
             briefs.append(rec)
-            self.register(url, t, a, b, records=1)
+            self.register(url, t, a, b, records=1, charset=c)
             for name in rec.get("participating_elements", []):
                 rules.append({"entity_type": "battle_rule",
                               "rule_kind": "ladder_element_rotation",

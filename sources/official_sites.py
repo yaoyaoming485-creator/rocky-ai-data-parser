@@ -126,6 +126,7 @@ SITES: Dict[str, Site] = {
 
 
 #: 采集器允许访问的域名白名单(防止误采无关站点)。
+#: V3.0.1: 判定规则是"精确匹配或真子域(必须带 . 前缀)", 后缀伪装会被拒绝。
 ALLOWED_HOSTS = ("17roco.qq.com", "roco.qq.com", "roco.dvg.cn", "news.4399.com")
 
 
@@ -137,12 +138,25 @@ def get_site(site_id: str) -> Site:
 
 
 def site_by_url(url: str) -> Site:
-    """按 URL 反查站点。"""
+    """按 URL 反查站点。
+
+    V3.0.1: 用 urllib.parse.urlparse(url).hostname 做**精确域名匹配**,
+    不再用 "主机名出现在 URL 字符串里" 这种包含判断
+    (那会让 https://17roco.qq.com.evil.example/ 被误判成官方站点)。
+    """
+    import urllib.parse
+
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if not host:
+        raise KeyError("URL 没有主机名: {}".format(url))
     for site in SITES.values():
-        host = site.base_url.split("//", 1)[-1].split("/", 1)[0]
-        if host and host in url:
+        site_host = urllib.parse.urlparse(site.base_url).hostname or ""
+        site_host = site_host.lower()
+        if not site_host:
+            continue
+        if host == site_host or host.endswith("." + site_host):
             return site
-    raise KeyError(f"URL 不属于任何已登记站点: {url}")
+    raise KeyError("URL 不属于任何已登记站点: {}".format(url))
 
 
 __all__ = ["Site", "SITES", "LEVEL_A", "LEVEL_B", "LEVEL_C", "GAME_CLASSIC",

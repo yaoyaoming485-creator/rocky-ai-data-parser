@@ -31,6 +31,11 @@ SLUG_TO_ELEMENT = {
 
 MEIYOU = "meiyou"
 
+#: 客户端属性表的 21 个系别(名称)。方向结论只覆盖其中旧版表有的 18 个。
+ELEMENT_NAMES_21 = ("普通", "火", "水", "电", "草", "冰", "武", "毒", "土", "翼",
+                   "萌", "虫", "石", "幽灵", "龙", "恶魔", "机械", "光",
+                   "神火", "神草", "神水")
+
 
 def _strip_suffix(name: str) -> str:
     """把"草系"这类写法统一成"草"。"""
@@ -56,7 +61,12 @@ class TypeChart:
     def relation(self, attack_element: str, defense_element: str) -> str:
         """返回 "counter" / "resist" / "normal" / "UNKNOWN"。
 
-        只用旧版表(表头可确证)给出方向结论; 新版表仅作对照。
+        V3.0.1 边界规则:
+            * 攻击属性不在旧版有效覆盖里 -> UNKNOWN;
+            * 防御属性不在旧版有效覆盖里 -> UNKNOWN(神火/神草/神水 正是这种情况,
+              旧版表只有 18 个系别, 不能当成"普通伤害");
+            * 两个属性都在已覆盖集合里, 且没出现在克制/抵抗列表中 -> 才允许 normal。
+        新版图片表没有文字图例, 仍然不参与方向判断。
         """
         if not attack_element or not defense_element:
             return "UNKNOWN"
@@ -65,6 +75,8 @@ class TypeChart:
         row = self.verified.get(atk)
         if row is None:
             return "UNKNOWN"
+        if dfn not in self.verified:
+            return "UNKNOWN"
         counters = [_strip_suffix(x) for x in row.get("counters", [])]
         resists = [_strip_suffix(x) for x in row.get("resists", [])]
         if dfn in counters:
@@ -72,6 +84,15 @@ class TypeChart:
         if dfn in resists:
             return "resist"
         return "normal"
+
+    def covered_elements(self) -> List[str]:
+        """旧版表实际覆盖的系别(可给方向结论的集合)。"""
+        return sorted(self.verified.keys())
+
+    def uncovered_elements(self) -> List[str]:
+        """21 个系别里, 旧版表没有覆盖、方向结论必须 UNKNOWN 的那些。"""
+        covered = set(self.verified.keys())
+        return [name for name in ELEMENT_NAMES_21 if name not in covered]
 
     def counters_of(self, element: str) -> List[str]:
         row = self.verified.get(_strip_suffix(element))
@@ -126,4 +147,4 @@ class TypeChart:
                 "differences": differences}
 
 
-__all__ = ["TypeChart", "SLUG_TO_ELEMENT", "MEIYOU"]
+__all__ = ["TypeChart", "SLUG_TO_ELEMENT", "MEIYOU", "ELEMENT_NAMES_21"]

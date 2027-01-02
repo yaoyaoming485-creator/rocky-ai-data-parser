@@ -54,6 +54,10 @@ RAW_STAT_SEMANTICS: Dict[str, str] = {
 
 RAW_STAT_UNRESOLVED = ("mspeed",)
 
+#: 公开资料种族值的字段名(与客户端原始字段的语义映射)。
+STAT_LABELS = {"hp": "精力", "physical_attack": "物攻", "physical_defense": "物防",
+               "speed": "速度", "magic_attack": "魔攻", "magic_defense": "魔防"}
+
 
 def load_records(path: str) -> List[Dict[str, Any]]:
     """读 JSONL。"""
@@ -90,6 +94,18 @@ class PetDatabase:
     def external_by_name(self, name: str) -> List[Dict[str, Any]]:
         return list(self._by_name.get(str(name).strip(), []))
 
+    def _evidence_of(self, rec: Dict[str, Any]) -> List[Evidence]:
+        """一条外部记录的**全部**来源证据(source + sources)。"""
+        out: List[Evidence] = []
+        primary = make_evidence(rec.get("source"))
+        if primary is not None:
+            out.append(primary)
+        for extra in rec.get("sources", []) or []:
+            ev = make_evidence(extra)
+            if ev is not None:
+                out.append(ev)
+        return out
+
     def element_of(self, spirit_id: Any) -> FieldValue:
         """精灵编号 -> 属性 id 列表(带证据)。
 
@@ -108,9 +124,7 @@ class PetDatabase:
                 continue
             if ids not in sets:
                 sets.append(ids)
-            ev = make_evidence(rec.get("source"))
-            if ev is not None:
-                evidence.append(ev)
+            evidence.extend(self._evidence_of(rec))
         if not sets:
             return FieldValue.unknown("精灵 {} 的系别无法唯一确认".format(sid))
         if len(sets) > 1:
@@ -159,13 +173,40 @@ class PetDatabase:
         return FieldValue(value=list(segs), is_known=True, confidence=0.55,
                           conflict=False, candidates=list(segs), evidence=evidence)
 
-    def stats_of(self, spirit_id: Any) -> Dict[str, Any]:
-        """公开资料给出的种族值(第一次出现为准)。"""
+    def stats_fields(self, spirit_id: Any) -> Dict[str, FieldValue]:
+        """种族值字段(带证据)。
+
+        同一实体有多条外部记录时: 同值 -> 合并证据来源; 异值 -> 标记 conflict;
+        没有证据 -> 显式 UNKNOWN。
+        """
+        out: Dict[str, FieldValue] = {}
         for rec in self.external_by_id(spirit_id):
-            stats = rec.get("stats")
-            if stats and any(v is not None for v in stats.values()):
-                return stats
-        return {}
+            stats = rec.get("stats") or {}
+            evs = self._evidence_of(rec)
+            for key, value in stats.items():
+                if value is None:
+                    continue
+                fv = out.get(key)
+                if fv is None:
+                    out[key] = FieldValue(value=value, is_known=True, confidence=0.7,
+                                          conflict=False, candidates=[value],
+                                          evidence=list(evs))
+                    continue
+                if value not in fv.candidates:
+                    fv.candidates.append(value)
+                    fv.value = None
+                    fv.is_known = False
+                    fv.conflict = True
+                    fv.reason = "不同来源给出不同种族值: {}".format(fv.candidates)
+                fv.evidence.extend(evs)
+        for key in STAT_LABELS:
+            out.setdefault(key, FieldValue.unknown("公开资料没有给出该种族值"))
+        return out
+
+    def stats_of(self, spirit_id: Any) -> Dict[str, Any]:
+        """公开资料给出的种族值(只含无冲突的字段)。"""
+        fields = self.stats_fields(spirit_id)
+        return {k: fv.value for k, fv in fields.items() if fv.is_known}
 
     def element_coverage(self) -> Dict[str, Any]:
         """统计公开资料对精灵编号的属性覆盖情况。"""
@@ -191,7 +232,8 @@ class PetDatabase:
         matched = {k: 0 for k in RAW_STAT_SEMANTICS}
         total = 0
         for sid, row in client_rows.items():
-            stats = self.stats_of(sid)
+            fields = self.stats_fields(sid)
+            stats = {k: fv.value for k, fv in fields.items() if fv.is_known}
             if not stats:
                 continue
             total += 1

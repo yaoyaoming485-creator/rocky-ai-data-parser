@@ -411,3 +411,69 @@
 - 原始 JSONL 仍 38273 行, 明曦 4 个原始文件 SHA256 未变
 - 备份: 本阶段新增文件全部为新建, 未改动任何既有生产代码, 无需覆盖式备份
 - Git: 分支 v3.0-public-data, 本阶段提交 029d390(feat: V3.0 第一阶段), 已推送到 origin/v3.0-public-data; main 仍在 a69f64b(未改), 旧标签与历史未动
+
+---
+
+## 2027-01-02 V3.0.1 补丁: 采集可靠性与知识合并修复
+
+基线: V3.0 第一阶段(029d390 / 83300a2) | 分支: v3.0-public-data
+
+### 修改文件(修改前 -> 修改后, SHA256 前 16 位)
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| sources/public_page_reader.py | 67A736F7A68C637F | 9595E3FDA8CE0AAB | 恢复 TLS 验证; 只允许 HTTPS; 重定向逐跳校验域名; 校验最终 URL; 拒绝时给明确原因 |
+| sources/official_sites.py | 1DBB7383809CC700 | E9BCCDF9B0291281 | site_by_url 改用 urlparse().hostname 精确匹配 |
+| sources/collector.py | 93A896443A7812FA | 083B0D1A8785F39A | 离线重放加载来源登记表 + 快照哈希校验; 分页来源追溯; 字符集登记改为实际值 |
+| knowledge/type_chart.py | A514AE99FB6E9AD3 | 9658AC5482126A03 | relation() 新增 UNKNOWN 边界(攻击/防御属性未覆盖 -> UNKNOWN) |
+| knowledge/conflict_resolver.py | 48F26E2449D3A298 | 2DB895B8D2EB3637 | 新增 Candidate / OverrideRecord; 多条 override 互相冲突 -> UNKNOWN; 持久化覆盖仓库 |
+| knowledge/skill_database.py | DEE4E68B3323479F | 08401442AB10F4C3 | 加载 override; 客户端全部重复记录参与冲突比较; 外部多来源合并/标冲突; 学习关系分级 |
+| knowledge/pet_database.py | 5AA9B6854A45B0CF | 022EB69578A1ACD2 | 新增 stats_fields(); 元素/种族值证据合并与冲突标记 |
+| battle/analyst.py | C536277726E507A9 | 494977C78633255B | 文案改为“语义已由公开资料确证”并指向 knowledge/pet_database.py |
+| battle/catalog.py | A87FE8B92E130100 | 511A0D2BAE2EFA90 | 注释更新(语义确证情况) |
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 前 16 位 |
+|---|---:|---|
+| tests/test_v301_reliability.py | 22966 | FC116422ADB31878 |
+| data/parsed/test_run_v301.txt | 50368 | 557D62390802E212 |
+| data/parsed/knowledge_coverage_v301.json | 13331 | 926EB3473FEBCB55 |
+| data/external/verified_overrides.jsonl | 0 | E3B0C44298FC1C14 |
+| data/external/verified_overrides.README.md | 963 | 7F8551314D399638 |
+
+### 采集产物重新生成(来源与字符集修正后)
+
+| 文件 | 修改前 | 修改后 |
+|---|---|---|
+| data/external/source_registry.jsonl | 6E0BB9A7BFB07198 | A312D874613322A6 |
+| data/external/official_pets.jsonl | 84AB8E48A0F611D6 | 1FE33A9932DBABAE |
+| data/external/official_skills.jsonl | EBC565EF5120A66E | FAA46766C98F7C3A |
+| data/external/official_type_relations.jsonl | 442D88F7FD727403 | 88F3E99112B709B6 |
+| data/external/official_battle_rules.jsonl | CA6FCAE083874FC0 | B47D1A4CA445B88F |
+| data/external/official_status_effects.jsonl | 2F8DFB12D4E75035 | 0814D164B1E153DA |
+| data/external/official_weather_effects.jsonl | 57F87DD9D78BB914 | 9E820B6AA8AF6EC1 |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 330 tests in 18.969s, 330 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V3.0 的 282 -> 330 (新增 48, 全部离线)
+- 既有 282 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v301.txt
+
+### 实测验证
+
+- 来源追溯抽查: 14668 条来源条目, 与 source_registry.jsonl 逐字段一致 14668 (100%), 不一致 0
+- 字符集分布: utf-8 217 页 / gb18030 16 页
+- SSL 与重定向: 白名单通过 / 非白名单拒绝 / 后缀伪装拒绝 / 非 HTTPS 拒绝 / 重定向外站拒绝 / HTTPS 降级拒绝 / 白名单内重定向通过
+- 离线重放: exit=0, 产物与在线采集逐项一致(精灵 3712 / 技能 2860 / 相克 39 / 规则 310 / 状态 983 / 天气 1048 / 登记 233)
+- 离线模式网络请求数: 0
+- 原始数据: tables jsonl 仍 38273 行; SpiritSkillDes 仍 4077 行; 明曦 4 个原始文件 SHA256 未变
+- battle_demo.py --save: exit=0, 输出与 V3.0 一致
+
+### 备份与 Git
+
+- 备份: D:\work\rocky-backups\v301-20270102-211359 (11 个修改前文件 + 清单, 逐字节校验)
+- Git: 分支 v3.0-public-data; main 未修改; 旧标签与历史未动
+- 原始页面快照继续 gitignore, 未进仓库; 未收录整站镜像/图片/账号令牌

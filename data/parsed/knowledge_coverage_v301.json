@@ -1,0 +1,605 @@
+{
+  "sources": {
+    "pages": 233,
+    "by_level": {
+      "C": 220,
+      "A": 13
+    }
+  },
+  "pets": {
+    "client_spirits": 6433,
+    "external_ids": 2312,
+    "element_known": 2312,
+    "element_dual": 723,
+    "element_unknown": 4121,
+    "coverage_pct": 35.94,
+    "stat_semantics": {
+      "spirits_compared": 2312,
+      "matched_per_field": {
+        "sm": 2311,
+        "wg": 2310,
+        "fy": 2310,
+        "sd": 2310,
+        "mg": 2311,
+        "mk": 2311
+      },
+      "unresolved_fields": [
+        "mspeed"
+      ],
+      "semantics": {
+        "sm": "hp",
+        "wg": "physical_attack",
+        "fy": "physical_defense",
+        "sd": "speed",
+        "mg": "magic_attack",
+        "mk": "magic_defense"
+      }
+    },
+    "name_cross_check": {
+      "exact": 581,
+      "primary_only": 192,
+      "conflict": 4,
+      "conflicts": [
+        {
+          "spirit_id": "1989",
+          "name": "萨满祭司",
+          "source_a": [
+            "5",
+            "8"
+          ],
+          "source_b": [
+            "3"
+          ]
+        },
+        {
+          "spirit_id": "2081",
+          "name": "寄居蟹",
+          "source_a": [
+            "3"
+          ],
+          "source_b": [
+            "1"
+          ]
+        },
+        {
+          "spirit_id": "1494",
+          "name": "火魔",
+          "source_a": [
+            "19"
+          ],
+          "source_b": [
+            "2"
+          ]
+        },
+        {
+          "spirit_id": "2700",
+          "name": "菲碧",
+          "source_a": [
+            "14",
+            "5"
+          ],
+          "source_b": [
+            "11"
+          ]
+        }
+      ]
+    }
+  },
+  "skills": {
+    "external_ids": 2857,
+    "client_ids": 4071,
+    "coverage_pct": 70.18,
+    "conflict_skills": [
+      {
+        "skill_id": "188",
+        "client_record_count": 2,
+        "client_values": {
+          "power": [
+            "25",
+            "60"
+          ]
+        },
+        "external_values": {
+          "power": 60,
+          "pp": 10,
+          "speed": 8,
+          "description": "命中后造成强大伤害。"
+        },
+        "overrides": [],
+        "conflicts": [
+          "power"
+        ]
+      },
+      {
+        "skill_id": "1317",
+        "client_record_count": 2,
+        "client_values": {
+          "description": [
+            "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态。",
+            "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态与负面强化。"
+          ]
+        },
+        "external_values": {
+          "pp": 1,
+          "speed": 15,
+          "description": "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态与负面强化。"
+        },
+        "overrides": [],
+        "conflicts": [
+          "description"
+        ]
+      },
+      {
+        "skill_id": "1335",
+        "client_record_count": 2,
+        "client_values": {
+          "description": [
+            "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态。",
+            "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态与负面强化。"
+          ]
+        },
+        "external_values": {
+          "pp": 1,
+          "speed": 15,
+          "description": "单于发怒了，立即净化自身、恢复部分生命值、强化自身物攻与速度，并且五回合内免疫异常状态与负面强化。"
+        },
+        "overrides": [],
+        "conflicts": [
+          "description"
+        ]
+      },
+      {
+        "skill_id": "1356",
+        "client_record_count": 2,
+        "client_values": {},
+        "external_values": {
+          "pp": 1,
+          "speed": 15,
+          "description": "净化自身并补充其他技能的PP值， 偷取对手血量为己用，五回合内免疫异常状态。"
+        },
+        "overrides": [],
+        "conflicts": []
+      },
+      {
+        "skill_id": "1358",
+        "client_record_count": 2,
+        "client_values": {
+          "power": [
+            "125",
+            "100"
+          ],
+          "speed": [
+            "7",
+            "9"
+          ],
+          "description": [
+            "解除自身的不利状态并发动强袭，解除的状态越多威力越大。",
+            "解除自身的不利状态发动强袭，会根据对手身上的强化项目数与自身解除的状态数目增加威力。"
+          ]
+        },
+        "external_values": {
+          "power": 100,
+          "pp": 10,
+          "speed": 9,
+          "description": "解除自身的不利状态发动强袭，会根据对手身上的强化项目数与自身解除的状态数目增加威力。"
+        },
+        "overrides": [],
+        "conflicts": [
+          "power",
+          "speed",
+          "description"
+        ]
+      },
+      {
+        "skill_id": "1579",
+        "client_record_count": 2,
+        "client_values": {
+          "description": [
+            "吞噬对手的洪涛，在阴雨天气下会获得增益。觉醒中会由对手场下宠物的强化获得威力加成。",
+            "吞噬对手的洪涛，在阴雨天气下会获得增益。觉醒中会由己方场下宠物的强化获得威力加成。"
+          ]
+        },
+        "external_values": {
+          "power": 80,
+          "pp": 15,
+          "speed": 9,
+          "description": "吞噬对手的洪涛，在阴雨天气下会获得增益。觉醒中会由己方场下宠物的强化获得威力加成。"
+        },
+        "overrides": [],
+        "conflicts": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "type_chart": {
+    "elements_compared": 16,
+    "counter_sets_identical": 16,
+    "resist_sets_identical": 15,
+    "counter_sets_differ": 0,
+    "differences": [
+      {
+        "element": "普通",
+        "old_counters": [],
+        "new_counters": [],
+        "old_resists": [
+          "机械",
+          "石"
+        ],
+        "new_resists": [
+          "机械",
+          "石"
+        ]
+      },
+      {
+        "element": "火",
+        "old_counters": [
+          "冰",
+          "机械",
+          "草",
+          "虫"
+        ],
+        "new_counters": [
+          "冰",
+          "机械",
+          "草",
+          "虫"
+        ],
+        "old_resists": [
+          "水",
+          "石",
+          "龙"
+        ],
+        "new_resists": [
+          "水",
+          "石",
+          "龙"
+        ]
+      },
+      {
+        "element": "水",
+        "old_counters": [
+          "土",
+          "火",
+          "石"
+        ],
+        "new_counters": [
+          "土",
+          "火",
+          "石"
+        ],
+        "old_resists": [
+          "草",
+          "龙"
+        ],
+        "new_resists": [
+          "草",
+          "龙"
+        ]
+      },
+      {
+        "element": "电",
+        "old_counters": [
+          "水",
+          "翼"
+        ],
+        "new_counters": [
+          "水",
+          "翼"
+        ],
+        "old_resists": [
+          "电",
+          "草",
+          "龙"
+        ],
+        "new_resists": [
+          "电",
+          "草",
+          "龙"
+        ]
+      },
+      {
+        "element": "草",
+        "old_counters": [
+          "土",
+          "水",
+          "石"
+        ],
+        "new_counters": [
+          "土",
+          "水",
+          "石"
+        ],
+        "old_resists": [
+          "机械",
+          "毒",
+          "火",
+          "翼",
+          "草",
+          "虫",
+          "龙"
+        ],
+        "new_resists": [
+          "机械",
+          "毒",
+          "火",
+          "翼",
+          "草",
+          "虫",
+          "龙"
+        ]
+      },
+      {
+        "element": "冰",
+        "old_counters": [
+          "土",
+          "翼",
+          "草",
+          "龙"
+        ],
+        "new_counters": [
+          "土",
+          "翼",
+          "草",
+          "龙"
+        ],
+        "old_resists": [
+          "冰",
+          "机械",
+          "水",
+          "火"
+        ],
+        "new_resists": [
+          "冰",
+          "机械",
+          "水",
+          "火"
+        ]
+      },
+      {
+        "element": "武",
+        "old_counters": [
+          "冰",
+          "恶魔",
+          "普通",
+          "机械",
+          "石"
+        ],
+        "new_counters": [
+          "冰",
+          "恶魔",
+          "普通",
+          "机械",
+          "石"
+        ],
+        "old_resists": [
+          "毒",
+          "翼",
+          "萌",
+          "虫"
+        ],
+        "new_resists": [
+          "毒",
+          "翼",
+          "萌",
+          "虫"
+        ]
+      },
+      {
+        "element": "毒",
+        "old_counters": [
+          "草"
+        ],
+        "new_counters": [
+          "草"
+        ],
+        "old_resists": [
+          "土",
+          "幽灵",
+          "毒",
+          "石"
+        ],
+        "new_resists": [
+          "土",
+          "幽灵",
+          "毒",
+          "石"
+        ]
+      },
+      {
+        "element": "土",
+        "old_counters": [
+          "机械",
+          "毒",
+          "火",
+          "电",
+          "石"
+        ],
+        "new_counters": [
+          "机械",
+          "毒",
+          "火",
+          "电",
+          "石"
+        ],
+        "old_resists": [
+          "草",
+          "虫"
+        ],
+        "new_resists": [
+          "草",
+          "虫"
+        ]
+      },
+      {
+        "element": "翼",
+        "old_counters": [
+          "武",
+          "草",
+          "虫"
+        ],
+        "new_counters": [
+          "武",
+          "草",
+          "虫"
+        ],
+        "old_resists": [
+          "机械",
+          "电",
+          "石"
+        ],
+        "new_resists": [
+          "机械",
+          "电",
+          "石"
+        ]
+      },
+      {
+        "element": "萌",
+        "old_counters": [
+          "武",
+          "毒"
+        ],
+        "new_counters": [
+          "武",
+          "毒"
+        ],
+        "old_resists": [
+          "机械",
+          "萌"
+        ],
+        "new_resists": [
+          "机械",
+          "萌"
+        ]
+      },
+      {
+        "element": "虫",
+        "old_counters": [
+          "恶魔",
+          "草",
+          "萌"
+        ],
+        "new_counters": [
+          "恶魔",
+          "草",
+          "萌"
+        ],
+        "old_resists": [
+          "幽灵",
+          "机械",
+          "武",
+          "毒",
+          "火",
+          "翼"
+        ],
+        "new_resists": [
+          "幽灵",
+          "机械",
+          "武",
+          "毒",
+          "火",
+          "翼"
+        ]
+      },
+      {
+        "element": "石",
+        "old_counters": [
+          "冰",
+          "火",
+          "翼",
+          "虫"
+        ],
+        "new_counters": [
+          "冰",
+          "火",
+          "翼",
+          "虫"
+        ],
+        "old_resists": [
+          "土",
+          "机械",
+          "武"
+        ],
+        "new_resists": [
+          "土",
+          "机械",
+          "武"
+        ]
+      },
+      {
+        "element": "龙",
+        "old_counters": [
+          "龙"
+        ],
+        "new_counters": [
+          "龙"
+        ],
+        "old_resists": [
+          "机械"
+        ],
+        "new_resists": [
+          "机械"
+        ]
+      },
+      {
+        "element": "恶魔",
+        "old_counters": [
+          "幽灵",
+          "萌"
+        ],
+        "new_counters": [
+          "幽灵",
+          "萌"
+        ],
+        "old_resists": [
+          "恶魔",
+          "机械",
+          "武"
+        ],
+        "new_resists": [
+          "恶魔",
+          "机械"
+        ]
+      },
+      {
+        "element": "机械",
+        "old_counters": [
+          "冰",
+          "石"
+        ],
+        "new_counters": [
+          "冰",
+          "石"
+        ],
+        "old_resists": [
+          "机械",
+          "水",
+          "火",
+          "电"
+        ],
+        "new_resists": [
+          "机械",
+          "水",
+          "火",
+          "电"
+        ]
+      }
+    ]
+  },
+  "status": {
+    "client_status_count": 13,
+    "external_status_names": 12,
+    "evidence_records": 983
+  },
+  "weather": {
+    "client_rule_count": 26,
+    "external_weather_names": 11,
+    "evidence_records": 1048
+  },
+  "equipment": {
+    "equipment_records": 136,
+    "item_records": 7628,
+    "external_evidence_records": 0
+  }
+}

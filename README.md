@@ -43,7 +43,7 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
         schema.py      Battle State 契约与轻量校验器
       sources/          公开资料采集(V3.0): 站点登记 / 页面读取 / 来源注册 / 结构解析 / 采集器
       knowledge/        知识库(V3.0): 精灵 / 技能 / 属性克制 / 状态 / 天气 / 装备 / 证据 / 冲突解决
-      tests/           282 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49)
+      tests/           330 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -246,6 +246,35 @@ python knowledge_report.py
 
 ---
 
+## 16. V3.0.1 变更(采集可靠性与知识合并修复)
+
+| 项 | V3.0 第一阶段 | V3.0.1 |
+|---|---|---|
+| 测试 | 282 个 | **330 个**(330 通过 / 0 失败 / 0 跳过) |
+| HTTPS 证书校验 | 被关闭(`CERT_NONE`) | **恢复默认校验**, 不允许关闭 hostname 与证书链校验 |
+| 协议 | 未限制 | **只允许 HTTPS**, 禁止降级 |
+| 重定向 | 不校验目标 | **每一跳都重新校验域名**, 禁止跳到白名单外与 http |
+| 最终 URL | 不校验 | 抓取后校验 `resp.geturl()` |
+| 域名判定 | 字符串包含 | `urlparse().hostname` 精确匹配(拒绝后缀伪装) |
+| 离线重放 | 找不到快照, 静默空跑 | **从 `source_registry.jsonl` 恢复映射 + 校验快照 SHA256**, 缺失/不一致明确报错, 零网络请求 |
+| 分页来源 | 全部记成类别第一页 | **每条记录保留自己那一页的 URL / 标题 / 采集时间 / 原始哈希** |
+| 字符集登记 | 写死 utf-8 | 记录**实际用于解码**的字符集(utf-8 217 页 / gb18030 16 页) |
+| 属性克制边界 | 未覆盖也返回 normal | 攻击或防御属性未覆盖 -> **UNKNOWN**(神火/神草/神水) |
+| verified_overrides | 空壳常量 | **持久化结构 + 真正接入合并路径**, 多条 override 互冲时标 UNKNOWN |
+| 客户端重复记录 | 只取第一条 | **全部参与冲突比较** |
+| 外部多来源 | 只取第一条 | 同值合并证据, 异值标冲突, 无证据 UNKNOWN |
+
+新增: `tests/test_v301_reliability.py`(48 个离线用例)、
+`data/external/verified_overrides.jsonl`(人工核验覆盖, 当前为空) 与其结构说明、
+`docs/V3.0.1-采集可靠性与知识合并修复报告.md`。
+
+```
+# 离线重放(用已有快照, 不发起网络请求)
+python -m sources.collector --offline
+```
+
+---
+
 ## 12. 交付包索引 (packages/)
 
 | 包 | 对应版本 / 提交 | 字节 | SHA256 前 16 位 |
@@ -257,6 +286,7 @@ python knowledge_report.py
 | rocky-ai-deliverable-v2.1.3.zip | V2.1.3 / fa8dd8d | 3,050,660 | A7BA9BDFD838E746 |
 | rocky-ai-deliverable-v2.1.4.zip | V2.1.4 / daad4bb | 3,082,319 | 54B220724BF12579 |
 | rocky-ai-deliverable-v3.0.zip | V3.0 第一阶段 / v3.0-public-data | 17,911,890 | 3B6ED2C89B3F4159 |
+| rocky-ai-deliverable-v3.0.1.zip | V3.0.1 补丁 / v3.0-public-data | 18,042,835 | 0E4E934231A8DAAE |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 
