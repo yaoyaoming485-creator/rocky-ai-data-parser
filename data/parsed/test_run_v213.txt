@@ -1,0 +1,243 @@
+test_data_dictionary_built (tests.test_angel_parser.AngelParserTest.test_data_dictionary_built) ... ok
+test_discovers_all_named_tables (tests.test_angel_parser.AngelParserTest.test_discovers_all_named_tables) ... ok
+test_original_field_names_preserved (tests.test_angel_parser.AngelParserTest.test_original_field_names_preserved) ... ok
+test_root_has_no_single_element (tests.test_angel_parser.AngelParserTest.test_root_has_no_single_element) ... ok
+test_row_counts_per_element (tests.test_angel_parser.AngelParserTest.test_row_counts_per_element) ... ok
+test_samples_capped_at_five (tests.test_angel_parser.AngelParserTest.test_samples_capped_at_five) ... ok
+test_sensitive_attribute_is_masked (tests.test_angel_parser.AngelParserTest.test_sensitive_attribute_is_masked) ... ok
+test_source_file_not_modified (tests.test_angel_parser.AngelParserTest.test_source_file_not_modified) ... ok
+test_typed_models_built (tests.test_angel_parser.AngelParserTest.test_typed_models_built) ... ok
+test_unknown_attributes_kept_in_extra (tests.test_angel_parser.AngelParserTest.test_unknown_attributes_kept_in_extra) ... ok
+test_binary_separators_detected_and_stripped (tests.test_angel_parser.BinaryContainerTest.test_binary_separators_detected_and_stripped) ... ok
+test_invalid_control_chars_removed (tests.test_angel_parser.BinaryContainerTest.test_invalid_control_chars_removed) ... ok
+test_source_bytes_not_modified (tests.test_angel_parser.BinaryContainerTest.test_source_bytes_not_modified) ... ok
+test_explicitly_unusable_is_excluded (tests.test_availability.AvailabilityJudgeTest.test_explicitly_unusable_is_excluded) ... ok
+test_pp_positive_is_usable (tests.test_availability.AvailabilityJudgeTest.test_pp_positive_is_usable) ... ok
+test_pp_zero_is_unusable (tests.test_availability.AvailabilityJudgeTest.test_pp_zero_is_unusable) ... ok
+test_unknown_pp_is_unknown_not_false (tests.test_availability.AvailabilityJudgeTest.test_unknown_pp_is_unknown_not_false) ... ok
+test_usable_true_but_pp_unknown_stays_unknown (tests.test_availability.AvailabilityJudgeTest.test_usable_true_but_pp_unknown_stays_unknown) ... ok
+test_all_unusable_returns_no_top (tests.test_availability.RecommendationFilteringTest.test_all_unusable_returns_no_top) ... ok
+test_exclusion_reasons_traceable (tests.test_availability.RecommendationFilteringTest.test_exclusion_reasons_traceable) ... ok
+test_explicitly_unusable_excluded_with_reason (tests.test_availability.RecommendationFilteringTest.test_explicitly_unusable_excluded_with_reason) ... ok
+test_groups_are_disjoint (tests.test_availability.RecommendationFilteringTest.test_groups_are_disjoint) ... ok
+test_only_unknown_reports_pending_candidates (tests.test_availability.RecommendationFilteringTest.test_only_unknown_reports_pending_candidates) ... ok
+test_option_reports_required_fields (tests.test_availability.RecommendationFilteringTest.test_option_reports_required_fields) ... ok
+test_pp_zero_skill_excluded_from_confirmed (tests.test_availability.RecommendationFilteringTest.test_pp_zero_skill_excluded_from_confirmed) ... ok
+test_unknown_availability_not_treated_as_usable (tests.test_availability.RecommendationFilteringTest.test_unknown_availability_not_treated_as_usable) ... ok
+test_empty_state_is_all_unknown (tests.test_battle_state.BattleStateTest.test_empty_state_is_all_unknown) ... ok
+test_known_ratio_grows_with_observations (tests.test_battle_state.BattleStateTest.test_known_ratio_grows_with_observations) ... ok
+test_spirit_dict_keeps_raw_stat_names (tests.test_battle_state.BattleStateTest.test_spirit_dict_keeps_raw_stat_names) ... ok
+test_observed_field (tests.test_battle_state.FieldTest.test_observed_field) ... ok
+test_to_dict_shape (tests.test_battle_state.FieldTest.test_to_dict_shape) ... ok
+test_unknown_field (tests.test_battle_state.FieldTest.test_unknown_field) ... ok
+test_build_index_helper (tests.test_catalog_duplicates.DuplicateIndexTest.test_build_index_helper) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_diff_fields (tests.test_catalog_duplicates.DuplicateIndexTest.test_diff_fields) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_differing_duplicates_not_merged (tests.test_catalog_duplicates.DuplicateIndexTest.test_differing_duplicates_not_merged) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_distinct_id_count (tests.test_catalog_duplicates.DuplicateIndexTest.test_distinct_id_count) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_duplicate_id_returns_all_records (tests.test_catalog_duplicates.DuplicateIndexTest.test_duplicate_id_returns_all_records) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_duplicate_report_shape (tests.test_catalog_duplicates.DuplicateIndexTest.test_duplicate_report_shape) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_duplicate_warning_is_logged (tests.test_catalog_duplicates.DuplicateIndexTest.test_duplicate_warning_is_logged)
+建索引时必须在日志里说明重复数量与 ID。 ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_explicit_first_view (tests.test_catalog_duplicates.DuplicateIndexTest.test_explicit_first_view) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_identical_duplicates_detected (tests.test_catalog_duplicates.DuplicateIndexTest.test_identical_duplicates_detected) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_legacy_single_interface_raises_on_ambiguity (tests.test_catalog_duplicates.DuplicateIndexTest.test_legacy_single_interface_raises_on_ambiguity) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_legacy_single_interface_works_for_unique (tests.test_catalog_duplicates.DuplicateIndexTest.test_legacy_single_interface_works_for_unique) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_missing_id_returns_empty (tests.test_catalog_duplicates.DuplicateIndexTest.test_missing_id_returns_empty) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_records_preserved_in_source_order (tests.test_catalog_duplicates.DuplicateIndexTest.test_records_preserved_in_source_order) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_total_records_not_reduced (tests.test_catalog_duplicates.DuplicateIndexTest.test_total_records_not_reduced) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+test_unique_id_lookup (tests.test_catalog_duplicates.DuplicateIndexTest.test_unique_id_lookup) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=2, 3); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+ok
+精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+test_all_records_accessible (tests.test_catalog_duplicates.RealDuplicateDataTest.test_all_records_accessible) ... ok
+test_ambiguity_raised_on_real_duplicates (tests.test_catalog_duplicates.RealDuplicateDataTest.test_ambiguity_raised_on_real_duplicates) ... ok
+test_diagnostic_report_matches_reality (tests.test_catalog_duplicates.RealDuplicateDataTest.test_diagnostic_report_matches_reality) ... ok
+test_distinct_id_count (tests.test_catalog_duplicates.RealDuplicateDataTest.test_distinct_id_count) ... ok
+test_known_duplicate_ids (tests.test_catalog_duplicates.RealDuplicateDataTest.test_known_duplicate_ids) ... ok
+test_single_record_ids (tests.test_catalog_duplicates.RealDuplicateDataTest.test_single_record_ids) ... ok
+test_skill_duplicates_also_detected (tests.test_catalog_duplicates.RealDuplicateDataTest.test_skill_duplicates_also_detected) ... ok
+test_total_records_kept (tests.test_catalog_duplicates.RealDuplicateDataTest.test_total_records_kept) ... ok
+test_clauses_are_mechanical_split (tests.test_combat_parser.CombatParserTest.test_clauses_are_mechanical_split) ... ok
+test_no_invented_conditions_or_effects (tests.test_combat_parser.CombatParserTest.test_no_invented_conditions_or_effects) ... ok
+test_root_and_collection (tests.test_combat_parser.CombatParserTest.test_root_and_collection) ... ok
+test_rule_count_and_ids (tests.test_combat_parser.CombatParserTest.test_rule_count_and_ids) ... ok
+test_rule_fields_reported (tests.test_combat_parser.CombatParserTest.test_rule_fields_reported) ... ok
+test_tooltip_kept_verbatim (tests.test_combat_parser.CombatParserTest.test_tooltip_kept_verbatim) ... ok
+test_account_identifier_masked (tests.test_config_parser.ConfigParserTest.test_account_identifier_masked) ... ok
+test_free_text_personal_data_masked (tests.test_config_parser.ConfigParserTest.test_free_text_personal_data_masked) ... ok
+test_game_ids_not_masked (tests.test_config_parser.ConfigParserTest.test_game_ids_not_masked) ... ok
+test_key_paths_and_types (tests.test_config_parser.ConfigParserTest.test_key_paths_and_types) ... ok
+test_rules_section_reported (tests.test_config_parser.ConfigParserTest.test_rules_section_reported) ... ok
+test_sensitive_key_detection (tests.test_config_parser.ConfigParserTest.test_sensitive_key_detection) ... ok
+test_source_file_not_modified (tests.test_config_parser.ConfigParserTest.test_source_file_not_modified) ... ok
+test_type_name_bool_before_int (tests.test_config_parser.ConfigParserTest.test_type_name_bool_before_int) ... ok
+test_version_extracted (tests.test_config_parser.ConfigParserTest.test_version_extracted) ... ok
+test_cache_files_indexed (tests.test_datasource.DataSourceTest.test_cache_files_indexed) ... ok
+test_discover_lists_all_data_files (tests.test_datasource.DataSourceTest.test_discover_lists_all_data_files) ... ok
+test_drift_detects_change (tests.test_datasource.DataSourceTest.test_drift_detects_change) ... ok
+test_drift_detects_removed_file (tests.test_datasource.DataSourceTest.test_drift_detects_removed_file) ... ok
+test_drift_without_snapshot (tests.test_datasource.DataSourceTest.test_drift_without_snapshot) ... ok
+test_snapshot_copies_and_verifies (tests.test_datasource.DataSourceTest.test_snapshot_copies_and_verifies) ... ok
+test_snapshot_never_writes_to_source (tests.test_datasource.DataSourceTest.test_snapshot_never_writes_to_source) ... ok
+test_transient_log_lifecycle (tests.test_datasource.DataSourceTest.test_transient_log_lifecycle)
+日志退出即删: 存在时可被快照, 不存在时也不报错。 ... ok
+test_catalog_loads_without_client_or_network (tests.test_demo.DemoTest.test_catalog_loads_without_client_or_network) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+ok
+test_demo_builds_brief_with_required_sections (tests.test_demo.DemoTest.test_demo_builds_brief_with_required_sections) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+ok
+test_demo_does_not_modify_source_files (tests.test_demo.DemoTest.test_demo_does_not_modify_source_files) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+ok
+test_demo_json_is_serialisable (tests.test_demo.DemoTest.test_demo_json_is_serialisable) ... 精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+ok
+test_fallback_catalog_available (tests.test_demo.DemoTest.test_fallback_catalog_available) ... ok
+test_observation_has_both_sides_skills_pp_status_weather (tests.test_demo.DemoTest.test_observation_has_both_sides_skills_pp_status_weather) ... ok
+test_synthetic_observation_is_labelled (tests.test_demo.DemoTest.test_synthetic_observation_is_labelled) ... ok
+test_flatten_keeps_original_names (tests.test_indexer.FlattenTest.test_flatten_keeps_original_names) ... ok
+test_flatten_list_uses_index (tests.test_indexer.FlattenTest.test_flatten_list_uses_index) ... ok
+test_flatten_nested (tests.test_indexer.FlattenTest.test_flatten_nested) ... ok
+test_build_and_count (tests.test_indexer.LocalIndexTest.test_build_and_count) ... ok
+test_find_by_field (tests.test_indexer.LocalIndexTest.test_find_by_field) ... ok
+test_paths_of_keeps_original_names (tests.test_indexer.LocalIndexTest.test_paths_of_keeps_original_names) ... ok
+test_table_names (tests.test_indexer.LocalIndexTest.test_table_names) ... ok
+test_missing_required_key_detected (tests.test_indexer.SchemaTest.test_missing_required_key_detected) ... ok
+test_valid_state_passes (tests.test_indexer.SchemaTest.test_valid_state_passes) ... ok
+test_wrong_type_detected (tests.test_indexer.SchemaTest.test_wrong_type_detected) ... ok
+test_all_source_files_declared (tests.test_integrity.IntegrityTest.test_all_source_files_declared) ... ok
+test_copy_does_not_modify_source (tests.test_integrity.IntegrityTest.test_copy_does_not_modify_source) ... ok
+test_copy_verifies_hash (tests.test_integrity.IntegrityTest.test_copy_verifies_hash) ... ok
+test_missing_file_is_reported_not_fatal (tests.test_integrity.IntegrityTest.test_missing_file_is_reported_not_fatal) ... ok
+test_report_reads_data_version (tests.test_integrity.IntegrityTest.test_report_reads_data_version) ... ok
+test_end_to_end_outputs (tests.test_integrity.PipelineTest.test_end_to_end_outputs) ... ok
+test_source_untouched_after_pipeline (tests.test_integrity.PipelineTest.test_source_untouched_after_pipeline) ... ok
+test_blank_line_ignored (tests.test_log_parser.LogParserTest.test_blank_line_ignored) ... ok
+test_discover_paths_on_empty_dir (tests.test_log_parser.LogParserTest.test_discover_paths_on_empty_dir) ... ok
+test_frame_hex_kept_verbatim (tests.test_log_parser.LogParserTest.test_frame_hex_kept_verbatim) ... ok
+test_missing_log_reported_not_fatal (tests.test_log_parser.LogParserTest.test_missing_log_reported_not_fatal) ... ok
+test_non_log_line (tests.test_log_parser.LogParserTest.test_non_log_line) ... ok
+test_parse_info_line (tests.test_log_parser.LogParserTest.test_parse_info_line) ... ok
+test_parse_log_report (tests.test_log_parser.LogParserTest.test_parse_log_report) ... ok
+test_parse_warning_with_frame (tests.test_log_parser.LogParserTest.test_parse_warning_with_frame) ... ok
+test_child_attributes_kept_in_export (tests.test_lossless.LosslessSyntheticTest.test_child_attributes_kept_in_export) ... ok
+test_deep_nesting_kept_in_export (tests.test_lossless.LosslessSyntheticTest.test_deep_nesting_kept_in_export) ... ok
+test_duplicate_children_kept_in_export (tests.test_lossless.LosslessSyntheticTest.test_duplicate_children_kept_in_export) ... ok
+test_empty_node_kept_in_export (tests.test_lossless.LosslessSyntheticTest.test_empty_node_kept_in_export) ... ok
+test_every_source_value_present_and_equal (tests.test_lossless.LosslessSyntheticTest.test_every_source_value_present_and_equal)
+逐值校验(合成样本): 用独立实现与导出结果做整体精确比对。 ... ok
+test_jsonl_roundtrip_matches_parser (tests.test_lossless.LosslessSyntheticTest.test_jsonl_roundtrip_matches_parser) ... ok
+test_mixed_content_kept_in_export (tests.test_lossless.LosslessSyntheticTest.test_mixed_content_kept_in_export) ... ok
+test_no_field_dropped (tests.test_lossless.LosslessSyntheticTest.test_no_field_dropped) ... ok
+test_source_files_not_modified (tests.test_lossless.LosslessSyntheticTest.test_source_files_not_modified) ... ok
+test_every_source_value_present_and_equal_in_real_data (tests.test_lossless.RealDataLosslessTest.test_every_source_value_present_and_equal_in_real_data)
+真实数据上的逐值校验(全部 38273 行, 独立实现 vs 导出结果)。 ... ok
+test_focus_tables_keep_deep_structure (tests.test_lossless.RealDataLosslessTest.test_focus_tables_keep_deep_structure) ... ok
+test_no_field_dropped_in_any_table (tests.test_lossless.RealDataLosslessTest.test_no_field_dropped_in_any_table) ... ok
+test_table_and_row_counts_unchanged (tests.test_lossless.RealDataLosslessTest.test_table_and_row_counts_unchanged) ... ok
+test_brief_has_all_sections (tests.test_recommender.AnalystTest.test_brief_has_all_sections) ... ok
+test_global_caveats_present (tests.test_recommender.AnalystTest.test_global_caveats_present) ... ok
+test_unknowns_are_listed (tests.test_recommender.AnalystTest.test_unknowns_are_listed) ... ok
+test_element_and_status_lookups (tests.test_recommender.CatalogTest.test_element_and_status_lookups) ... ok
+test_generic_rows_are_indexed (tests.test_recommender.CatalogTest.test_generic_rows_are_indexed)
+通用行形态必须正确索引(装备 2 条 / 装备属性 2 条 / 道具 2 条)。 ... ok
+test_stats (tests.test_recommender.CatalogTest.test_stats) ... ok
+test_weather_lookup (tests.test_recommender.CatalogTest.test_weather_lookup) ... ok
+test_element_is_unknown_with_reason (tests.test_recommender.RecognizerTest.test_element_is_unknown_with_reason) ... ok
+test_raw_stats_keep_source_names (tests.test_recommender.RecognizerTest.test_raw_stats_keep_source_names) ... ok
+test_skill_status_effect_resolved_from_source_table (tests.test_recommender.RecognizerTest.test_skill_status_effect_resolved_from_source_table) ... ok
+test_static_and_observed_fields_are_distinguished (tests.test_recommender.RecognizerTest.test_static_and_observed_fields_are_distinguished) ... ok
+test_weather_rule_loaded_verbatim (tests.test_recommender.RecognizerTest.test_weather_rule_loaded_verbatim) ... ok
+test_caveats_state_element_gap (tests.test_recommender.RecommenderTest.test_caveats_state_element_gap) ... ok
+test_confidence_capped (tests.test_recommender.RecommenderTest.test_confidence_capped) ... ok
+test_no_damage_claim_in_reasons (tests.test_recommender.RecommenderTest.test_no_damage_claim_in_reasons) ... ok
+test_options_ordered_by_score (tests.test_recommender.RecommenderTest.test_options_ordered_by_score) ... ok
+test_reasons_carry_evidence (tests.test_recommender.RecommenderTest.test_reasons_carry_evidence) ... ok
+test_weather_verbatim_in_reasons (tests.test_recommender.RecommenderTest.test_weather_verbatim_in_reasons) ... ok
+精灵索引存在重复 ID: 2 个 ID 共多出 2 条记录 (ids=1712, 11627); 已保留全部原始记录, 单值接口 get_spirit() 对这些 ID 会抛歧义异常
+技能索引存在重复 ID: 6 个 (ids=188, 1317, 1335, 1356, 1358, 1579)
+test_all_duplicate_records_accessible (tests.test_skill_duplicates.RealSkillDataTest.test_all_duplicate_records_accessible) ... ok
+test_distinct_skill_ids (tests.test_skill_duplicates.RealSkillDataTest.test_distinct_skill_ids) ... ok
+test_duplicate_skill_ids (tests.test_skill_duplicates.RealSkillDataTest.test_duplicate_skill_ids) ... ok
+test_real_conflicting_power_is_unknown (tests.test_skill_duplicates.RealSkillDataTest.test_real_conflicting_power_is_unknown)
+真实数据: 188 的 power 为 25 与 60, 冲突字段必须标 UNKNOWN。 ... ok
+test_real_identical_duplicate_is_equivalent (tests.test_skill_duplicates.RealSkillDataTest.test_real_identical_duplicate_is_equivalent)
+真实数据: 1356 两条完全相同, 视为等价记录。 ... ok
+test_real_skill_single_lookup_raises (tests.test_skill_duplicates.RealSkillDataTest.test_real_skill_single_lookup_raises) ... ok
+test_total_skill_records_unchanged (tests.test_skill_duplicates.RealSkillDataTest.test_total_skill_records_unchanged) ... ok
+test_duplicate_skill_returns_all_records (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_duplicate_skill_returns_all_records) ... ok
+test_duplicate_skill_single_lookup_raises (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_duplicate_skill_single_lookup_raises) ... ok
+test_legacy_view_does_not_silently_pick (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_legacy_view_does_not_silently_pick)
+catalog.skills[id] 与 .get() 都必须抛歧义异常。 ... ok
+test_legacy_view_keeps_unique_ids (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_legacy_view_keeps_unique_ids) ... ok
+test_missing_skill (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_missing_skill) ... ok
+test_skill_ambiguity_lookup (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_skill_ambiguity_lookup) ... ok
+test_unique_skill_lookup (tests.test_skill_duplicates.SkillDuplicateQueryTest.test_unique_skill_lookup) ... ok
+test_conflicting_field_marked_unknown (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_conflicting_field_marked_unknown) ... ok
+test_consistent_fields_still_observed (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_consistent_fields_still_observed) ... ok
+test_description_conflict_marked_unknown (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_description_conflict_marked_unknown) ... ok
+test_equivalent_records_keep_provenance (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_equivalent_records_keep_provenance) ... ok
+test_identical_duplicates_treated_as_equivalent (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_identical_duplicates_treated_as_equivalent) ... ok
+test_observed_pp_is_preserved (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_observed_pp_is_preserved) ... ok
+test_observed_skill_id_preserved (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_observed_skill_id_preserved) ... ok
+test_unique_skill_unaffected (tests.test_skill_duplicates.SkillDuplicateRecognizerTest.test_unique_skill_unaffected) ... ok
+test_models_accept_transform (tests.test_typed_redaction.TypedModelRedactionTest.test_models_accept_transform)
+所有类型化模型都应接受 transform 参数(V2.1.1 新契约)。 ... ok
+test_models_still_work_without_transform (tests.test_typed_redaction.TypedModelRedactionTest.test_models_still_work_without_transform) ... ok
+test_non_sensitive_keys_not_flagged (tests.test_typed_redaction.TypedModelRedactionTest.test_non_sensitive_keys_not_flagged) ... ok
+test_normal_values_untouched (tests.test_typed_redaction.TypedModelRedactionTest.test_normal_values_untouched) ... ok
+test_numeric_ids_not_over_masked (tests.test_typed_redaction.TypedModelRedactionTest.test_numeric_ids_not_over_masked) ... ok
+test_sensitive_key_detection_covers_multiword_keys (tests.test_typed_redaction.TypedModelRedactionTest.test_sensitive_key_detection_covers_multiword_keys)
+V2.1.1 修复: 多词敏感词必须整词命中(拆词后会漏)。 ... ok
+test_sensitive_key_detection_covers_token_family (tests.test_typed_redaction.TypedModelRedactionTest.test_sensitive_key_detection_covers_token_family) ... ok
+test_typed_attribute_is_redacted (tests.test_typed_redaction.TypedModelRedactionTest.test_typed_attribute_is_redacted) ... ok
+test_typed_child_element_is_redacted (tests.test_typed_redaction.TypedModelRedactionTest.test_typed_child_element_is_redacted) ... ok
+test_auto_mode_does_not_duplicate_when_late_failure (tests.test_xmlio.SegmentedReadTest.test_auto_mode_does_not_duplicate_when_late_failure) ... ok
+test_auto_mode_falls_back_before_yielding (tests.test_xmlio.SegmentedReadTest.test_auto_mode_falls_back_before_yielding) ... ok
+test_broken_segment_raises_in_segmented_mode (tests.test_xmlio.SegmentedReadTest.test_broken_segment_raises_in_segmented_mode) ... ok
+test_chunk_size_independence (tests.test_xmlio.SegmentedReadTest.test_chunk_size_independence) ... ok
+test_load_xml_text_strips_headers (tests.test_xmlio.SegmentedReadTest.test_load_xml_text_strips_headers) ... ok
+test_meta_reports_segment_stats (tests.test_xmlio.SegmentedReadTest.test_meta_reports_segment_stats) ... ok
+test_segmented_matches_whole (tests.test_xmlio.SegmentedReadTest.test_segmented_matches_whole) ... ok
+test_segments_split_by_header (tests.test_xmlio.SegmentedReadTest.test_segments_split_by_header) ... ok
+test_single_document_without_header (tests.test_xmlio.SegmentedReadTest.test_single_document_without_header) ... ok
+test_cdata_preserved (tests.test_xmlvalue.ElementToValueTest.test_cdata_preserved) ... ok
+test_child_attributes_preserved (tests.test_xmlvalue.ElementToValueTest.test_child_attributes_preserved) ... ok
+test_duplicate_children_become_list (tests.test_xmlvalue.ElementToValueTest.test_duplicate_children_become_list) ... ok
+test_duplicate_children_with_attributes (tests.test_xmlvalue.ElementToValueTest.test_duplicate_children_with_attributes) ... ok
+test_element_with_attributes_and_text (tests.test_xmlvalue.ElementToValueTest.test_element_with_attributes_and_text) ... ok
+test_element_with_attributes_only (tests.test_xmlvalue.ElementToValueTest.test_element_with_attributes_only) ... ok
+test_empty_node (tests.test_xmlvalue.ElementToValueTest.test_empty_node) ... ok
+test_four_level_nesting_with_attributes (tests.test_xmlvalue.ElementToValueTest.test_four_level_nesting_with_attributes) ... ok
+test_mixed_text_and_children (tests.test_xmlvalue.ElementToValueTest.test_mixed_text_and_children) ... ok
+test_mixed_text_keeps_order (tests.test_xmlvalue.ElementToValueTest.test_mixed_text_keeps_order) ... ok
+test_plain_text_stays_string (tests.test_xmlvalue.ElementToValueTest.test_plain_text_stays_string) ... ok
+test_three_level_nesting_preserved (tests.test_xmlvalue.ElementToValueTest.test_three_level_nesting_preserved) ... ok
+test_transform_applied_to_attributes_and_text (tests.test_xmlvalue.ElementToValueTest.test_transform_applied_to_attributes_and_text) ... ok
+test_whitespace_only_text_normalised (tests.test_xmlvalue.ElementToValueTest.test_whitespace_only_text_normalised) ... ok
+test_attribute_and_child_name_collision_keeps_both (tests.test_xmlvalue.RowValuesTest.test_attribute_and_child_name_collision_keeps_both) ... ok
+test_attributes_flattened_on_top (tests.test_xmlvalue.RowValuesTest.test_attributes_flattened_on_top) ... ok
+test_child_values_excludes_attributes (tests.test_xmlvalue.RowValuesTest.test_child_values_excludes_attributes) ... ok
+test_duplicate_children_kept_as_list (tests.test_xmlvalue.RowValuesTest.test_duplicate_children_kept_as_list) ... ok
+test_simple_record_format_unchanged (tests.test_xmlvalue.RowValuesTest.test_simple_record_format_unchanged)
+V2.0 的简单格式: 叶子子元素 -> 文本字符串。 ... ok
+
+----------------------------------------------------------------------
+Ran 200 tests in 15.080s
+
+OK
