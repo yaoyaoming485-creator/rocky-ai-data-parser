@@ -1,0 +1,847 @@
+{
+  "report_version": "V3.2",
+  "generated_at": "2027-01-02 22:21:45",
+  "safety": {
+    "read_only": true,
+    "process_memory_read": false,
+    "injection": false,
+    "hooking": false,
+    "screenshot_or_ocr_used": false,
+    "mingxi_files_modified": false
+  },
+  "paths": {
+    "appdata_dir": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient",
+    "appdata_dir_exists": true,
+    "temp_dir": "C:\\Users\\yaoming\\AppData\\Local\\Temp\\MingXi",
+    "temp_dir_exists": true,
+    "config_path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\MxMicroClient.config",
+    "config_exists": true
+  },
+  "watch_targets": [
+    "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient",
+    "C:\\Users\\yaoming\\AppData\\Local\\Temp\\MingXi"
+  ],
+  "config": {
+    "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\MxMicroClient.config",
+    "exists": true,
+    "read_only": true,
+    "targets": {
+      "isCombatRecordEnabled": {
+        "present": true,
+        "value": false
+      },
+      "combatRecordFlags": {
+        "present": true,
+        "value": 10617352,
+        "flags": {
+          "value": 10617352,
+          "is_int": true,
+          "hex": "0xa20208",
+          "bits_set": [
+            3,
+            9,
+            17,
+            21,
+            23
+          ],
+          "bit_count": 5,
+          "note": "位含义未在公开资料中给出, 不做语义猜测"
+        }
+      },
+      "isWatcherEnabled": {
+        "present": true,
+        "value": true
+      },
+      "watcherModeFlags": {
+        "present": true,
+        "value": 3,
+        "flags": {
+          "value": 3,
+          "is_int": true,
+          "hex": "0x3",
+          "bits_set": [
+            0,
+            1
+          ],
+          "bit_count": 2,
+          "note": "位含义未在公开资料中给出, 不做语义猜测"
+        }
+      },
+      "isReplayOnly": {
+        "present": true,
+        "value": false
+      }
+    },
+    "related": {
+      "isCombatMode": true,
+      "combatModeData": 1,
+      "isAutoRecovery": true,
+      "isDelayDetectEnabled": true,
+      "isPreparednessEnabled": true,
+      "isResistEnabled": true,
+      "isSpiritModified": false,
+      "isTalentBlocked": false,
+      "isImprovementEnabled": true,
+      "isMachineLearning": true,
+      "isQuickTooltip": true,
+      "isRaterEnabled": false,
+      "isDetectEnabled": false,
+      "isFreezeBlocked": false,
+      "isClickProtected": false,
+      "isDeduplication": false,
+      "conciseState": 0
+    },
+    "all_keys": [
+      "AttributeEquation",
+      "ElementalEater",
+      "FlowerPicker",
+      "GangQiRecorder",
+      "backgroundSceneCode",
+      "combatModeData",
+      "combatRecordFlags",
+      "conciseState",
+      "defaultQuality",
+      "frameRateMode",
+      "idealWorkingSize",
+      "isAutoContinuation",
+      "isAutoManagement",
+      "isAutoRecovery",
+      "isChangeBlocked",
+      "isClickProtected",
+      "isCombatMode",
+      "isCombatRecordEnabled",
+      "isCriticalHitSlient",
+      "isDarkCompatible",
+      "isDeduplication",
+      "isDelayDetectEnabled",
+      "isDetectEnabled",
+      "isDetectFloating",
+      "isDoppelgangerEnabeld",
+      "isDoubleEstimation",
+      "isEmergencyEnabled",
+      "isExperienceBlocked",
+      "isExtensionShown",
+      "isExtensionSplit",
+      "isFreezeBlocked",
+      "isFriendBlocked",
+      "isHideEnabled",
+      "isImprovementEnabled",
+      "isLadderAwardBlocked",
+      "isMachineLearning",
+      "isMarkEnabled",
+      "isMaxShown",
+      "isMediaMuted",
+      "isPreciseControl",
+      "isPreparednessEnabled",
+      "isQueryRankEnabled",
+      "isQuickTooltip",
+      "isRaterDialogEnabled",
+      "isRaterEnabled",
+      "isRemindEnabled",
+      "isReplayOnly",
+      "isResistEnabled",
+      "isRoleBlocked",
+      "isSpiritModified",
+      "isSymbolEnabled",
+      "isTalentBlocked",
+      "isThreadPrior",
+      "isToolBarShown",
+      "isTrayIconEnabled",
+      "isVipImitationEnabled",
+      "isVirtualMovement",
+      "isVividMode",
+      "isWatcherEnabled",
+      "isWebBrowserSilent",
+      "isWeltEnabled",
+      "isZoomCompatible",
+      "optimizationCycle",
+      "permanentWidgetFlags",
+      "scale",
+      "skinModifiedFlags",
+      "speedFactor",
+      "spiritHighlightFlags",
+      "spiritModifiedFlags",
+      "watcherModeFlags"
+    ],
+    "version": "4.6.7",
+    "extra": {
+      "rules": {
+        "description": "",
+        "skinRules": 0,
+        "spiritRules": 0
+      },
+      "rejectVipUins_count": 0
+    }
+  },
+  "file_inventory": {
+    "total_files": 9,
+    "by_category": {
+      "config": 1,
+      "image": 5,
+      "xml_config": 3
+    },
+    "battle_related_files": [],
+    "files": [
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\MxMicroClient.config",
+        "size": 1798,
+        "mtime": 1798796200.7009926,
+        "category": "config",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:36:40"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\cache\\buff\\00018",
+        "size": 2141,
+        "mtime": 1798794403.2852437,
+        "category": "image",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:06:43"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\cache\\spirit\\010-",
+        "size": 9430,
+        "mtime": 1798794397.499842,
+        "category": "image",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:06:37"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\cache\\spirit\\132620-",
+        "size": 10885,
+        "mtime": 1798794397.5443735,
+        "category": "image",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:06:37"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\cache\\spirit\\3262-",
+        "size": 10643,
+        "mtime": 1798794395.0655434,
+        "category": "image",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:06:35"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\cache\\talent\\100_big",
+        "size": 10038,
+        "mtime": 1798794397.492365,
+        "category": "image",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 17:06:37"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\AngelConfig.xml",
+        "size": 10538203,
+        "mtime": 1798793693.6823337,
+        "category": "xml_config",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 16:54:53"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\CombatConfig.xml",
+        "size": 3452,
+        "mtime": 1798793693.4428248,
+        "category": "xml_config",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 16:54:53"
+      },
+      {
+        "path": "C:\\Users\\yaoming\\AppData\\Roaming\\Tencent\\MingXi\\MxMicroClient\\config\\LadderMatchConfig.xml",
+        "size": 121469,
+        "mtime": 1798793693.507447,
+        "category": "xml_config",
+        "battle_related": false,
+        "mtime_iso": "2027-01-01 16:54:53"
+      }
+    ]
+  },
+  "file_watch": {
+    "duration_seconds": 20.0,
+    "rounds": 20,
+    "events": [],
+    "summary": {
+      "added": 0,
+      "modified": 0,
+      "removed": 0,
+      "battle_related_changes": []
+    },
+    "final_file_count": 9
+  },
+  "uia": {
+    "engine": "Windows UI Automation (UIAutomationClient)",
+    "available": false,
+    "reason": "未找到匹配 ['明曦', '洛克', 'MingXi', 'MxMicro', '微端', 'Roco Kingdom', 'Roco kingdom'] 的窗口(明曦客户端未运行, 或本机未安装)",
+    "keywords": [
+      "明曦",
+      "洛克",
+      "MingXi",
+      "MxMicro",
+      "微端",
+      "Roco Kingdom",
+      "Roco kingdom"
+    ],
+    "windows_found": [],
+    "elements": [],
+    "element_count": 0,
+    "signals": {}
+  },
+  "uia_selftest": {
+    "ok": true,
+    "error": "",
+    "elements": [
+      {
+        "name": "明曦自检窗口",
+        "automation_id": "",
+        "control_type": "ControlType.Window",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.Window.8.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "78,78,460,300",
+        "enabled": true,
+        "depth": 0
+      },
+      {
+        "name": "明曦自检窗口",
+        "automation_id": "",
+        "control_type": "ControlType.Window",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.Window.8.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "78,78,460,300",
+        "enabled": true
+      },
+      {
+        "name": "精灵名称",
+        "automation_id": "2100124",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,133,54,19",
+        "enabled": true
+      },
+      {
+        "name": "喵喵",
+        "automation_id": "1182760",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,129,160,21",
+        "enabled": true
+      },
+      {
+        "name": "等级",
+        "automation_id": "1509214",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,167,29,19",
+        "enabled": true
+      },
+      {
+        "name": "30",
+        "automation_id": "1377024",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,163,160,21",
+        "enabled": true
+      },
+      {
+        "name": "当前HP",
+        "automation_id": "1836942",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,201,42,19",
+        "enabled": true
+      },
+      {
+        "name": "90/120",
+        "automation_id": "2557750",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,197,160,21",
+        "enabled": true
+      },
+      {
+        "name": "技能PP",
+        "automation_id": "721668",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,235,42,19",
+        "enabled": true
+      },
+      {
+        "name": "3/10",
+        "automation_id": "1049516",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,231,160,21",
+        "enabled": true
+      },
+      {
+        "name": "天气",
+        "automation_id": "4982574",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,269,29,19",
+        "enabled": true
+      },
+      {
+        "name": "暴晒天气",
+        "automation_id": "8849262",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,265,160,21",
+        "enabled": true
+      },
+      {
+        "name": "回合",
+        "automation_id": "722790",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,303,29,19",
+        "enabled": true
+      },
+      {
+        "name": "3",
+        "automation_id": "4262900",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,299,160,21",
+        "enabled": true
+      },
+      {
+        "name": "异常状态",
+        "automation_id": "919408",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "106,337,54,19",
+        "enabled": true
+      },
+      {
+        "name": "中毒",
+        "automation_id": "918558",
+        "control_type": "ControlType.Pane",
+        "value": "",
+        "text": "",
+        "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+        "process_id": 31492,
+        "offscreen": false,
+        "rect": "206,333,160,21",
+        "enabled": true
+      }
+    ],
+    "signals": {
+      "battle": [
+        {
+          "name": "回合",
+          "automation_id": "722790",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,303,29,19",
+          "enabled": true
+        }
+      ],
+      "spirit": [
+        {
+          "name": "精灵名称",
+          "automation_id": "2100124",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,133,54,19",
+          "enabled": true
+        }
+      ],
+      "skill": [
+        {
+          "name": "技能PP",
+          "automation_id": "721668",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,235,42,19",
+          "enabled": true
+        }
+      ],
+      "hp": [
+        {
+          "name": "当前HP",
+          "automation_id": "1836942",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,201,42,19",
+          "enabled": true
+        }
+      ],
+      "pp": [
+        {
+          "name": "明曦自检窗口",
+          "automation_id": "",
+          "control_type": "ControlType.Window",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.Window.8.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "78,78,460,300",
+          "enabled": true,
+          "depth": 0
+        },
+        {
+          "name": "明曦自检窗口",
+          "automation_id": "",
+          "control_type": "ControlType.Window",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.Window.8.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "78,78,460,300",
+          "enabled": true
+        },
+        {
+          "name": "精灵名称",
+          "automation_id": "2100124",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,133,54,19",
+          "enabled": true
+        },
+        {
+          "name": "喵喵",
+          "automation_id": "1182760",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,129,160,21",
+          "enabled": true
+        },
+        {
+          "name": "等级",
+          "automation_id": "1509214",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,167,29,19",
+          "enabled": true
+        },
+        {
+          "name": "30",
+          "automation_id": "1377024",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,163,160,21",
+          "enabled": true
+        },
+        {
+          "name": "当前HP",
+          "automation_id": "1836942",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,201,42,19",
+          "enabled": true
+        },
+        {
+          "name": "90/120",
+          "automation_id": "2557750",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,197,160,21",
+          "enabled": true
+        },
+        {
+          "name": "技能PP",
+          "automation_id": "721668",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,235,42,19",
+          "enabled": true
+        },
+        {
+          "name": "3/10",
+          "automation_id": "1049516",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,231,160,21",
+          "enabled": true
+        },
+        {
+          "name": "天气",
+          "automation_id": "4982574",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,269,29,19",
+          "enabled": true
+        },
+        {
+          "name": "暴晒天气",
+          "automation_id": "8849262",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,265,160,21",
+          "enabled": true
+        },
+        {
+          "name": "回合",
+          "automation_id": "722790",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,303,29,19",
+          "enabled": true
+        },
+        {
+          "name": "3",
+          "automation_id": "4262900",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,299,160,21",
+          "enabled": true
+        },
+        {
+          "name": "异常状态",
+          "automation_id": "919408",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,337,54,19",
+          "enabled": true
+        },
+        {
+          "name": "中毒",
+          "automation_id": "918558",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,333,160,21",
+          "enabled": true
+        }
+      ],
+      "weather": [
+        {
+          "name": "天气",
+          "automation_id": "4982574",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,269,29,19",
+          "enabled": true
+        },
+        {
+          "name": "暴晒天气",
+          "automation_id": "8849262",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,265,160,21",
+          "enabled": true
+        }
+      ],
+      "status": [
+        {
+          "name": "异常状态",
+          "automation_id": "919408",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,337,54,19",
+          "enabled": true
+        },
+        {
+          "name": "中毒",
+          "automation_id": "918558",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.EDIT.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "206,333,160,21",
+          "enabled": true
+        }
+      ],
+      "level": [
+        {
+          "name": "等级",
+          "automation_id": "1509214",
+          "control_type": "ControlType.Pane",
+          "value": "",
+          "text": "",
+          "class_name": "WindowsForms10.STATIC.app.0.3a9a13_r8_ad1",
+          "process_id": 31492,
+          "offscreen": false,
+          "rect": "106,167,29,19",
+          "enabled": true
+        }
+      ],
+      "buff": []
+    },
+    "element_count": 16
+  },
+  "conclusions": {
+    "q1_uia": {
+      "question": "明曦是否暴露可读取的实时战斗 UI 数据?",
+      "answer": false,
+      "detail": "未找到匹配 ['明曦', '洛克', 'MingXi', 'MxMicro', '微端', 'Roco Kingdom', 'Roco kingdom'] 的窗口(明曦客户端未运行, 或本机未安装)",
+      "uia_pipeline_verified": true,
+      "uia_pipeline_note": "已用自建窗口实测 UIA 读取管道可用"
+    },
+    "q2_battle_files": {
+      "question": "是否存在战斗记录或回放文件?",
+      "answer": false,
+      "detail": "已扫描的两个目录里没有文件名疑似战斗记录/回放的文件",
+      "inventory_total_files": 9,
+      "watch_battle_related_changes": 0
+    },
+    "q3_local_channel": {
+      "question": "是否存在可正常读取的本地数据出口?",
+      "answer": false,
+      "detail": "UIA 读取管道已实测可用, 但本机没有明曦窗口, 两个监测目录里也没有战局数据文件"
+    },
+    "q4_fields": {
+      "question": "哪些字段已经确认, 哪些仍然 UNKNOWN?",
+      "confirmed_fields": [],
+      "unknown_fields": [
+        "我方: 精灵名称 / 等级 / 当前HP / 最大HP / 当前PP / 技能与PP / 异常状态 / 强化等级",
+        "敌方: 精灵名称 / 等级 / 当前HP / 最大HP / 已观察技能 / 异常状态 / 强化等级",
+        "环境: 当前天气 / 场地效果",
+        "战斗: 回合数 / 伤害数值 / 命中或Miss / 暴击 / 宠物更换",
+        "配置侧已确认(但不是数据接口): combatRecordFlags=10617352, isCombatRecordEnabled=False, isReplayOnly=False, isWatcherEnabled=True, watcherModeFlags=3"
+      ]
+    },
+    "q5_integration": {
+      "question": "下一步如何接入 ROCKY AI BattleState?",
+      "steps": [
+        "1. 在装有明曦客户端的机器上运行 tools/run_mingxi_probe.ps1, 得到 mingxi_probe_report.json;2. 若 UIA 探测到控件, 为每个控件建立 name/AutomationId -> BattleState 字段的映射表;3. 复用 knowledge/pet_database 与 skill_database 做名称候选匹配(候选要人工确认, 不自动认定);4. 用 observation/field_confidence 的 ObservedField 承载 status/confidence/confirmed_by_user;5. 观测只提供运行时字段(HP/PP/状态/强化/回合), 静态字段继续取自明曦静态数据与公开资料;6. 若 UIA 不可用, 退回到 V3.1 的截图识别 + 人工确认路径(本阶段不把截图当作数据入口)。"
+      ]
+    }
+  }
+}

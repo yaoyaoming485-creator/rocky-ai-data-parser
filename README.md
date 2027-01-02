@@ -45,7 +45,8 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
       knowledge/        知识库(V3.0): 精灵 / 技能 / 属性克制 / 状态 / 天气 / 装备 / 证据 / 冲突解决
       observation/      真实战局输入(V3.1): 截图读取 / 识别解析 / 字段置信度 / 人工录入 / 校验 / 战斗会话
       ui/dashboard/      网页战局面板(V3.1, 纯标准库)
-      tests/           387 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48 + V3.1 57)
+      tools/           只读工具(V3.2): mingxi_probe 明曦数据通道探测器 + 一键脚本
+      tests/           412 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48 + V3.1 57 + V3.2 25)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -300,6 +301,31 @@ python battle_dashboard.py
 
 ---
 
+## 18. V3.2 变更(明曦只读实时数据通道探测器)
+
+| 项 | V3.1 | V3.2 |
+|---|---|---|
+| 测试 | 387 个 | **412 个**(412 通过 / 0 失败 / 0 跳过) |
+| 探测入口 | 无 | `tools/mingxi_probe/`: UI Automation 控件树 + 本地文件变化监测 + 配置项只读分析 |
+| 截图 / OCR | - | **本阶段不使用**(任务书明令禁止作为数据入口) |
+| 进程内存 / 注入 / Hook | - | **均未使用**, 并由 SafetyTest 以源码断言固化 |
+| 一键脚本 | - | `tools/run_mingxi_probe.ps1`(自带 Python 探测与校验) |
+| JSON 报告 | - | `data/probe/mingxi_probe_report.json` |
+
+**本机实测结论**: 明曦客户端未安装, UIA 无明曦窗口; 但 UIA 读取管道自检通过(自建窗口读出 16 个控件),
+配置五项开关全部读到真实值, 两个受监测目录里没有战局数据文件。
+详见 docs/V3.2明曦数据通道探测报告.md。
+
+```
+# 一键探测(Windows)
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_mingxi_probe.ps1 -WatchSeconds 30
+
+# 或直接用 Python
+python -m tools.mingxi_probe --watch 30
+```
+
+---
+
 ## 12. 交付包索引 (packages/)
 
 | 包 | 对应版本 / 提交 | 字节 | SHA256 前 16 位 |
@@ -313,6 +339,7 @@ python battle_dashboard.py
 | rocky-ai-deliverable-v3.0.zip | V3.0 第一阶段 / v3.0-public-data | 17,911,890 | 3B6ED2C89B3F4159 |
 | rocky-ai-deliverable-v3.0.1.zip | V3.0.1 补丁 / v3.0-public-data | 18,042,835 | 0E4E934231A8DAAE |
 | rocky-ai-deliverable-v3.1.zip | V3.1 真实战局输入 MVP / v3.1-battle-observation | 18,110,072 | C2908418E3325971 |
+| rocky-ai-deliverable-v3.2.zip | V3.2 明曦数据通道探测器 / v3.2-mingxi-data-channel | 18,156,781 | FD8E878AFDF08727 |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 

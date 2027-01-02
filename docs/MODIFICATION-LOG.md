@@ -535,3 +535,62 @@
 - 备份: 本轮主要为新增文件; 被修改的 models/battle_state.py 与 .gitignore 已记录修改前哈希(上表)
 - Git: 分支 v3.1-battle-observation; main 未修改; 旧标签与历史未动
 - 推送目标: origin/v3.1-battle-observation(不合并 main)
+
+---
+
+## 2027-01-02 V3.2 明曦只读实时数据通道探测器
+
+基线: V3.1 (提交 907123b) | 分支: v3.2-mingxi-data-channel
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 前 16 位 |
+|---|---:|---|
+| tools/__init__.py | 60 | 1F0B8CFA863B2C07 |
+| tools/mingxi_probe/__init__.py | 642 | 26BAF074DB375216 |
+| tools/mingxi_probe/paths.py | 1612 | 6E7E6559E6480412 |
+| tools/mingxi_probe/config_probe.py | 5162 | A3CF17F5B02172C1 |
+| tools/mingxi_probe/file_monitor.py | 6988 | 9AAAC4716D05B180 |
+| tools/mingxi_probe/uia_probe.py | 8266 | 95F00A0EC4A93A1A |
+| tools/mingxi_probe/uia_dump.ps1 | 4149 | 11496F86473924C4 |
+| tools/mingxi_probe/uia_selftest.ps1 | 1904 | E5D6A1EE504C6330 |
+| tools/mingxi_probe/report.py | 8122 | 34EED13CE35F1526 |
+| tools/mingxi_probe/__main__.py | 2250 | 9E936D1FCC0E110D |
+| tools/run_mingxi_probe.ps1 | 1678 | A78242754E035305 |
+| tests/test_mingxi_probe.py | 13106 | 53D63137F6EAD5B4 |
+| data/probe/mingxi_probe_report.json | 25823 | C34DC0F496C3C02E |
+| data/parsed/test_run_v32.txt | 60292 | BA6AFAE5383EB279 |
+
+### 修改文件
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| README.md | 38DC0711A9C8B627 | (本轮更新) | 补 V3.2 章节与目录说明; 测试数 387 -> 412 |
+| docs/MODIFICATION-LOG.md | F24B9F418516C8AD | (自指) | 追加 V3.2 条目 |
+
+### 实测结果(本机)
+
+- 明曦客户端: **本机未安装**(无进程、无注册表项、无安装目录), 仅剩 2026-01-01 的数据目录
+- 控制面: UIA 管道自检通过(自建窗口读到 16 个控件), 并在本机枚举到 11 个真实顶层窗口; 明曦窗口 0 个
+- 配置项实测: isCombatRecordEnabled=false, combatRecordFlags=10617352(0xA20208, 置位 bit 3/9/17/21/23), isWatcherEnabled=true, watcherModeFlags=3(bit 0/1), isReplayOnly=false
+- 文件监测: 20 秒窗口, 0 事件; 目录共 9 个文件(1 配置 + 3 静态 XML + 5 PNG 素材缓存), 疑似战斗记录/回放文件 0 个
+- 结论: 本机不存在可读的明曦实时战局数据出口
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 412 tests in 16.652s, 412 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V3.1 的 387 -> 412 (新增 25, 全部离线)
+- 既有 387 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v32.txt
+
+### 安全边界
+
+- 不使用截图/OCR/图像识别; 不读进程内存; 不注入; 不 Hook; 不修改明曦文件; 不输出账号/密码/Token
+- SafetyTest 以源码断言固化这些约束(不得出现 ReadProcessMemory / ImageGrab / SetWindowsHookEx / pytesseract 等)
+
+### 备份与 Git
+
+- 备份: 本轮为纯新增模块, 无需覆盖式备份; 既有生产代码未修改
+- Git: 分支 v3.2-mingxi-data-channel; main 未修改; 旧标签与历史未动
+- 推送目标: origin/v3.2-mingxi-data-channel(不合并 main)
