@@ -261,7 +261,7 @@
 | 文件 | 字节 | SHA256 |
 |---|---:|---|
 | tests/test_spirit_view.py | 12315 | A0D0941DE7812ED91AD922FC78A9B040E3CEFBEECD7BD0E4CDB1D8AC30B99FFF |
-| docs/V2.1.4-修复报告.md | 13103 | 373E03F2244D7C3EE31CB1E5AF22B94926273CA6A20F72F01BDAD36FAD4F78BA |
+| docs/V2.1.4-修复报告.md | 13826 | 00573F9AC20FBCFC8ACCB920D6EA17B035455565A1100005CE08EF1D0E6A6FDA |
 | docs/V2.1.4-目录访问路径审计.md | 8420 | E06DAB272E3F08F266FE3B9CC9CFB67236AA820C552777FE73BE2197D4C95382 |
 | docs/V2.1.4-精灵重复ID诊断报告.md | 5753 | F2CCA7A4390EC0D2C1A6576D5B0E184498990C5726871A140DFC88C62F684687 |
 | data/parsed/test_run_v214.txt | 37832 | 488FEA5FD890FA25386A5A76535528FB4BCF37D85516685722F29AC66C23E353 |
@@ -305,7 +305,7 @@
   rocky-ai-deliverable-v2.1.3.zip
 - 备份目录: D:\work\rocky-backups\20270101-v214-202116 (4 个修改前文件, git blob 逐字节校验)
 - 明曦原始数据: 4 个文件哈希未变(全程只读)
-- Git: 本地提交, **未推送 GitHub**; GitHub 仓库状态保留, 等用户最终验收后决定
+- Git: 首次提交后已经用户授权推送到 GitHub(详见下方「GitHub 上传」小节)
 ### 收尾提交(交付包纳入 packages/, 单独提交)
 
 - 本轮代码/测试/文档改动为第一个提交; 交付包与 README 交付包索引行为第二个提交
@@ -315,5 +315,20 @@
   D:/work/rocky-ai-deliverable-v2.1.4.sha256 为准
 - 包内 README 的哈希为首个提交时的 071612A9D5EE116B7ABC605EA30AC6EF1DFE3F585924B90ECFD5C054CA1973AB,
   仓库中的 README 在第二个提交中又加了一行索引, 故与包内番本不同(预期行为, 与 V2.1.3 包一致)
+### GitHub 上传(用户授权后执行)
+
+- 仓库: https://github.com/yaoyaoming485-creator/rocky-ai-data-parser (公开)
+- 分支: main 从 29803fe 推进到 fa1d074 (推送前本地领先 2 个提交)
+- 标签: 新建注释标签 v2.1.4 -> daad4bb (与 v2.0 / v2.1.1 / v2.1.2 / v2.1.3 的锚定规则一致:
+  标签指向当版代码与文档提交, 不包含后续的「交付包纳入 packages/」提交)
+- 远端回验(从 origin/main 取 blob 重算 SHA256):
+  packages/rocky-ai-deliverable-v2.1.4.zip = 3,082,319 字节,
+  SHA256 54B220724BF12579EF27B542DFB7A466DF2E0F263F65B2F1BCF7C103DB0B1E6A, 与 D:\work 下的交付包逐字节一致
+- 远端 packages/SHA256SUMS.txt 的 v2.1.4 行与实际哈希一致
+- 推送后本地与 origin/main 同步(工作区干净, ahead/behind 0/0)
+- 仓库仍为公开, 包含明曤客户端原始数据副本与 6 个交付包;
+  本轮未改动这一状态, 仅按用户指令推送了本轮代码
+- 说明: 交付包内容对应标签 v2.1.4 (daad4bb) 所指的代码快照, 不含本次推送记录;
+  上传记录以仓库中的 docs/MODIFICATION-LOG.md 为准
 
 ---
