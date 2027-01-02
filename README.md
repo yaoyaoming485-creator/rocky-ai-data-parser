@@ -220,6 +220,7 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 | rocky_ai-deliverable-v2.1.1.zip | V2.1.1 / 527a6b2 | 3,007,517 | 46CE1FA443DDADE4 |
 | rocky-ai-deliverable-v2.1.2.zip | V2.1.2 / 90461f1 | 3,042,438 | D0852C052E301121 |
 | rocky-ai-deliverable-v2.1.3.zip | V2.1.3 / fa8dd8d | 3,050,660 | A7BA9BDFD838E746 |
+| rocky-ai-deliverable-v2.1.4.zip | V2.1.4 / daad4bb | 3,082,319 | 54B220724BF12579 |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 
