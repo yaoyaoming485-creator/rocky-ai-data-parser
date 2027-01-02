@@ -477,3 +477,61 @@
 - 备份: D:\work\rocky-backups\v301-20270102-211359 (11 个修改前文件 + 清单, 逐字节校验)
 - Git: 分支 v3.0-public-data; main 未修改; 旧标签与历史未动
 - 原始页面快照继续 gitignore, 未进仓库; 未收录整站镜像/图片/账号令牌
+
+---
+
+## 2027-01-02 V3.1 真实战局输入 MVP(截图 -> 识别 -> 人工确认 -> BattleState)
+
+基线: V3.0.1 (提交 9f31d4f) | 分支: v3.1-battle-observation
+
+### 修改文件(修改前 -> 修改后, SHA256 前 16 位)
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| models/battle_state.py | 1A6A0B9202902F7F | 080170D9429987E9 | Field 新增 status/confidence/confirmed_by_user/source/candidates; to_dict() 形状不变(向后兼容); 新增 to_observation_dict() |
+| .gitignore | DBB596EC667A9C19 | BD290677448596D9 | 新增 data/observations/(截图与会话存档不入库) |
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 前 16 位 |
+|---|---:|---|
+| observation/__init__.py | 536 | DEBEEA39870C9E69 |
+| observation/screenshot_reader.py | 16791 | A2B692379EFF17E4 |
+| observation/battle_parser.py | 16943 | 83C45C319A0DE77B |
+| observation/field_confidence.py | 9046 | 6D261872D9E062A3 |
+| observation/manual_input.py | 3001 | AC0D1801CDF3B0B7 |
+| observation/observation_validator.py | 5463 | D64D834AD82A680C |
+| observation/battle_session.py | 19842 | D09790A9D959C08E |
+| ui/dashboard/__init__.py | 28 | 1978CADECA58EA0E |
+| ui/dashboard/server.py | 14666 | 7A35F4E21D6DAC83 |
+| ui/dashboard/static/index.html | 3144 | 57ECFD5A52192C06 |
+| ui/dashboard/static/app.js | 11630 | 4929C08D9600B2C7 |
+| ui/dashboard/static/style.css | 3744 | 767856881BC207ED |
+| battle_dashboard.py | 1168 | F6E26483D395B2F3 |
+| tests/test_observation.py | 25852 | 8FF9FF48A968552F |
+| data/parsed/test_run_v31.txt | 57315 | EDFEA041878BA135 |
+| docs/samples/v3.1-示例截图.png | 1357 | F0210E9C620202BD |
+| docs/samples/v3.1-识别结果.json | 49846 | C1E2D19659390EA2 |
+| docs/samples/v3.1-BattleState.json | 24154 | 022D1A2AB0A9B95A |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 387 tests in 32.498s, 387 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V3.0.1 的 330 -> 387 (新增 57, 全部离线)
+- 既有 330 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v31.txt
+
+### 实测验证
+
+- 面板端到端: python -m ui.dashboard.server 真实启动，首页 200；会话、上传、确认均通过
+- 识别结果: 我方 喵喵 置信度 0.95, HP 90/120, 技能 1 条; 敌方面板 None(无坐标文本, 已写明原因)
+- OCR 后端: null=True sidecar=True tesseract=False(本机未装 tesseract, 项目仍正常启动, 不伪造识别结果)
+- 原始数据: tables jsonl 仍 38273 行; SpiritSkillDes 仍 4077 行; 明曦 4 个原始文件 SHA256 未变
+- 截图目录 data/observations/ 已 gitignore, 未进仓库; 未收集账号/令牌/个人数据
+
+### 备份与 Git
+
+- 备份: 本轮主要为新增文件; 被修改的 models/battle_state.py 与 .gitignore 已记录修改前哈希(上表)
+- Git: 分支 v3.1-battle-observation; main 未修改; 旧标签与历史未动
+- 推送目标: origin/v3.1-battle-observation(不合并 main)

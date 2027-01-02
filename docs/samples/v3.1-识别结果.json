@@ -1,0 +1,1594 @@
+{
+  "screenshot": {
+    "observation_id": "obs_20270102_213000_e9d4173a",
+    "filename": "sample.png",
+    "format": "png",
+    "width": 480,
+    "height": 320,
+    "sha256": "F0210E9C620202BDB339639C2DB046A204F05B96AA2F4D839A5BC16212C4BC1A",
+    "bytes": 1357,
+    "captured_at": "2027-01-02T21:30:00+08:00",
+    "path": "C:\\Users\\yaoming\\AppData\\Local\\Temp\\v31-sample-kz8vbdq_\\obs_20270102_213000_e9d4173a\\sample.png"
+  },
+  "observation": {
+    "observation_id": "obs_20270102_213000_e9d4173a",
+    "created_at": "2027-01-02T21:44:19+08:00",
+    "self_spirit": {
+      "side": "self",
+      "name": {
+        "value": "喵喵",
+        "status": "observed",
+        "confidence": 0.95,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [
+          {
+            "name": "喵喵",
+            "entity_id": "",
+            "score": 1.0,
+            "confidence": 0.95,
+            "source_level": "C"
+          }
+        ],
+        "note": "",
+        "raw_text": "喵喵 Lv.30",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "level": {
+        "value": 30,
+        "status": "observed",
+        "confidence": 0.8370000000000001,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "hp": {
+        "value": 90,
+        "status": "observed",
+        "confidence": 0.8370000000000001,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "max_hp": {
+        "value": 120,
+        "status": "observed",
+        "confidence": 0.8370000000000001,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "pp": {
+        "value": 3,
+        "status": "observed",
+        "confidence": 0.8,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "由各技能当前 PP 求和",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "max_pp": {
+        "value": 10,
+        "status": "observed",
+        "confidence": 0.8,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "由各技能最大 PP 求和",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "status": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "buffs": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "skills": [
+        {
+          "name": {
+            "value": "光刺炮",
+            "status": "observed",
+            "confidence": 0.95,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [
+              {
+                "name": "光刺炮",
+                "entity_id": "188",
+                "score": 1.0,
+                "confidence": 0.95,
+                "source_level": "C"
+              },
+              {
+                "name": "光栅炮",
+                "entity_id": "281",
+                "score": 0.6667,
+                "confidence": 0.6667,
+                "source_level": "C"
+              },
+              {
+                "name": "光能炮",
+                "entity_id": "869",
+                "score": 0.6667,
+                "confidence": 0.6667,
+                "source_level": "C"
+              }
+            ],
+            "note": "",
+            "raw_text": "光刺炮 PP 3/10",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "current_pp": {
+            "value": 3,
+            "status": "observed",
+            "confidence": 0.81,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "max_pp": {
+            "value": 10,
+            "status": "observed",
+            "confidence": 0.81,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "raw_text": "光刺炮 PP 3/10",
+          "observed": true
+        }
+      ],
+      "raw_texts": [
+        "喵喵 Lv.30",
+        "HP: 90/120",
+        "光刺炮 PP 3/10"
+      ]
+    },
+    "enemy_spirit": {
+      "side": "enemy",
+      "name": {
+        "value": "火花",
+        "status": "observed",
+        "confidence": 0.95,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [
+          {
+            "name": "火花",
+            "entity_id": "",
+            "score": 1.0,
+            "confidence": 0.95,
+            "source_level": "C"
+          }
+        ],
+        "note": "",
+        "raw_text": "火花 Lv.42",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "level": {
+        "value": 42,
+        "status": "observed",
+        "confidence": 0.80775,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "hp": {
+        "value": 120,
+        "status": "observed",
+        "confidence": 0.80775,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "max_hp": {
+        "value": 300,
+        "status": "observed",
+        "confidence": 0.80775,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "pp": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "max_pp": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "status": {
+        "value": "中毒",
+        "status": "observed",
+        "confidence": 0.762875,
+        "confirmed_by_user": false,
+        "source": {
+          "type": "screenshot",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "buffs": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": []
+      },
+      "skills": [],
+      "raw_texts": [
+        "火花 Lv.42",
+        "HP: 120/300",
+        "中毒",
+        "暴晒天气"
+      ]
+    },
+    "weather": {
+      "value": "暴晒天气",
+      "status": "observed",
+      "confidence": 0.8,
+      "confirmed_by_user": false,
+      "source": {
+        "type": "battle_text",
+        "observation_id": "obs_20270102_213000_e9d4173a"
+      },
+      "candidates": [],
+      "note": "",
+      "raw_text": "",
+      "conflict": false,
+      "conflict_values": [],
+      "history": []
+    },
+    "scene": {
+      "value": null,
+      "status": "unknown",
+      "confidence": 0.0,
+      "confirmed_by_user": false,
+      "source": {},
+      "candidates": [],
+      "note": "",
+      "raw_text": "",
+      "conflict": false,
+      "conflict_values": [],
+      "history": []
+    },
+    "events": [],
+    "raw_texts": [
+      "火花 Lv.42",
+      "HP: 120/300",
+      "中毒",
+      "喵喵 Lv.30",
+      "HP: 90/120",
+      "光刺炮 PP 3/10",
+      "暴晒天气"
+    ],
+    "notes": []
+  },
+  "session_after_confirm": {
+    "session_id": "session_01ed5b3b4541",
+    "created_at": "2027-01-02T21:44:20+08:00",
+    "updated_at": "2027-01-02T21:44:20+08:00",
+    "observations": [
+      {
+        "observation_id": "obs_20270102_213000_e9d4173a",
+        "created_at": "2027-01-02T21:44:19+08:00",
+        "self_spirit": {
+          "side": "self",
+          "name": {
+            "value": "喵喵",
+            "status": "observed",
+            "confidence": 0.95,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [
+              {
+                "name": "喵喵",
+                "entity_id": "",
+                "score": 1.0,
+                "confidence": 0.95,
+                "source_level": "C"
+              }
+            ],
+            "note": "",
+            "raw_text": "喵喵 Lv.30",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "level": {
+            "value": 30,
+            "status": "observed",
+            "confidence": 0.8370000000000001,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "hp": {
+            "value": 90,
+            "status": "observed",
+            "confidence": 0.8370000000000001,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "max_hp": {
+            "value": 120,
+            "status": "observed",
+            "confidence": 0.8370000000000001,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "pp": {
+            "value": 3,
+            "status": "observed",
+            "confidence": 0.8,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "由各技能当前 PP 求和",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "max_pp": {
+            "value": 10,
+            "status": "observed",
+            "confidence": 0.8,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "由各技能最大 PP 求和",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "status": {
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "buffs": {
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "skills": [
+            {
+              "name": {
+                "value": "光刺炮",
+                "status": "observed",
+                "confidence": 0.95,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "candidates": [
+                  {
+                    "name": "光刺炮",
+                    "entity_id": "188",
+                    "score": 1.0,
+                    "confidence": 0.95,
+                    "source_level": "C"
+                  },
+                  {
+                    "name": "光栅炮",
+                    "entity_id": "281",
+                    "score": 0.6667,
+                    "confidence": 0.6667,
+                    "source_level": "C"
+                  },
+                  {
+                    "name": "光能炮",
+                    "entity_id": "869",
+                    "score": 0.6667,
+                    "confidence": 0.6667,
+                    "source_level": "C"
+                  }
+                ],
+                "note": "",
+                "raw_text": "光刺炮 PP 3/10",
+                "conflict": false,
+                "conflict_values": [],
+                "history": []
+              },
+              "current_pp": {
+                "value": 3,
+                "status": "observed",
+                "confidence": 0.81,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "candidates": [],
+                "note": "",
+                "raw_text": "",
+                "conflict": false,
+                "conflict_values": [],
+                "history": []
+              },
+              "max_pp": {
+                "value": 10,
+                "status": "observed",
+                "confidence": 0.81,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "candidates": [],
+                "note": "",
+                "raw_text": "",
+                "conflict": false,
+                "conflict_values": [],
+                "history": []
+              },
+              "raw_text": "光刺炮 PP 3/10",
+              "observed": true
+            }
+          ],
+          "raw_texts": [
+            "喵喵 Lv.30",
+            "HP: 90/120",
+            "光刺炮 PP 3/10"
+          ]
+        },
+        "enemy_spirit": {
+          "side": "enemy",
+          "name": {
+            "value": "火花",
+            "status": "observed",
+            "confidence": 0.95,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [
+              {
+                "name": "火花",
+                "entity_id": "",
+                "score": 1.0,
+                "confidence": 0.95,
+                "source_level": "C"
+              }
+            ],
+            "note": "",
+            "raw_text": "火花 Lv.42",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "level": {
+            "value": 42,
+            "status": "observed",
+            "confidence": 0.80775,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "hp": {
+            "value": 120,
+            "status": "observed",
+            "confidence": 0.80775,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "max_hp": {
+            "value": 300,
+            "status": "observed",
+            "confidence": 0.80775,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "pp": {
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "max_pp": {
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "status": {
+            "value": "中毒",
+            "status": "observed",
+            "confidence": 0.762875,
+            "confirmed_by_user": false,
+            "source": {
+              "type": "screenshot",
+              "observation_id": "obs_20270102_213000_e9d4173a"
+            },
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "buffs": {
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "candidates": [],
+            "note": "",
+            "raw_text": "",
+            "conflict": false,
+            "conflict_values": [],
+            "history": []
+          },
+          "skills": [],
+          "raw_texts": [
+            "火花 Lv.42",
+            "HP: 120/300",
+            "中毒",
+            "暴晒天气"
+          ]
+        },
+        "weather": {
+          "value": "暴晒天气",
+          "status": "observed",
+          "confidence": 0.8,
+          "confirmed_by_user": false,
+          "source": {
+            "type": "battle_text",
+            "observation_id": "obs_20270102_213000_e9d4173a"
+          },
+          "candidates": [],
+          "note": "",
+          "raw_text": "",
+          "conflict": false,
+          "conflict_values": [],
+          "history": []
+        },
+        "scene": {
+          "value": null,
+          "status": "unknown",
+          "confidence": 0.0,
+          "confirmed_by_user": false,
+          "source": {},
+          "candidates": [],
+          "note": "",
+          "raw_text": "",
+          "conflict": false,
+          "conflict_values": [],
+          "history": []
+        },
+        "events": [],
+        "raw_texts": [
+          "火花 Lv.42",
+          "HP: 120/300",
+          "中毒",
+          "喵喵 Lv.30",
+          "HP: 90/120",
+          "光刺炮 PP 3/10",
+          "暴晒天气"
+        ],
+        "notes": []
+      }
+    ],
+    "overrides": {
+      "self.name": {
+        "value": "喵喵",
+        "status": "confirmed",
+        "confidence": 1.0,
+        "confirmed_by_user": true,
+        "source": {
+          "type": "user",
+          "observation_id": "obs_20270102_213000_e9d4173a"
+        },
+        "candidates": [],
+        "note": "",
+        "raw_text": "",
+        "conflict": false,
+        "conflict_values": [],
+        "history": [
+          {
+            "reason": "before_confirm",
+            "value": null,
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "raw_text": "",
+            "at": ""
+          }
+        ]
+      }
+    },
+    "events": [],
+    "notes": [],
+    "battle_state": {
+      "battle_id": {
+        "value": "session_01ed5b3b4541",
+        "provenance": "session:session_01ed5b3b4541",
+        "note": null
+      },
+      "phase": {
+        "value": null,
+        "provenance": null,
+        "note": "界面未显示阶段"
+      },
+      "round_index": {
+        "value": "UNKNOWN",
+        "provenance": null,
+        "note": null
+      },
+      "weather": {
+        "rule_id": {
+          "value": "UNKNOWN",
+          "provenance": null,
+          "note": "未识别到天气"
+        },
+        "description": {
+          "value": "暴晒天气",
+          "provenance": "observation:obs_20270102_213000_e9d4173a",
+          "note": null
+        },
+        "effect_on_this_skill": {
+          "value": "UNKNOWN",
+          "provenance": null,
+          "note": "需要系别映射才能落到具体技能"
+        }
+      },
+      "sides": {
+        "self": {
+          "side": "self",
+          "spirits": [
+            {
+              "spirit_id": {
+                "value": "1",
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "name": {
+                "value": "喵喵",
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "level": {
+                "value": 30,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "hp": {
+                "value": 90,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "max_hp": {
+                "value": 120,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "pp": {
+                "value": 3,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": "由各技能当前 PP 求和"
+              },
+              "max_pp": {
+                "value": 10,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": "由各技能最大 PP 求和"
+              },
+              "element": {
+                "value": "5",
+                "provenance": "observation:1",
+                "note": "属性 草(来自公开资料, 非客户端字段)"
+              },
+              "status": {
+                "value": "UNKNOWN",
+                "provenance": null,
+                "note": null
+              },
+              "raw_stats": {},
+              "skills": [
+                {
+                  "skill_id": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "name": {
+                    "value": "光刺炮",
+                    "provenance": "observation:obs_20270102_213000_e9d4173a",
+                    "note": null
+                  },
+                  "description": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "power": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "pp_max": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "speed": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "attack_type": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "damage_type": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "status_effect": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  },
+                  "current_pp": {
+                    "value": 3,
+                    "provenance": "observation:obs_20270102_213000_e9d4173a",
+                    "note": null
+                  },
+                  "usable": {
+                    "value": "UNKNOWN",
+                    "provenance": null,
+                    "note": null
+                  }
+                }
+              ],
+              "equipment": [],
+              "buffs": {
+                "value": "UNKNOWN",
+                "provenance": null,
+                "note": null
+              }
+            }
+          ],
+          "active_index": {
+            "value": "UNKNOWN",
+            "provenance": null,
+            "note": null
+          }
+        },
+        "enemy": {
+          "side": "enemy",
+          "spirits": [
+            {
+              "spirit_id": {
+                "value": "4",
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "name": {
+                "value": "火花",
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "level": {
+                "value": 42,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "hp": {
+                "value": 120,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "max_hp": {
+                "value": 300,
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "pp": {
+                "value": "UNKNOWN",
+                "provenance": null,
+                "note": null
+              },
+              "max_pp": {
+                "value": "UNKNOWN",
+                "provenance": null,
+                "note": null
+              },
+              "element": {
+                "value": "2",
+                "provenance": "observation:4",
+                "note": "属性 火(来自公开资料, 非客户端字段)"
+              },
+              "status": {
+                "value": "中毒",
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null
+              },
+              "raw_stats": {},
+              "skills": [],
+              "equipment": [],
+              "buffs": {
+                "value": "UNKNOWN",
+                "provenance": null,
+                "note": null
+              }
+            }
+          ],
+          "active_index": {
+            "value": "UNKNOWN",
+            "provenance": null,
+            "note": null
+          }
+        }
+      },
+      "turn_order": {
+        "value": "UNKNOWN",
+        "provenance": null,
+        "note": null
+      },
+      "source_snapshot": "obs_20270102_213000_e9d4173a",
+      "notes": []
+    },
+    "battle_state_observation": {
+      "battle_id": {
+        "value": "session_01ed5b3b4541",
+        "status": "confirmed",
+        "confidence": 1.0,
+        "confirmed_by_user": true,
+        "source": {
+          "type": "session",
+          "observation_id": "session_01ed5b3b4541"
+        },
+        "provenance": "session:session_01ed5b3b4541",
+        "note": null,
+        "candidates": []
+      },
+      "phase": {
+        "value": null,
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "provenance": null,
+        "note": "界面未显示阶段",
+        "candidates": []
+      },
+      "round_index": {
+        "value": "UNKNOWN",
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "provenance": null,
+        "note": null,
+        "candidates": []
+      },
+      "weather": {
+        "rule_id": {
+          "value": "UNKNOWN",
+          "status": "unknown",
+          "confidence": 0.0,
+          "confirmed_by_user": false,
+          "source": {},
+          "provenance": null,
+          "note": "未识别到天气",
+          "candidates": []
+        },
+        "description": {
+          "value": "暴晒天气",
+          "status": "observed",
+          "confidence": 0.8,
+          "confirmed_by_user": false,
+          "source": {
+            "type": "battle_text",
+            "observation_id": "obs_20270102_213000_e9d4173a"
+          },
+          "provenance": "observation:obs_20270102_213000_e9d4173a",
+          "note": null,
+          "candidates": []
+        },
+        "effect_on_this_skill": {
+          "value": "UNKNOWN",
+          "status": "unknown",
+          "confidence": 0.0,
+          "confirmed_by_user": false,
+          "source": {},
+          "provenance": null,
+          "note": "需要系别映射才能落到具体技能",
+          "candidates": []
+        }
+      },
+      "sides": {
+        "self": {
+          "side": "self",
+          "spirits": [
+            {
+              "spirit_id": {
+                "value": "1",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "name": {
+                "value": "喵喵",
+                "status": "confirmed",
+                "confidence": 1.0,
+                "confirmed_by_user": true,
+                "source": {
+                  "type": "user",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "level": {
+                "value": 30,
+                "status": "observed",
+                "confidence": 0.8370000000000001,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "hp": {
+                "value": 90,
+                "status": "observed",
+                "confidence": 0.8370000000000001,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "max_hp": {
+                "value": 120,
+                "status": "observed",
+                "confidence": 0.8370000000000001,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "pp": {
+                "value": 3,
+                "status": "observed",
+                "confidence": 0.8,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": "由各技能当前 PP 求和",
+                "candidates": []
+              },
+              "max_pp": {
+                "value": 10,
+                "status": "observed",
+                "confidence": 0.8,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": "由各技能最大 PP 求和",
+                "candidates": []
+              },
+              "element": {
+                "value": "5",
+                "status": "observed",
+                "confidence": 0.7,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "knowledge:pet",
+                  "observation_id": "1"
+                },
+                "provenance": "observation:1",
+                "note": "属性 草(来自公开资料, 非客户端字段)",
+                "candidates": [
+                  {
+                    "name": "草",
+                    "score": 1.0
+                  }
+                ]
+              },
+              "status": {
+                "value": "UNKNOWN",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": null,
+                "note": null,
+                "candidates": []
+              },
+              "raw_stats": {},
+              "skills": [
+                {
+                  "skill_id": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "name": {
+                    "value": "光刺炮",
+                    "status": "observed",
+                    "confidence": 0.95,
+                    "confirmed_by_user": false,
+                    "source": {
+                      "type": "screenshot",
+                      "observation_id": "obs_20270102_213000_e9d4173a"
+                    },
+                    "provenance": "observation:obs_20270102_213000_e9d4173a",
+                    "note": null,
+                    "candidates": [
+                      {
+                        "name": "光刺炮",
+                        "entity_id": "188",
+                        "score": 1.0,
+                        "confidence": 0.95,
+                        "source_level": "C"
+                      },
+                      {
+                        "name": "光栅炮",
+                        "entity_id": "281",
+                        "score": 0.6667,
+                        "confidence": 0.6667,
+                        "source_level": "C"
+                      },
+                      {
+                        "name": "光能炮",
+                        "entity_id": "869",
+                        "score": 0.6667,
+                        "confidence": 0.6667,
+                        "source_level": "C"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "power": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "pp_max": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "speed": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "attack_type": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "damage_type": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "status_effect": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  },
+                  "current_pp": {
+                    "value": 3,
+                    "status": "observed",
+                    "confidence": 0.81,
+                    "confirmed_by_user": false,
+                    "source": {
+                      "type": "screenshot",
+                      "observation_id": "obs_20270102_213000_e9d4173a"
+                    },
+                    "provenance": "observation:obs_20270102_213000_e9d4173a",
+                    "note": null,
+                    "candidates": []
+                  },
+                  "usable": {
+                    "value": "UNKNOWN",
+                    "status": "unknown",
+                    "confidence": 0.0,
+                    "confirmed_by_user": false,
+                    "source": {},
+                    "provenance": null,
+                    "note": null,
+                    "candidates": []
+                  }
+                }
+              ],
+              "equipment": [],
+              "buffs": {
+                "value": "UNKNOWN",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": null,
+                "note": null,
+                "candidates": []
+              }
+            }
+          ],
+          "active_index": {
+            "value": "UNKNOWN",
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "provenance": null,
+            "note": null,
+            "candidates": []
+          }
+        },
+        "enemy": {
+          "side": "enemy",
+          "spirits": [
+            {
+              "spirit_id": {
+                "value": "4",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "name": {
+                "value": "火花",
+                "status": "observed",
+                "confidence": 0.95,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": [
+                  {
+                    "name": "火花",
+                    "entity_id": "",
+                    "score": 1.0,
+                    "confidence": 0.95,
+                    "source_level": "C"
+                  }
+                ]
+              },
+              "level": {
+                "value": 42,
+                "status": "observed",
+                "confidence": 0.80775,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "hp": {
+                "value": 120,
+                "status": "observed",
+                "confidence": 0.80775,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "max_hp": {
+                "value": 300,
+                "status": "observed",
+                "confidence": 0.80775,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "pp": {
+                "value": "UNKNOWN",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": null,
+                "note": null,
+                "candidates": []
+              },
+              "max_pp": {
+                "value": "UNKNOWN",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": null,
+                "note": null,
+                "candidates": []
+              },
+              "element": {
+                "value": "2",
+                "status": "observed",
+                "confidence": 0.7,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "knowledge:pet",
+                  "observation_id": "4"
+                },
+                "provenance": "observation:4",
+                "note": "属性 火(来自公开资料, 非客户端字段)",
+                "candidates": [
+                  {
+                    "name": "火",
+                    "score": 1.0
+                  }
+                ]
+              },
+              "status": {
+                "value": "中毒",
+                "status": "observed",
+                "confidence": 0.762875,
+                "confirmed_by_user": false,
+                "source": {
+                  "type": "screenshot",
+                  "observation_id": "obs_20270102_213000_e9d4173a"
+                },
+                "provenance": "observation:obs_20270102_213000_e9d4173a",
+                "note": null,
+                "candidates": []
+              },
+              "raw_stats": {},
+              "skills": [],
+              "equipment": [],
+              "buffs": {
+                "value": "UNKNOWN",
+                "status": "unknown",
+                "confidence": 0.0,
+                "confirmed_by_user": false,
+                "source": {},
+                "provenance": null,
+                "note": null,
+                "candidates": []
+              }
+            }
+          ],
+          "active_index": {
+            "value": "UNKNOWN",
+            "status": "unknown",
+            "confidence": 0.0,
+            "confirmed_by_user": false,
+            "source": {},
+            "provenance": null,
+            "note": null,
+            "candidates": []
+          }
+        }
+      },
+      "turn_order": {
+        "value": "UNKNOWN",
+        "status": "unknown",
+        "confidence": 0.0,
+        "confirmed_by_user": false,
+        "source": {},
+        "provenance": null,
+        "note": null,
+        "candidates": []
+      },
+      "source_snapshot": "obs_20270102_213000_e9d4173a",
+      "notes": []
+    }
+  }
+}

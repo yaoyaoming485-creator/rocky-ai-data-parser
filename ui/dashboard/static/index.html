@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ROCKY AI 战局面板</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">ROCKY <span>AI</span> 战局面板</div>
+  <div class="session-bar">
+    <select id="session-select" title="选择已有战斗会话"></select>
+    <button id="btn-new-session" class="primary">新建战斗</button>
+    <button id="btn-delete-session" class="danger">删除会话</button>
+    <span id="session-id" class="session-id"></span>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card" id="sec-upload">
+    <h2>1. 截图上传</h2>
+    <p class="hint">支持 PNG / JPG / JPEG。截图只保存在本机 <code>data/observations/</code>，
+      不会上传到任何第三方服务。</p>
+    <div class="row">
+      <input type="file" id="file-input" accept="image/png,image/jpeg,.png,.jpg,.jpeg" />
+      <button id="btn-preview" class="primary">识别这张截图</button>
+    </div>
+    <div class="row">
+      <textarea id="ocr-text" rows="4"
+        placeholder="可选：粘贴 OCR 文本（每行一段）。本机没有 OCR 引擎时，可在此粘贴任意 OCR 工具的输出；也可留空并使用下方手动录入。"></textarea>
+    </div>
+    <img id="preview-img" class="preview" alt="截图预览" />
+    <div id="backend-info" class="hint"></div>
+  </section>
+
+  <section class="card" id="sec-result">
+    <h2>2. 识别结果</h2>
+    <div id="issues" class="issues"></div>
+    <div id="result-summary" class="hint">尚未识别。</div>
+  </section>
+
+  <section class="card" id="sec-self">
+    <h2>3. 我方精灵</h2>
+    <div id="self-panel" class="fields"></div>
+  </section>
+
+  <section class="card" id="sec-enemy">
+    <h2>4. 敌方精灵</h2>
+    <div id="enemy-panel" class="fields"></div>
+  </section>
+
+  <section class="card" id="sec-env">
+    <h2>5. 天气与环境</h2>
+    <div id="env-panel" class="fields"></div>
+  </section>
+
+  <section class="card" id="sec-events">
+    <h2>6. 战斗事件记录</h2>
+    <ul id="event-list" class="events"><li class="empty">暂无事件。</li></ul>
+  </section>
+
+  <section class="card" id="sec-confirm">
+    <h2>7. 人工确认与修改</h2>
+    <p class="hint">低置信度字段需要确认；确认过的值不会被后续截图覆盖，冲突会被标记而不是自动取舍。</p>
+    <div id="confirm-list" class="fields"></div>
+    <div class="row">
+      <button id="btn-add-observation" class="primary">把当前识别结果加入本场战斗</button>
+      <button id="btn-export">导出战斗记录 JSON</button>
+    </div>
+    <textarea id="manual-json" rows="4"
+      placeholder='手动录入示例: {"self": {"name": "喵喵", "level": 30, "hp": 100, "max_hp": 120}}'></textarea>
+    <button id="btn-manual">提交手动录入</button>
+  </section>
+
+  <section class="card wide" id="sec-state">
+    <h2>8. BattleState JSON</h2>
+    <pre id="state-json" class="state"></pre>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

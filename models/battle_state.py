@@ -22,11 +22,21 @@ UNKNOWN = "UNKNOWN"
 
 @dataclass
 class Field:
-    """带来源标记的字段值。"""
+    """带来源标记的字段值。
+
+    V3.1 扩展(向后兼容): 新增 status / confidence / confirmed_by_user / source /
+    candidates 五个属性, 全部带默认值, **不改变 to_dict() 的既有形状**(旧契约与旧测试不动),
+    观测语义通过 to_observation_dict() 单独输出。
+    """
 
     value: Any = UNKNOWN
     provenance: Optional[str] = None      # 例: "spirit_conf.SpiritDes[id=3262]"
     note: Optional[str] = None
+    status: str = "unknown"              # observed/confirmed/inferred/unknown/conflict
+    confidence: float = 0.0
+    confirmed_by_user: bool = False
+    source: Optional[Dict[str, Any]] = None
+    candidates: List[Any] = field(default_factory=list)
 
     @classmethod
     def unknown(cls, note: Optional[str] = None) -> "Field":
@@ -36,12 +46,40 @@ class Field:
     def observed(cls, value: Any, provenance: str, note: Optional[str] = None) -> "Field":
         return cls(value=value, provenance=provenance, note=note)
 
+    @classmethod
+    def from_observation(cls, value: Any, status: str = "observed",
+                         confidence: float = 0.0, confirmed_by_user: bool = False,
+                         provenance: Optional[str] = None, note: Optional[str] = None,
+                         source: Optional[Dict[str, Any]] = None,
+                         candidates: Optional[List[Any]] = None) -> "Field":
+        """由观测字段构造(状态/置信度/是否用户确认)。"""
+        return cls(value=value, provenance=provenance, note=note, status=status,
+                   confidence=confidence, confirmed_by_user=confirmed_by_user,
+                   source=source, candidates=list(candidates or []))
+
     @property
     def is_known(self) -> bool:
         return self.provenance is not None
 
+    @property
+    def is_confirmed(self) -> bool:
+        return self.status == "confirmed" or self.confirmed_by_user
+
     def to_dict(self) -> Dict[str, Any]:
         return {"value": self.value, "provenance": self.provenance, "note": self.note}
+
+    def to_observation_dict(self) -> Dict[str, Any]:
+        """观测语义完整形状(供面板与 JSON 导出)。"""
+        return {
+            "value": self.value,
+            "status": self.status,
+            "confidence": self.confidence,
+            "confirmed_by_user": self.confirmed_by_user,
+            "source": self.source or {},
+            "provenance": self.provenance,
+            "note": self.note,
+            "candidates": list(self.candidates),
+        }
 
 
 @dataclass
@@ -75,6 +113,11 @@ class SkillState:
             "usable": self.usable.to_dict(),
         }
 
+    def to_observation_dict(self) -> Dict[str, Any]:
+        return {name: getattr(self, name).to_observation_dict() for name in (
+            "skill_id", "name", "description", "power", "pp_max", "speed",
+            "attack_type", "damage_type", "status_effect", "current_pp", "usable")}
+
 
 @dataclass
 class EquipmentState:
@@ -94,6 +137,10 @@ class EquipmentState:
             "type": self.type.to_dict(),
             "stat_bonuses": self.stat_bonuses.to_dict(),
         }
+
+    def to_observation_dict(self) -> Dict[str, Any]:
+        return {name: getattr(self, name).to_observation_dict() for name in (
+            "equipment_id", "name", "level", "type", "stat_bonuses")}
 
 
 @dataclass
@@ -131,6 +178,23 @@ class SpiritState:
             "buffs": self.buffs.to_dict(),
         }
 
+    def to_observation_dict(self) -> Dict[str, Any]:
+        return {
+            "spirit_id": self.spirit_id.to_observation_dict(),
+            "name": self.name.to_observation_dict(),
+            "level": self.level.to_observation_dict(),
+            "hp": self.hp.to_observation_dict(),
+            "max_hp": self.max_hp.to_observation_dict(),
+            "pp": self.pp.to_observation_dict(),
+            "max_pp": self.max_pp.to_observation_dict(),
+            "element": self.element.to_observation_dict(),
+            "status": self.status.to_observation_dict(),
+            "raw_stats": {k: v.to_observation_dict() for k, v in self.raw_stats.items()},
+            "skills": [s.to_observation_dict() for s in self.skills],
+            "equipment": [e.to_observation_dict() for e in self.equipment],
+            "buffs": self.buffs.to_observation_dict(),
+        }
+
 
 @dataclass
 class WeatherState:
@@ -147,6 +211,10 @@ class WeatherState:
             "effect_on_this_skill": self.effect_on_this_skill.to_dict(),
         }
 
+    def to_observation_dict(self) -> Dict[str, Any]:
+        return {name: getattr(self, name).to_observation_dict() for name in (
+            "rule_id", "description", "effect_on_this_skill")}
+
 
 @dataclass
 class SideState:
@@ -161,6 +229,13 @@ class SideState:
             "side": self.side,
             "spirits": [s.to_dict() for s in self.spirits],
             "active_index": self.active_index.to_dict(),
+        }
+
+    def to_observation_dict(self) -> Dict[str, Any]:
+        return {
+            "side": self.side,
+            "spirits": [s.to_observation_dict() for s in self.spirits],
+            "active_index": self.active_index.to_observation_dict(),
         }
 
 
@@ -188,6 +263,19 @@ class BattleState:
             "weather": self.weather.to_dict(),
             "sides": {k: v.to_dict() for k, v in self.sides.items()},
             "turn_order": self.turn_order.to_dict(),
+            "source_snapshot": self.source_snapshot,
+            "notes": self.notes,
+        }
+
+    def to_observation_dict(self) -> Dict[str, Any]:
+        """观测语义完整形状(旧 to_dict() 形状保持不变)。"""
+        return {
+            "battle_id": self.battle_id.to_observation_dict(),
+            "phase": self.phase.to_observation_dict(),
+            "round_index": self.round_index.to_observation_dict(),
+            "weather": self.weather.to_observation_dict(),
+            "sides": {k: v.to_observation_dict() for k, v in self.sides.items()},
+            "turn_order": self.turn_order.to_observation_dict(),
             "source_snapshot": self.source_snapshot,
             "notes": self.notes,
         }

@@ -43,7 +43,9 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
         schema.py      Battle State 契约与轻量校验器
       sources/          公开资料采集(V3.0): 站点登记 / 页面读取 / 来源注册 / 结构解析 / 采集器
       knowledge/        知识库(V3.0): 精灵 / 技能 / 属性克制 / 状态 / 天气 / 装备 / 证据 / 冲突解决
-      tests/           330 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48)
+      observation/      真实战局输入(V3.1): 截图读取 / 识别解析 / 字段置信度 / 人工录入 / 校验 / 战斗会话
+      ui/dashboard/      网页战局面板(V3.1, 纯标准库)
+      tests/           387 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49 + V3.0.1 48 + V3.1 57)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -275,6 +277,29 @@ python -m sources.collector --offline
 
 ---
 
+## 17. V3.1 变更(真实战局输入 MVP)
+
+| 项 | V3.0.1 | V3.1 |
+|---|---|---|
+| 测试 | 330 个 | **387 个**(387 通过 / 0 失败 / 0 跳过) |
+| 战局输入 | 无 | 截图读取 -> 识别 -> 人工确认 -> 标准 BattleState |
+| 截图格式 | - | PNG / JPG / JPEG(纯标准库识别与解码, 不依赖 Pillow) |
+| OCR | - | **可插拔后端**: null / sidecar / tesseract(可选) / callable(测试) |
+| 字段状态 | - | observed / confirmed / inferred / unknown / conflict |
+| 冲突处理 | - | 用户确认值优先不被覆盖; 异值标 conflict 并保留全部候选与历史 |
+| 战斗会话 | - | 独立 session_id, 事件记录(更换/HP/PP/状态/新技能), JSON 导出 |
+| 面板 | - | `python battle_dashboard.py` -> http://127.0.0.1:8765/ (八个区域) |
+
+新增文档: docs/V3.1-操作说明.md, docs/V3.1-未解决问题清单.md,
+docs/V3.1-真实战局输入MVP交付报告.md; 样例在 docs/samples/。
+
+```
+# 启动战局面板
+python battle_dashboard.py
+```
+
+---
+
 ## 12. 交付包索引 (packages/)
 
 | 包 | 对应版本 / 提交 | 字节 | SHA256 前 16 位 |
@@ -287,6 +312,7 @@ python -m sources.collector --offline
 | rocky-ai-deliverable-v2.1.4.zip | V2.1.4 / daad4bb | 3,082,319 | 54B220724BF12579 |
 | rocky-ai-deliverable-v3.0.zip | V3.0 第一阶段 / v3.0-public-data | 17,911,890 | 3B6ED2C89B3F4159 |
 | rocky-ai-deliverable-v3.0.1.zip | V3.0.1 补丁 / v3.0-public-data | 18,042,835 | 0E4E934231A8DAAE |
+| rocky-ai-deliverable-v3.1.zip | V3.1 真实战局输入 MVP / v3.1-battle-observation | 18,110,072 | C2908418E3325971 |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 
