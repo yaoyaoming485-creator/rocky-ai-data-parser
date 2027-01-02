@@ -238,6 +238,6 @@ test_simple_record_format_unchanged (tests.test_xmlvalue.RowValuesTest.test_simp
 V2.0 的简单格式: 叶子子元素 -> 文本字符串。 ... ok
 
 ----------------------------------------------------------------------
-Ran 200 tests in 15.080s
+Ran 200 tests in 15.071s
 
 OK

@@ -143,6 +143,23 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 
 ---
 
+## 12. 交付包索引 (packages/)
+
+| 包 | 对应版本 / 提交 | 字节 | SHA256 前 16 位 |
+|---|---|---:|---|
+| rocky_ai-deliverable.zip | 首个发布快照 / bb2f59e | 1,382,686 | 47F487D00D400802 |
+| rocky_ai-deliverable-v2.1.zip | V2.1 / 40341d7 | 1,524,476 | F075161C038D03B1 |
+| rocky_ai-deliverable-v2.1.1.zip | V2.1.1 / 527a6b2 | 3,007,517 | 46CE1FA443DDADE4 |
+| rocky-ai-deliverable-v2.1.2.zip | V2.1.2 / 90461f1 | 3,042,438 | D0852C052E301121 |
+| rocky-ai-deliverable-v2.1.3.zip | V2.1.3 / fa8dd8d | 3,050,660 | A7BA9BDFD838E746 |
+
+完整 SHA256 见 packages/SHA256SUMS.txt。
+
+> 包内含明曦客户端原始数据副本(data/raw), 属第三方数据, 仅供本地分析复现;
+> 仓库内的 data/raw 同样已公开, 如需收敛请改用本地快照目录(data/snapshots/, 默认 gitignore)。
+
+---
+
 ## 11. V2.1.3 变更(重复技能歧义)
 
 | 项 | V2.1.2 | V2.1.3 |
