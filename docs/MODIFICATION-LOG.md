@@ -241,3 +241,79 @@
 - 明曦原始数据: 4 个文件哈希未变(只读)
 - Git: 本地提交, 未推送 GitHub
 ---
+
+## 2027-01-01 20:21 V2.1.4 精灵重复 ID 安全访问 / 目录映射接口一致性
+
+基线: V2.1.3 (git HEAD 29803fe, main, 与 origin/main 同步)
+备份目录: D:\work\rocky-backups\20270101-v214-202116\ (4 个修改前文件, git blob 逐字节校验一致)
+
+### 修改文件(修改前 SHA256 -> 修改后 SHA256; 修改前版本取自 git HEAD 29803fe 的 blob)
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| battle/catalog.py | 8A55400D2BA6B5A82E92683D30EB29806A9262B0B7F0F1D410CE70A76813D25F | A87FE8B92E130100320754D239784C0C79CADEB2E7E529F30B8185519A4E8E10 | SingleRecordView 由 dict 子类改为 collections.abc.Mapping; spirits / skills / equipment / items 四类目录统一受控只读视图; 新增 get_equipment_by_id / get_items_by_id; AmbiguousRecordError 增加 detail 参数; 单值接口缺失语义写进方法注释 |
+| battle/recognizer.py | 20485E67040623F653058FE02A6F79D8B9264EE8B7ABF2D3BF5609D38D584707 | B6759166E83196720D6D343984AFB8442CA37E60D84EA54FDAAFEEE6BD28B22B | static_spirit 改三态(唯一 / 等价重复 / 冲突逐字段比较, 冲突字段标 UNKNOWN 并在 note 记录冲突取值); 新增静态方法 _resolve_field / _fill_spirit; _build_spirit 改观测优先(精灵 ID / 等级 / HP / 最大 HP / PP / 状态 / buff / 技能 ID / 当前技能 PP 一律以观测为准, 保留静态歧义 note) |
+| README.md | 4D2F9D7A2D97DC0632A0EDC68C0D842B4C2AC6B4E00E97582FE0C422CC309913 | 071612A9D5EE116B7ABC605EA30AC6EF1DFE3F585924B90ECFD5C054CA1973AB | 测试数 200 -> 233; 目录结构补 battle/ 与 models/battle_state.py; 新增"V2.1.4 变更"小节与"API 说明(静态目录访问契约)"章节(skill() 缺失返回 None 与 get_skill() 缺失抛 KeyError 的差异写明; 受控视图六类操作语义写明) |
+| docs/MODIFICATION-LOG.md | 59E436FBE4C54F0B14C37FA0889227B9430817D823A7186F2A3B6EA840731D2C | (自指: 本文件自身哈希见包外 SHA256 文件) | 追加 V2.1.4 条目与收尾提交说明 |
+
+### 新增文件
+
+| 文件 | 字节 | SHA256 |
+|---|---:|---|
+| tests/test_spirit_view.py | 12315 | A0D0941DE7812ED91AD922FC78A9B040E3CEFBEECD7BD0E4CDB1D8AC30B99FFF |
+| docs/V2.1.4-修复报告.md | 13103 | 373E03F2244D7C3EE31CB1E5AF22B94926273CA6A20F72F01BDAD36FAD4F78BA |
+| docs/V2.1.4-目录访问路径审计.md | 8420 | E06DAB272E3F08F266FE3B9CC9CFB67236AA820C552777FE73BE2197D4C95382 |
+| docs/V2.1.4-精灵重复ID诊断报告.md | 5753 | F2CCA7A4390EC0D2C1A6576D5B0E184498990C5726871A140DFC88C62F684687 |
+| data/parsed/test_run_v214.txt | 37832 | 488FEA5FD890FA25386A5A76535528FB4BCF37D85516685722F29AC66C23E353 |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 233 tests in 7.737s, 233 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V2.1.3 的 200 -> 233 (新增 33: SpiritViewTest 12 / StaticSpiritTest 7 /
+  SkillApiCompatibilityTest 4 / RealDataRegressionTest 10)
+- 既有 200 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v214.txt
+
+### 关键事实校验(实际运行)
+
+- 精灵: 原始记录 6435 / 不同 ID 6433 / 重复 ID 2 组(1712 相邻重复, 11627 隔行重复,
+  两组逐字段全等); 技能: 原始记录 4077 / 重复 ID 6 组; 装备 / 道具 0 重复
+- 真实数据 JSONL 记录总数 38273 不变(41 张表)
+- battle_demo.py --save 输出与 V2.1.3 一致: confirmed=2 unknown=1 excluded=2 total=5;
+  首选 1198 F088重炮 power=256.20 置信度 0.60; 备选 10001 睡眠
+- 明曦 4 个原始文件 SHA256 未变(只读):
+  MxMicroClient.config 54C0C64B7CF6ACDDF4857931FF92F8AF9EF9289AFADCEBAE6255932B0F52BF04
+  AngelConfig.xml    3707930F7F33A118A096E79494B5D90F106EF2141BDE6ED100A71B26E3F9DDC3
+  CombatConfig.xml   5036545500F7CE612703B14F25D7F92F87E86D615ABA6AC0FD0A4ACB817B16E1
+  LadderMatchConfig.xml F83FC427733E17C4CACC238A93B21E82859341CAB06781A192BAC9DA3B49075F
+
+### 访问路径审计结论
+
+- 审计全部 30 个非测试 Python 文件; 生产代码中不存在任何通过普通字典访问
+  绕过重复 ID 歧义检查的路径
+- 目录视图取用点仅 3 处, 全部安全: recognizer.py 的 get_spirits_by_id / get_skills_by_id /
+  catalog.equipment.get()
+- 详见 docs/V2.1.4-目录访问路径审计.md
+
+### 交付与备份
+
+- 交付包: D:\work\rocky-ai-deliverable-v2.1.4.zip
+- SHA256: 写包外文件 D:\work\rocky-ai-deliverable-v2.1.4.sha256 (避免自指, 打包完成后计算)
+- 历史包保留: rocky_ai-deliverable.zip / rocky_ai-deliverable-v2.1.zip /
+  rocky_ai-deliverable-v2.1.1.zip / rocky-ai-deliverable-v2.1.2.zip /
+  rocky-ai-deliverable-v2.1.3.zip
+- 备份目录: D:\work\rocky-backups\20270101-v214-202116 (4 个修改前文件, git blob 逐字节校验)
+- 明曦原始数据: 4 个文件哈希未变(全程只读)
+- Git: 本地提交, **未推送 GitHub**; GitHub 仓库状态保留, 等用户最终验收后决定
+### 收尾提交(交付包纳入 packages/, 单独提交)
+
+- 本轮代码/测试/文档改动为第一个提交; 交付包与 README 交付包索引行为第二个提交
+- packages/rocky-ai-deliverable-v2.1.4.zip 已攳录到仓库; packages/SHA256SUMS.txt 追加本包条目
+- README 的交付包索引表追加了本包行(字节数与 SHA256 前 16 位)
+- 包内 README 的索引表**不含本包自身条目**(避免自指): 包的 SHA256 以包外文件
+  D:/work/rocky-ai-deliverable-v2.1.4.sha256 为准
+- 包内 README 的哈希为首个提交时的 071612A9D5EE116B7ABC605EA30AC6EF1DFE3F585924B90ECFD5C054CA1973AB,
+  仓库中的 README 在第二个提交中又加了一行索引, 故与包内番本不同(预期行为, 与 V2.1.3 包一致)
+
+---

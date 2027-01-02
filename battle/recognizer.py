@@ -44,29 +44,90 @@ class BattleRecognizer:
     def static_spirit(self, spirit_id: Any) -> SpiritState:
         """只填静态可得字段的精灵档案。
 
-        重复 ID(V2.1.2): 全部记录都能通过 get_spirits_by_id 取到; 这里的静态字段
-        取第一条, 并在 note 里写明歧义, 不做静默覆盖。
+        V2.1.4(三态处理, 不再静默取第一条):
+          * 唯一记录        -> 照常填写;
+          * 完全相同的重复  -> 视为**等价记录**, 取共同内容, note 写明条数 / 一致性 /
+            数据来源 / 取全部记录的方法;
+          * 内容不同的重复  -> **逐字段比较**(不只比名称): 一致字段照填,
+            冲突字段标 UNKNOWN 并在 note 记录冲突字段与冲突取值,
+            同时保留重复 ID 的全部来源信息与取全部记录的入口。
         """
         records = self.catalog.get_spirits_by_id(spirit_id)
-        provenance = f"spirit_conf.SpiritDes[id={spirit_id}]" if records else None
+        provenance = f"spirit_conf.SpiritDes[id={spirit_id}]"
         state = SpiritState()
-        if records:
-            record = records[0]
-            state.spirit_id = Field.observed(record.get("id"), provenance)
-            state.name = Field.observed(record.get("name"), provenance)
-            state.raw_stats = {
-                name: Field.observed(record.get(name), provenance)
-                for name in RAW_STAT_FIELDS
-            }
-            state.element = Field.unknown(
-                "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段")
-            if len(records) > 1:
-                state.spirit_id.note = (
-                    f"该 ID 在源数据中有 {len(records)} 条记录(重复 ID), "
-                    f"静态字段取第 1 条; 全部记录见 catalog.get_spirits_by_id({spirit_id!r})")
-        else:
+        if not records:
             state.spirit_id = Field.unknown("静态目录中无此精灵")
+            return state
+
+        if len(records) == 1:
+            self._fill_spirit(state, records[0], provenance)
+            return state
+
+        identical = all(r == records[0] for r in records[1:])
+        if identical:
+            self._fill_spirit(state, records[0], provenance)
+            state.spirit_id.note = (
+                f"该 ID 在源数据中有 {len(records)} 条记录, 记录内容完全相同(等价记录), "
+                f"静态字段取自共同内容; 数据来源: {provenance}; "
+                f"取全部记录: catalog.get_spirits_by_id({spirit_id!r})")
+            return state
+
+        ambiguity = f"该精灵 ID 在源数据中有 {len(records)} 条内容不同的记录"
+        conflicts: List[str] = []
+        state.spirit_id = Field.observed(records[0].get("id"), provenance,
+                                       f"{ambiguity}; 冲突字段已标记 UNKNOWN")
+
+        value, conflict = self._resolve_field(records, "name")
+        if conflict is None:
+            state.name = Field.observed(value, provenance)
+        else:
+            state.name = Field.unknown(
+                f"{ambiguity}, 字段 name 取值冲突: {conflict}")
+            conflicts.append("name")
+
+        state.raw_stats = {}
+        for stat in RAW_STAT_FIELDS:
+            value, conflict = self._resolve_field(records, stat)
+            if conflict is None:
+                state.raw_stats[stat] = Field.observed(value, provenance)
+            else:
+                state.raw_stats[stat] = Field.unknown(
+                    f"{ambiguity}, 字段 {stat} 取值冲突: {conflict}")
+                conflicts.append(stat)
+
+        # description 不进入模型, 但冲突必须记录
+        _, description_conflict = self._resolve_field(records, "description")
+        if description_conflict is not None:
+            conflicts.append("description")
+
+        state.element = Field.unknown(
+            "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段")
+        state.spirit_id.note = (
+            f"{ambiguity}; 冲突字段: {chr(44).join(conflicts) if conflicts else chr(45)}; "
+            f"数据来源: {provenance}; "
+            f"取全部记录: catalog.get_spirits_by_id({spirit_id!r})")
         return state
+
+    @staticmethod
+    def _resolve_field(records: List[Dict[str, Any]], attr: str):
+        """逐字段判定: 返回 (取值, 冲突描述); 冲突时取值置 None。"""
+        values = [record.get(attr) for record in records]
+        if all(value == values[0] for value in values):
+            return values[0], None
+        return None, " | ".join(str(value)[:60] for value in values)
+
+    @staticmethod
+    def _fill_spirit(state: SpiritState, record: Dict[str, Any],
+                    provenance: str) -> None:
+        """用单条精灵记录填充静态字段。"""
+        state.spirit_id = Field.observed(record.get("id"), provenance)
+        state.name = Field.observed(record.get("name"), provenance)
+        state.raw_stats = {
+            name: Field.observed(record.get(name), provenance)
+            for name in RAW_STAT_FIELDS
+        }
+        state.element = Field.unknown(
+            "系别表存在(spirit_conf.PropertyDes, 21 项), 但精灵记录里没有指向它的字段")
 
     def static_skill(self, skill_id: Any) -> SkillState:
         """只填静态可得字段的技能。
@@ -211,7 +272,18 @@ class BattleRecognizer:
         return state
 
     def _build_spirit(self, spirit_obs: Dict[str, Any], source: str) -> SpiritState:
+        """把观测与静态目录组装成精灵状态。
+
+        V2.1.4: **观测优先** —— 静态目录只负责补全静态字段, 任何情况下都不得覆盖
+        观测源提供的精灵 ID / 等级 / HP / PP / 状态 / buff / 技能 ID / 当前技能 PP;
+        静态歧义(重复记录冲突)只体现在静态字段的 UNKNOWN 与 note 上。
+        """
         spirit = self.static_spirit(spirit_obs.get("id"))
+        static_note = spirit.spirit_id.note
+        if spirit_obs.get("id") is not None:
+            # 观测到的 ID 优先, 但保留静态歧义说明
+            spirit.spirit_id = Field.observed(spirit_obs["id"],
+                                             f"observation:{source}", static_note)
         for key, field_name in (("hp", "hp"), ("max_hp", "max_hp"),
                                 ("pp", "pp"), ("max_pp", "max_pp"),
                                 ("level", "level"), ("status", "status"),
@@ -221,6 +293,10 @@ class BattleRecognizer:
                         Field.observed(spirit_obs[key], f"observation:{source}"))
         for skill_obs in spirit_obs.get("skills", []):
             skill = self.static_skill(skill_obs.get("id"))
+            skill_note = skill.skill_id.note
+            if skill_obs.get("id") is not None:
+                skill.skill_id = Field.observed(skill_obs["id"],
+                                                 f"observation:{source}", skill_note)
             if skill_obs.get("current_pp") is not None:
                 skill.current_pp = Field.observed(skill_obs["current_pp"],
                                                   f"observation:{source}")

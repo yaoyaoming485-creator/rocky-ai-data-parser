@@ -34,7 +34,14 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
         skill.py       SpiritSkillDes / talentDes
         item.py        Item
         combat_rule.py CombatRule
-      tests/           200 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22)
+        battle_state.py  BattleState 统一数据模型
+      battle/
+        catalog.py     静态目录(精灵/技能/装备/道具索引, 受控只读视图)
+        recognizer.py  观测 + 静态目录 -> BattleState
+        recommender.py 技能推荐(可用性三态判定)
+        analyst.py     战术分析与 UNKNOWN 说明
+        schema.py      Battle State 契约与轻量校验器
+      tests/           233 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -140,6 +147,67 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 | 表 / 记录数 | 26 / 38,273 | 26 / 38,273 (不变) |
 
 细节见 [docs/V2.1-修复报告.md](docs/V2.1-修复报告.md)。
+
+---
+
+## 13. V2.1.4 变更(精灵重复 ID 安全访问 / 映射接口一致性)
+
+| 项 | V2.1.3 | V2.1.4 |
+|---|---|---|
+| 测试 | 200 个 | **233 个**(233 通过 / 0 失败 / 0 跳过) |
+| `catalog.spirits` | 普通字典 `{id: 第一条}` | 受控只读视图, 重复 ID 读取抛歧义异常 |
+| `SingleRecordView` | `dict` 子类, `keys()`/`values()`/`items()` 漏掉歧义 ID | `collections.abc.Mapping`, 全部不同 ID 一致可见 |
+| `values()` / `items()` | 静默漏掉歧义 ID | 遇歧义整体抛 `AmbiguousRecordError` |
+| `catalog.equipment` / `catalog.items` | 普通字典 | 同样改为受控视图 |
+| `static_spirit()` | 重复时取第一条 | 三态: 唯一 / 等价重复 / 冲突逐字段(冲突字段 UNKNOWN) |
+| 观测与静态 | 未明确优先级 | **观测优先**, 静态歧义不覆盖 HP / 等级 / PP 等观测值 |
+| 技能双接口 | 语义差异未写进文档 | 差异写进 README / API 文档 / 方法注释, 并加测试锁定 |
+
+新增文档: docs/V2.1.4-修复报告.md, docs/V2.1.4-目录访问路径审计.md, docs/V2.1.4-精灵重复ID诊断报告.md。
+
+---
+
+## 14. API 说明(静态目录访问契约)
+
+### 14.1 静态目录 `MingXiCatalog`
+
+`battle/catalog.py` 提供四类静态目录(精灵 / 技能 / 装备 / 道具), 索引结构统一为 `id -> records[]`,
+**全部原始记录按源顺序保留**, 单值接口不做静默选择:
+
+| 接口 | ID 不存在 | ID 重复 | 说明 |
+|---|---|---|---|
+| `catalog.get_spirit(id)` | `KeyError` | `AmbiguousRecordError` | 精灵单值查询 |
+| `catalog.get_skill(id)` | `KeyError` | `AmbiguousRecordError` | 技能单值查询 |
+| `catalog.skill(id)` | **`None`** | `AmbiguousRecordError` | 技能单值查询(兼容名), **缺失返回 None 而不是 KeyError, 与 `get_skill()` 有意不同** |
+| `catalog.get_spirits_by_id(id)` | `[]` | 返回全部记录 | 取全量原始记录 |
+| `catalog.get_skills_by_id(id)` | `[]` | 返回全部记录 | 取全量原始记录 |
+| `catalog.get_equipment_by_id(id)` | `[]` | 返回全部记录 | V2.1.4 新增 |
+| `catalog.get_items_by_id(id)` | `[]` | 返回全部记录 | V2.1.4 新增 |
+| `catalog.spirit_first(id)` | `None` | 返回第一条 | **显式**取第一条, 调用方自行承担歧义 |
+| `catalog.spirit_ambiguity(id)` | `None` | 返回诊断字典 | 重复诊断(count / identical / differing_fields) |
+| `catalog.skill_ambiguity(id)` | `None` | 返回诊断字典 | 重复诊断 |
+
+> `skill()` 与 `get_skill()` 的缺失语义差异是**有意保留的兼容行为**(V2.1.4 任务书明确要求
+> 不为形式统一而破坏兼容性)。调用 `skill()` 的代码必须判空; 调用 `get_skill()` 的代码必须捕获
+> `KeyError`。两者遇到重复 ID 都抛 `AmbiguousRecordError`, 都不会静默取第一条。
+
+### 14.2 受控视图 `catalog.spirits` / `catalog.skills` / `catalog.equipment` / `catalog.items`
+
+四个属性都是 `collections.abc.Mapping` 实现的**只读视图**, 语义统一:
+
+| 操作 | 行为 |
+|---|---|
+| `view[id]` | 歧义 ID 抛 `AmbiguousRecordError`; 不存在的 ID 抛 `KeyError` |
+| `view.get(id)` | 歧义 ID 抛 `AmbiguousRecordError`; 不存在的 ID 返回默认值 |
+| `id in view` | 只判断存在性, **不触发单值读取**, 歧义 ID 返回 `True` |
+| `len(view)` / `view.keys()` | 覆盖**全部不同 ID**(含歧义 ID) |
+| `view.values()` / `view.items()` | 存在歧义 ID 时**整体抛 `AmbiguousRecordError`**(既不静默丢弃, 也不偷偷取第一条) |
+| `view.unambiguous_items()` / `view.unambiguous_values()` | 显式知情取用: 只返回无歧义 ID 的记录 |
+| `view.ambiguous_ids()` | 返回歧义 ID 列表 |
+| 写入操作 | 视图只读, 不提供 `__setitem__` |
+
+需要全部原始记录时, 请用 `get_spirits_by_id()` / `get_skills_by_id()` /
+`get_equipment_by_id()` / `get_items_by_id()`。
 
 ---
 

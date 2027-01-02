@@ -52,7 +52,7 @@
           {
             "spirit_id": {
               "value": "3262",
-              "provenance": "spirit_conf.SpiritDes[id=3262]",
+              "provenance": "observation:SYNTHETIC_DEMO",
               "note": null
             },
             "name": {
@@ -136,7 +136,7 @@
               {
                 "skill_id": {
                   "value": "1198",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -193,7 +193,7 @@
               {
                 "skill_id": {
                   "value": "3151",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3151]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -250,7 +250,7 @@
               {
                 "skill_id": {
                   "value": "10001",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10001]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -307,7 +307,7 @@
               {
                 "skill_id": {
                   "value": "10005",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=10005]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -364,7 +364,7 @@
               {
                 "skill_id": {
                   "value": "3152",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3152]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -469,7 +469,7 @@
           {
             "spirit_id": {
               "value": "1",
-              "provenance": "spirit_conf.SpiritDes[id=1]",
+              "provenance": "observation:SYNTHETIC_DEMO",
               "note": null
             },
             "name": {
@@ -553,7 +553,7 @@
               {
                 "skill_id": {
                   "value": "3152",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=3152]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {
@@ -610,7 +610,7 @@
               {
                 "skill_id": {
                   "value": "1198",
-                  "provenance": "spiritSkill_conf.SpiritSkillDes[id=1198]",
+                  "provenance": "observation:SYNTHETIC_DEMO",
                   "note": null
                 },
                 "name": {

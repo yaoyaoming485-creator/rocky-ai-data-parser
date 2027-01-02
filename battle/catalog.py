@@ -8,9 +8,11 @@ ID 1712 与 11627 各出现 2 次。原实现用 {id: record} 字典, 重复 ID 
 
     * 索引结构改为 id -> records[], **全部原始记录按源顺序保留**;
     * get_spirits_by_id(id) 返回该 ID 的全部记录;
-    * get_spirit(id) 保留兼容, 但遇到重复 ID 会抛 AmbiguousRecordError
-      (明确处理歧义, 不做静默选择);
+    * get_spirit(id) 重复 ID 抛 AmbiguousRecordError(不存在抛 KeyError);
+    * catalog.spirits 是**受控只读视图**(Mapping): 重复 ID 读取即抛歧义异常,
+      keys()/__iter__ 覆盖全部不同 ID, 不存在任何静默取第一条的路径(V2.1.4);
     * spirit_first(id) 是显式的"取第一条"视图, 调用方需自行承担歧义;
+    * spirit_ambiguity(id) 保留重复诊断能力;
     * duplicate_report() 输出重复诊断(数量 / ID / 是否完全相同 / 差异字段);
     * 建索引时用 logging 记录重复数量与 ID。
 
@@ -20,8 +22,9 @@ ID 1712 与 11627 各出现 2 次。原实现用 {id: record} 字典, 重复 ID 
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from parser.angel_parser import parse_angel_config
 from parser.combat_parser import parse_combat_config
@@ -35,59 +38,101 @@ RAW_STAT_FIELDS = ("mg", "mk", "mspeed", "fy", "wg", "sd", "sm")
 class AmbiguousRecordError(LookupError):
     """同一 ID 对应多条源记录时, 单值接口必须明确报歧义。"""
 
-    def __init__(self, entity: str, record_id: str, count: int, method: str = "get_spirits_by_id"):
+    def __init__(self, entity: str, record_id: str, count: int,
+                 method: str = "get_spirits_by_id", detail: Optional[str] = None):
         self.entity = entity
         self.record_id = record_id
         self.count = count
         self.method = method
-        super().__init__(
-            f"{entity} id={record_id} 在源数据中有 {count} 条记录, "
-            f"单值接口不能静默选择; 请用 {method}() 取全部记录")
+        self.detail = detail
+        message = (f"{entity} id={record_id} 在源数据中有 {count} 条记录, "
+                   f"单值接口不能静默选择; 请用 {method}() 取全部记录")
+        if detail:
+            message += f" ({detail})"
+        super().__init__(message)
 
 
-class SingleRecordView(dict):
-    """单值视图: 对存在重复记录的 ID, 任何读取路径都抛歧义异常, 不做静默选择。
+class SingleRecordView(Mapping):
+    """只读单值视图: 存在重复记录的 ID, 任何取值路径都抛歧义异常, 不做静默选择。
 
-    V2.1.3: 技能索引改用本视图, 避免通过 catalog.skills[id] 绕开歧义检查。
+    V2.1.4: 由 dict 子类改为 collections.abc.Mapping, 消除接口语义不一致
+    (此前 id in view 为 True 而 id in view.keys() 为 False, 且 keys()/values()/items()
+    只遍历底层字典, 会漏掉歧义 ID)。统一语义:
+
+        * __iter__ / __len__ / keys(): 覆盖**全部不同 ID**(含歧义 ID), 不丢;
+        * __contains__: 只判断 ID 是否存在, 不触发单值读取;
+        * __getitem__ / get(): 歧义 ID 抛 AmbiguousRecordError, 不静默取第一条;
+          不存在的 ID 按 Mapping 约定: __getitem__ 抛 KeyError, get() 返回默认值;
+        * values() / items(): 存在歧义 ID 时整体抛 AmbiguousRecordError,
+          既不静默丢弃, 也不偷偷返回第一条;
+        * 视图只读, 调用方无法修改内部数据。
+
+    需要全部原始记录时, 请使用 get_spirits_by_id() / get_skills_by_id()。
     """
 
     def __init__(self, by_id: Dict[str, List[Dict[str, Any]]],
                  ambiguous_ids, entity: str, method: str):
-        super().__init__()
         self._by_id = by_id
         self._ambiguous = {str(x) for x in ambiguous_ids}
         self._entity = entity
         self._method = method
-        for key, group in by_id.items():
-            if key not in self._ambiguous:
-                dict.__setitem__(self, key, group[0])
 
-    def _guard(self, key) -> None:
-        name = str(key)
-        if name in self._ambiguous:
-            raise AmbiguousRecordError(self._entity, name,
-                                      len(self._by_id[name]), self._method)
-
+    # ---- Mapping 接口 ----
     def __getitem__(self, key):
-        self._guard(key)
-        return dict.__getitem__(self, key)
+        name = str(key)
+        group = self._by_id.get(name)
+        if group is None:
+            raise KeyError(key)
+        if name in self._ambiguous:
+            raise AmbiguousRecordError(self._entity, name, len(group), self._method)
+        return group[0]
 
-    def get(self, key, default=None):
-        self._guard(key)
-        return dict.get(self, key, default)
+    def __iter__(self):
+        return iter(self._by_id)
+
+    def __len__(self):
+        return len(self._by_id)
 
     def __contains__(self, key) -> bool:
         # 歧义 ID 依然"存在", 让调用方走到取值处触发异常, 而不是误判为不存在
-        return str(key) in self._ambiguous or dict.__contains__(self, key)
+        return str(key) in self._by_id
 
-    def keys(self):
-        return list(dict.keys(self))
+    def get(self, key, default=None):
+        name = str(key)
+        group = self._by_id.get(name)
+        if group is None:
+            return default
+        if name in self._ambiguous:
+            raise AmbiguousRecordError(self._entity, name, len(group), self._method)
+        return group[0]
 
+    # ---- 批量接口: 歧义时显式失败 ----
     def values(self):
-        return list(dict.values(self))
+        self._raise_if_ambiguous("values()")
+        return [group[0] for group in self._by_id.values()]
 
     def items(self):
-        return list(dict.items(self))
+        self._raise_if_ambiguous("items()")
+        return [(key, group[0]) for key, group in self._by_id.items()]
+
+    def unambiguous_items(self):
+        """只含无歧义 ID 的 (key, record); 显式接口, 歧义 ID 不在这里被丢弃而不告知。"""
+        return [(k, g[0]) for k, g in self._by_id.items() if k not in self._ambiguous]
+
+    def unambiguous_values(self):
+        """只含无歧义 ID 的记录列表。"""
+        return [g[0] for k, g in self._by_id.items() if k not in self._ambiguous]
+
+    def ambiguous_ids(self):
+        """存在重复记录的 ID 列表。"""
+        return sorted(self._ambiguous, key=_int_key)
+
+    def _raise_if_ambiguous(self, where):
+        if self._ambiguous:
+            ids = ", ".join(self.ambiguous_ids())
+            raise AmbiguousRecordError(
+                self._entity, ids, len(self._ambiguous), self._method,
+                detail=f"{where} 需要逐条单值记录, 但存在 {len(self._ambiguous)} 个歧义 ID")
 
 
 def flatten_record(record: Dict[str, Any]) -> Dict[str, Any]:
@@ -148,8 +193,9 @@ class MingXiCatalog:
 
         spirit_rows = rows("spirit_conf.SpiritDes")
         self.spirits_by_id, self.spirit_duplicates = build_index(spirit_rows, "id")
-        # 兼容视图: 仅供显式使用, 重复 ID 的歧义由 get_spirit / spirit_first 显式暴露
-        self.spirits = {k: v[0] for k, v in self.spirits_by_id.items()}
+        # V2.1.4: 与技能统一使用受控视图, 消除 catalog.spirits[id] 的静默取第一条路径
+        self.spirits = SingleRecordView(self.spirits_by_id, self.spirit_duplicates,
+                                        "精灵", "get_spirits_by_id")
 
         skill_rows = rows("spiritSkill_conf.SpiritSkillDes")
         self.skills_by_id, self.skill_duplicates = build_index(skill_rows, "id")
@@ -159,11 +205,14 @@ class MingXiCatalog:
 
         equipment_rows = rows("spiritEquipment_conf.EquipmentDes")
         self.equipment_by_id, self.equipment_duplicates = build_index(equipment_rows, "id")
-        self.equipment = {k: v[0] for k, v in self.equipment_by_id.items()}
+        # 当前无重复记录, 仍用受控视图, 避免将来出现重复时静默覆盖
+        self.equipment = SingleRecordView(self.equipment_by_id, self.equipment_duplicates,
+                                          "装备", "get_equipment_by_id")
 
         item_rows = rows("ItemConfig.Item")
         self.items_by_id, self.item_duplicates = build_index(item_rows, "ID")
-        self.items = {k: v[0] for k, v in self.items_by_id.items()}
+        self.items = SingleRecordView(self.items_by_id, self.item_duplicates,
+                                     "道具", "get_items_by_id")
 
         self.skins = rows("spirit_conf.spiritSkinDes")
         self.elements = {str(r.get("id")): r.get("name")
@@ -204,7 +253,10 @@ class MingXiCatalog:
         return list(self.spirits_by_id.get(str(spirit_id), []))
 
     def get_spirit(self, spirit_id: Any) -> Dict[str, Any]:
-        """单值接口(兼容)。ID 对应多条记录时抛 AmbiguousRecordError。"""
+        """单值接口(兼容)。
+
+        语义(V2.1.4 明确): ID 不存在抛 KeyError; ID 重复抛 AmbiguousRecordError。
+        """
         group = self.spirits_by_id.get(str(spirit_id))
         if not group:
             raise KeyError(f"精灵 id={spirit_id} 不存在")
@@ -259,7 +311,9 @@ class MingXiCatalog:
     def skill(self, skill_id: Any) -> Optional[Dict[str, Any]]:
         """单值接口(兼容名)。
 
-        V2.1.3: 重复 ID 抛 AmbiguousRecordError, **不再静默取第一条**。
+        语义(V2.1.4 明确, 与 get_skill 有意保持差异):
+            * ID 不存在 -> 返回 None(兼容行为, 调用方需判空);
+            * ID 重复   -> 抛 AmbiguousRecordError, **不再静默取第一条**。
         """
         group = self.skills_by_id.get(str(skill_id))
         if not group:
@@ -274,7 +328,12 @@ class MingXiCatalog:
         return list(self.skills_by_id.get(str(skill_id), []))
 
     def get_skill(self, skill_id: Any) -> Dict[str, Any]:
-        """单值接口。重复 ID 抛 AmbiguousRecordError; 不存在抛 KeyError。"""
+        """单值接口。
+
+        语义(V2.1.4 明确, 与 skill 有意保持差异):
+            * ID 不存在 -> 抛 KeyError;
+            * ID 重复   -> 抛 AmbiguousRecordError。
+        """
         group = self.skills_by_id.get(str(skill_id))
         if not group:
             raise KeyError(f"技能 id={skill_id} 不存在")
@@ -286,6 +345,14 @@ class MingXiCatalog:
     def skill_ambiguity(self, skill_id: Any) -> Optional[Dict[str, Any]]:
         """返回该 ID 的重复诊断信息(非重复则 None)。"""
         return self.skill_duplicates.get(str(skill_id))
+
+    def get_equipment_by_id(self, equipment_id: Any) -> List[Dict[str, Any]]:
+        """返回该 ID 的全部装备记录(源顺序)。"""
+        return list(self.equipment_by_id.get(str(equipment_id), []))
+
+    def get_items_by_id(self, item_id: Any) -> List[Dict[str, Any]]:
+        """返回该 ID 的全部道具记录(源顺序)。"""
+        return list(self.items_by_id.get(str(item_id), []))
 
     def skills_by_id_list(self, skill_id: Any) -> List[Dict[str, Any]]:
         """兼容别名, 等价于 get_skills_by_id。"""
