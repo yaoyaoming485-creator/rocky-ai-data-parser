@@ -17,5 +17,9 @@ data/snapshots/
 # 本地检索索引(可由 data/parsed 重新生成, 不入库)
 data/index/
 
+# 公开资料原始页面快照(体积大且属于第三方站点内容, 不入库;
+# 仓库内只保留结构化字段、来源链接与证据摘要, 见 data/external/*.jsonl)
+data/external/source_snapshots/
+
 # 说明: data/raw/ 明曦原始数据副本已纳入版本库(与客户端文件逐字节相同),
 # 便于他人复现解析结果; 流水线每次运行会重新复制并校验 SHA256。

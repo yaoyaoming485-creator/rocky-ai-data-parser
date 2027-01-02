@@ -332,3 +332,82 @@
   上传记录以仓库中的 docs/MODIFICATION-LOG.md 为准
 
 ---
+
+---
+
+## 2027-01-02 V3.0 第一阶段: 官方公开资料调查 + 采集系统 + 知识库骨架
+
+基线: V2.1.4 (提交 daad4bb, 标签 v2.1.4) | 分支: v3.0-public-data
+
+### 新增模块
+
+| 文件 | 字节 | SHA256 前 16 位 |
+|---|---:|---|
+| sources/__init__.py | 467 | 5B1A301A6D85274E |
+| sources/official_sites.py | 5963 | 1DBB7383809CC700 |
+| sources/page_discovery.py | 2570 | 98E55AF7C9BAE2FD |
+| sources/public_page_reader.py | 6468 | 67A736F7A68C637F |
+| sources/source_registry.py | 3989 | AE71391FA872AD6D |
+| sources/source_parser.py | 12749 | CC0632AEF8394C5F |
+| sources/collector.py | 20355 | 93A896443A7812FA |
+| knowledge/__init__.py | 489 | 71FC3A51C5CA44F6 |
+| knowledge/rule_evidence.py | 3568 | 48052F31D981DA1E |
+| knowledge/conflict_resolver.py | 5685 | 48F26E2449D3A298 |
+| knowledge/pet_database.py | 9566 | 5AA9B6854A45B0CF |
+| knowledge/skill_database.py | 7329 | DEE4E68B3323479F |
+| knowledge/type_chart.py | 5747 | A514AE99FB6E9AD3 |
+| knowledge/status_database.py | 3254 | E4D7FB4463A7C6C0 |
+| knowledge/weather_database.py | 3915 | 2C87985F42D63615 |
+| knowledge/equipment_database.py | 3046 | 6CD2E87A52D4A6BF |
+| knowledge_report.py | 8364 | 1C3674B549E7A7D0 |
+| tests/test_public_sources.py | 18579 | 6260353FDCB59430 |
+| docs/V3.0-第一阶段报告.md | 13777 | EB44F1B9055A08F4 |
+
+### 采集产物(结构化数据 + 来源登记)
+
+| 文件 | 字节 | 行数 | SHA256 前 16 位 |
+|---|---:|---:|---|
+| data/external/source_registry.jsonl | 133312 | 233 | 6E0BB9A7BFB07198 |
+| data/external/official_pets.jsonl | 2613155 | 4262 | 84AB8E48A0F611D6 |
+| data/external/official_skills.jsonl | 2415758 | 2860 | EBC565EF5120A66E |
+| data/external/official_type_relations.jsonl | 29058 | 39 | 442D88F7FD727403 |
+| data/external/official_battle_rules.jsonl | 174558 | 310 | CA6FCAE083874FC0 |
+| data/external/official_status_effects.jsonl | 751209 | 983 | 2F8DFB12D4E75035 |
+| data/external/official_weather_effects.jsonl | 837278 | 1048 | 57F87DD9D78BB914 |
+| data/parsed/test_run_v300.txt | 44034 | - | D0EEE99A7CBFF82F |
+
+### 修改文件
+
+| 文件 | 修改前 | 修改后 | 改动 |
+|---|---|---|---|
+| README.md | 38DC0711A9C8B627 | FD79EBEF4F36417E | 补 sources/ 与 knowledge/ 目录说明; 测试数 233 -> 282; 新增 V3.0 章节 |
+| .gitignore | 4D2F9D7A2D97DC06 | DBB596EC667A9C19 | 新增 data/external/source_snapshots/ (原始快照不入库) |
+| docs/MODIFICATION-LOG.md | C1890CD7146465D4 | (自指) | 追加本条目 |
+
+### 采集来源(233 页)
+
+| 等级 | 站点 | 页数 |
+|---|---|---:|
+| A | 洛克王国官网更新速递(roco.qq.com .../m8584/...) + 公告列表 | 13 |
+| C | 洛克小册子 roco.dvg.cn (精灵/技能/详情) | 219 |
+| C | 4399 news.4399.com (宠物大全 / 旧版相克表 / 新版相克表) | 1 |
+
+### 测试
+
+- 命令: python -m unittest discover -s tests -t . -v
+- 结果: Ran 282 tests in 8.172s, 282 通过 / 0 失败 / 0 跳过 / 0 错误 (exit=0)
+- 增量: V2.1.4 的 233 -> 282 (新增 49, 全部离线, 不依赖官网在线)
+- 既有 233 个测试全部保留, 未删除、未跳过、未降低断言
+- 完整日志: data/parsed/test_run_v300.txt
+
+### 关键事实校验(实际运行)
+
+- 精灵: 客户端 6433 / 公开资料覆盖编号 2312 (35.9%) / 其中双属性 723 / 名称交叉验证 真冲突 4
+- 原始字段语义: 2312 只可比对精灵上, sm=精力 2311 匹配, wg=物攻 2310, fy=物防 2310,
+  sd=速度 2310, mg=魔攻 2311, mk=魔防 2311; mspeed 仍未定
+- 技能: 客户端 4071 / 公开资料覆盖编号 2857 (70.2%); 技能 188 公开资料威力 60(客户端 25 与 60 冲突)
+- 属性克制: 旧版(带表头)18 系别 / 新版 21 系别, 可比对 16, 克制集合一致 15, 倍率 UNKNOWN
+- 状态/天气: 客户端 13 种状态 + 26 条天气规则; 外部证据 983 / 1048 条
+- 原始 JSONL 仍 38273 行, 明曦 4 个原始文件 SHA256 未变
+- 备份: 本阶段新增文件全部为新建, 未改动任何既有生产代码, 无需覆盖式备份
+- Git: 分支 v3.0-public-data, 本地提交后推送新分支; 旧标签与历史未动

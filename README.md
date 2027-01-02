@@ -41,7 +41,9 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
         recommender.py 技能推荐(可用性三态判定)
         analyst.py     战术分析与 UNKNOWN 说明
         schema.py      Battle State 契约与轻量校验器
-      tests/           233 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33)
+      sources/          公开资料采集(V3.0): 站点登记 / 页面读取 / 来源注册 / 结构解析 / 采集器
+      knowledge/        知识库(V3.0): 精灵 / 技能 / 属性克制 / 状态 / 天气 / 装备 / 证据 / 冲突解决
+      tests/           282 个单元测试(V2.0 35 + V2.1 39 + V2.1.1 61 + V2.1.2 43 + V2.1.3 22 + V2.1.4 33 + V3.0 49)
       xmlvalue.py      递归 XML -> JSON 转换器(V2.1)
       integrity.py     只读复制 + SHA256 + 完整性报告
       bench_xmlio.py   分段/整体读取的等价性与内存实测(V2.1)
@@ -211,6 +213,39 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 
 ---
 
+## 15. V3.0 变更(公开资料采集与知识库)
+
+| 项 | V2.1.4 | V3.0 第一阶段 |
+|---|---|---|
+| 测试 | 233 个 | **282 个**(282 通过 / 0 失败 / 0 跳过) |
+| 精灵属性映射 | 客户端无字段可关联, 全部 UNKNOWN | 公开资料建立 **2312 / 6433 = 35.9%** 映射(含 723 只双属性), 其余保持 UNKNOWN |
+| 原始属性字段语义 | mg/mk/mspeed/fy/wg/sd/sm 只按原名保留 | 6 个字段语义被公开资料确证(sm=精力 / wg=物攻 / fy=物防 / sd=速度 / mg=魔攻 / mk=魔防), mspeed 仍 UNKNOWN |
+| 技能知识 | 仅客户端静态数据 | 公开资料覆盖 **2857 / 4071 = 70.2%** 技能编号, 重复 ID 技能可逐字段对照 |
+| 属性克制 | 无 | 旧版相克表(带表头, 方向可确证)18 系别 + 新版 21 系别(只记单元格); **倍率不编造** |
+| 异常状态 / 天气 | 仅客户端 13 种状态名 + 26 条天气规则 | 补充 983 条状态证据 / 1048 条天气证据; 机制字段仍 UNKNOWN |
+| 冲突处理 | 客户端内部重复 ID 抛歧义异常 | 三层模型 client_static_data + official_data + verified_overrides, 多来源冲突**标记而非覆盖** |
+| 采集来源 | 无 | 233 个公开页面(A 级官方 13 / C 级社区 220), 逐页登记 URL/标题/时间/等级/原始哈希 |
+
+新增模块: `sources/`(official_sites / page_discovery / public_page_reader / source_registry /
+source_parser / collector)、`knowledge/`(rule_evidence / conflict_resolver / pet_database /
+skill_database / type_chart / status_database / weather_database / equipment_database)、
+`knowledge_report.py`。
+
+新增文档: docs/V3.0-第一阶段报告.md。
+
+```
+# 采集公开资料(联网; 只读公开页面, 不绕过任何限制)
+python -m sources.collector --briefs 12
+
+# 离线重放(用已有快照)
+python -m sources.collector --offline
+
+# 知识库覆盖率与一致性报告
+python knowledge_report.py
+```
+
+---
+
 ## 12. 交付包索引 (packages/)
 
 | 包 | 对应版本 / 提交 | 字节 | SHA256 前 16 位 |
@@ -221,6 +256,7 @@ V2.0 第一阶段目标: 读取明曦微端 4.6.7 的本地数据文件, 完成*
 | rocky-ai-deliverable-v2.1.2.zip | V2.1.2 / 90461f1 | 3,042,438 | D0852C052E301121 |
 | rocky-ai-deliverable-v2.1.3.zip | V2.1.3 / fa8dd8d | 3,050,660 | A7BA9BDFD838E746 |
 | rocky-ai-deliverable-v2.1.4.zip | V2.1.4 / daad4bb | 3,082,319 | 54B220724BF12579 |
+| rocky-ai-deliverable-v3.0.zip | V3.0 第一阶段 / v3.0-public-data | 17,911,890 | 3B6ED2C89B3F4159 |
 
 完整 SHA256 见 packages/SHA256SUMS.txt。
 
